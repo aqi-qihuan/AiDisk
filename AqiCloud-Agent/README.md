@@ -4,7 +4,7 @@
 
 **AI 智能化云盘系统后端 API**
 
-[![Go Version](https://img.shields.io/badge/Go-1.26.2-blue.svg)](https://golang.org/)
+[![Go Version](https://img.shields.io/badge/Go-1.27.5-blue.svg)](https://golang.org/)
 [![Gin](https://img.shields.io/badge/Gin-v1.12.0-00A6ED.svg)](https://gin-gonic.com/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-orange.svg)](LICENSE)
 [![Swagger](https://img.shields.io/badge/Swagger-Enabled-green.svg)](http://localhost:8080/swagger/index.html)
@@ -30,7 +30,7 @@ AqiCloud-Agent 是一个基于 Go 语言开发的 AI 智能化云盘系统后端
 ## 🛠️ 技术栈
 
 ### 后端框架
-- **语言**: Go 1.26.2
+- **语言**: Go 1.27.5
 - **Web 框架**: Gin v1.12.0
 - **ORM**: GORM v1.31.1
 - **认证**: JWT (golang-jwt/jwt/v5)
@@ -98,7 +98,7 @@ AqiCloud-Agent/
 
 ### 环境要求
 
-- **Go**: 1.26.2 或更高版本
+- **Go**: 1.27.5 或更高版本
 - **MySQL**: 8.0 或更高版本
 - **MinIO**: 最新版本（或使用 AWS S3）
 - **(可选) Ollama**: 用于本地 AI 模型部署

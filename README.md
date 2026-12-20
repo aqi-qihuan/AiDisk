@@ -5,7 +5,7 @@
 **AI 驱动的个人云盘系统，集成智能聊天、文档分析、网盘智答三大 AI 能力**
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Go Version](https://img.shields.io/badge/Go-1.27.3-blue.svg)](https://golang.org/)
+[![Go Version](https://img.shields.io/badge/Go-1.27.5-blue.svg)](https://golang.org/)
 [![Vue](https://img.shields.io/badge/Vue-3.x-42b883.svg)](https://vuejs.org/)
 [![GitHub Stars](https://img.shields.io/github/stars/aqi-qihuan/AiDisk?style=social)](https://github.com/aqi-qihuan/AiDisk)
 
@@ -139,7 +139,7 @@ docker-compose logs -f
 
 | 依赖 | 版本要求 | 说明 |
 |------|---------|------|
-| **Go** | >= 1.27.3（含 CVE-2026-111943 中间证书信任漏洞修复） | 后端语言 |
+| **Go** | >= 1.27.5（含 CVE-2026-111943 中间证书信任漏洞修复） | 后端语言 |
 | **Node.js** | >= 18 | 前端构建 |
 | **MySQL** | >= 8.0 | 数据库 |
 | **Redis** | >= 7.0 | 缓存（AI 服务需要）|

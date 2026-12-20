@@ -4,7 +4,7 @@
 
 **基于 Go + Eino 的轻量级 AI 智能体中心**
 
-[![Go Version](https://img.shields.io/badge/Go-1.26-blue.svg)](https://golang.org/)
+[![Go Version](https://img.shields.io/badge/Go-1.27.5-blue.svg)](https://golang.org/)
 [![Gin](https://img.shields.io/badge/Gin-v1.12.0-00A6ED.svg)](https://gin-gonic.com/)
 [![License](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
 [![Eino](https://img.shields.io/badge/Eino-v0.8.13-green.svg)](https://github.com/cloudwego/eino)
@@ -28,7 +28,7 @@ AqiCloud-Ai 是一个基于 Go 语言和 Eino AI Agent 框架开发的轻量级 
 ## 🛠️ 技术栈
 
 ### 后端框架
-- **语言**: Go 1.26
+- **语言**: Go 1.27.5
 - **Web 框架**: Gin v1.12.0
 - **AI 框架**: Eino v0.8.13 (CloudWeGo)
 - **认证**: JWT (golang-jwt/jwt/v5)
@@ -95,7 +95,7 @@ AqiCloud-Ai/
 - Docker Compose 2.0+
 
 **方式二：本地开发**
-- Go 1.26+
+- Go 1.27.5+
 - Redis 7.0+
 - MySQL 8.0+
 - Ollama 或 OpenAI Compatible 服务
@@ -805,7 +805,7 @@ git push origin feature/your-feature-name
 
 ## 环境信息
 - OS: [e.g., Windows 10, Ubuntu 20.04]
-- Go 版本: [e.g., 1.26]
+- Go 版本: [e.g., 1.27.5]
 - 依赖版本: [e.g., Gin 1.12.0]
 
 ## 错误信息/日志
