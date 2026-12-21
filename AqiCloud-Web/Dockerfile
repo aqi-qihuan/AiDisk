@@ -9,9 +9,9 @@
 # ================================================================
 
 # ================================================================
-# 📦 第一阶段：构建阶段（Node.js 18 Alpine）
+# 📦 第一阶段：构建阶段（Node.js 26.14.0 Alpine）
 # ================================================================
-FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/node:18-alpine AS build-stage
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/node:26.14.0-alpine AS build-stage
 
 # 设置工作目录
 WORKDIR /app
