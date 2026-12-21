@@ -7,7 +7,7 @@
 [![Go Version](https://img.shields.io/badge/Go-1.27.5-blue.svg)](https://golang.org/)
 [![Gin](https://img.shields.io/badge/Gin-v1.12.0-00A6ED.svg)](https://gin-gonic.com/)
 [![License](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE)
-[![Eino](https://img.shields.io/badge/Eino-v0.8.13-green.svg)](https://github.com/cloudwego/eino)
+[![Eino](https://img.shields.io/badge/Eino-v0.9.21-green.svg)](https://github.com/cloudwego/eino)
 
 </div>
 
@@ -30,7 +30,7 @@ AqiCloud-Ai 是一个基于 Go 语言和 Eino AI Agent 框架开发的轻量级 
 ### 后端框架
 - **语言**: Go 1.27.5
 - **Web 框架**: Gin v1.12.0
-- **AI 框架**: Eino v0.8.13 (CloudWeGo)
+- **AI 框架**: Eino v0.9.21 (CloudWeGo)
 - **认证**: JWT (golang-jwt/jwt/v5)
 
 ### 数据存储
@@ -104,6 +104,8 @@ AqiCloud-Ai/
 
 最适合生产环境快速部署。
 
+> 镜像基线：构建阶段 `golang:1.27.5-alpine`（`-trimpath -tags=netgo -ldflags='-s -w'`），运行阶段 `alpine:3.25.1`（含 `ca-certificates tzdata wget`），非 root `app` 用户运行；按服务镜像 `aqicloud/app-ai:go1.27.5`。
+
 #### 1. 克隆项目
 
 ```bash
@@ -127,6 +129,7 @@ version: '3.8'
 
 services:
   ai-agent:
+    image: aqicloud/app-ai:go1.27.5
     build: .
     ports:
       - "8000:8000"
@@ -859,7 +862,7 @@ MIT 许可证允许：
 | 项目 | 端口 | 说明 |
 |------|------|------|
 | AqiCloud-Ai | 8000 | AI 智能体中心（本仓库） |
-| AqiCloud-Agent | 8080 | 网盘管理服务 |
+| AqiCloud-Agent | 9090 | 网盘管理服务 |
 | AqiCloud-Web | 8081 | Vue 3 前端 |
 
 ---

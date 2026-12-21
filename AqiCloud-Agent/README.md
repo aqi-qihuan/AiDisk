@@ -165,17 +165,20 @@ go build -o agentpan.exe cmd/server/main.go
 #### 1. 构建镜像
 
 ```bash
-docker build -t AqiCloud-Agent:latest .
+docker build -t aqicloud/app-agent:go1.27.5 .
 ```
+
+> 构建阶段使用 `golang:1.27.5-alpine`（`-trimpath -tags=netgo -ldflags='-s -w'`），运行阶段 `alpine:3.25.1`（含 `ca-certificates tzdata wget`），以非 root `app` 用户运行。
 
 #### 2. 运行容器
 
 ```bash
 docker run -d \
-  -p 8080:8080 \
+  -p 9090:9090 \
+  -e LISTEN_ADDR=:9090 \
   --env-file .env \
-  --name agentpan \
-  AqiCloud-Agent:latest
+  --name aqicloud-agent \
+  aqicloud/app-agent:go1.27.5
 ```
 
 #### 3. 使用 Docker Compose（推荐）
@@ -187,9 +190,12 @@ version: '3.8'
 
 services:
   app:
+    image: aqicloud/app-agent:go1.27.5
     build: .
     ports:
-      - "8080:8080"
+      - "9090:9090"
+    environment:
+      LISTEN_ADDR: ":9090"
     env_file:
       - .env
     depends_on:

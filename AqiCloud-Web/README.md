@@ -90,6 +90,8 @@ npm run build
 
 构建输出将生成在 `dist/` 目录。
 
+> Docker 镜像：构建阶段 `node:26.14.0-alpine`（见 `Dockerfile`），运行阶段 `nginx:1.25-alpine`；本地开发请使用与 `.nvmrc` 一致的 Node.js 26.14.0 / npm 11.21.3。
+
 ---
 
 ## 💡 使用示例
