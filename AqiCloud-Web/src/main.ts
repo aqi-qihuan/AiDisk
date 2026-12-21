@@ -1,16 +1,16 @@
 import "@/access";
 import "@/styles/design-tokens.css";
-import ElementPlus from "element-plus";
-import "element-plus/dist/index.css";
-import zhCn from "element-plus/es/locale/lang/zh-cn";
-import enUS from "element-plus/es/locale/lang/en";
+import { ElLoading } from "element-plus";
+import "element-plus/es/components/message/style/css";
+import "element-plus/es/components/message-box/style/css";
+import "element-plus/es/components/notification/style/css";
+import "element-plus/es/components/loading/style/css";
 import { createPinia } from "pinia";
 import piniaPluginPersistedstate from "pinia-plugin-persistedstate";
 import { createApp } from "vue";
 import App from "./App.vue";
 import router from "./router";
 import i18n from "./locales";
-import { getStoredLocale, type Locale } from "./locales";
 import { useThemeStore } from "@/store/theme";
 import "@/styles/global-reset.css"; // 全局样式重置
 import "@/styles/design-system.css"; // 设计系统CSS变量
@@ -36,17 +36,8 @@ pinia.use(piniaPluginPersistedstate);
 const app = createApp(App);
 
 app.use(router);
-
-// 获取 Element Plus 语言包
-function getElementPlusLocale(locale: Locale) {
-  return locale === "zh-CN" ? zhCn : enUS;
-}
-
-// 初始化 Element Plus
-app.use(ElementPlus, {
-  locale: getElementPlusLocale(getStoredLocale()),
-});
-
+// 注册 v-loading 指令（Element Plus 按需引入）
+app.use(ElLoading);
 app.use(pinia);
 app.use(i18n);
 
