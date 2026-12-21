@@ -1,6 +1,7 @@
 # AiDisk - AI 智能云盘系统
 # 部署到广州服务器（IP 见运维记录，不入公开文档）
 # 使用外部网络 aurora-network 连接现有中间件
+# 镜像：aqicloud/app-agent / aqicloud/app-ai（按服务镜像，二进制内置于镜像；构建上下文见服务器 /opt/aipan-llm/per-service-images）
 
 version: '3.8'
 
@@ -9,7 +10,7 @@ services:
   # AqiCloud-Agent - 云盘后端 API 服务
   # ============================================
   agent:
-    image: alpine:3.25.1
+    image: aqicloud/app-agent:go1.27.5
     container_name: aqicloud-agent
     environment:
       TZ: Asia/Shanghai
@@ -55,19 +56,11 @@ services:
       MINIO_EXTERNAL_ENDPOINT: "https://pan.aqi125.cn/minio"
     ports:
       - "9090:9090"
-    volumes:
-      # 挂载编译好的二进制文件
-      - /opt/aipan-llm/Agent/app/AqiCloud-Agent:/app/AqiCloud-Agent
-      # 时区文件
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
     networks:
       - aurora-network
     restart: unless-stopped
-    working_dir: /app
-    command: ["./AqiCloud-Agent"]
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:9090/health"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9090/health >/dev/null 2>&1 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -77,7 +70,7 @@ services:
   # AqiCloud-AI - AI 智能体中心
   # ============================================
   ai:
-    image: alpine:3.25.1
+    image: aqicloud/app-ai:go1.27.5
     container_name: aqicloud-ai
     environment:
       TZ: Asia/Shanghai
@@ -128,19 +121,11 @@ services:
       SUMMARY_TRIGGER_THRESHOLD: "10"
     ports:
       - "8000:8000"
-    volumes:
-      # 挂载编译好的二进制文件
-      - /opt/aipan-llm/Ai/app/AqiCloud-AI:/app/AqiCloud-AI
-      # 时区文件
-      - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
     networks:
       - aurora-network
     restart: unless-stopped
-    working_dir: /app
-    command: ["./AqiCloud-AI"]
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8000/"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8000/ >/dev/null 2>&1 || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3

@@ -108,7 +108,16 @@ cp AqiCloud-AI/.env.example AqiCloud-AI/.env
 # 详见下方「配置说明」部分
 ```
 
-#### 3. 启动服务
+#### 3. 构建服务镜像
+
+compose 使用按服务镜像（`aqicloud/app-agent:go1.27.5`、`aqicloud/app-ai:go1.27.5`，二进制内置于镜像）：
+
+```bash
+docker build -t aqicloud/app-agent:go1.27.5 ./AqiCloud-Agent
+docker build -t aqicloud/app-ai:go1.27.5 ./AqiCloud-AI
+```
+
+#### 4. 启动服务
 
 ```bash
 # 使用 Docker Compose 启动所有服务
