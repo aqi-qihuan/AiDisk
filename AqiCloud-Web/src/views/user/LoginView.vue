@@ -474,7 +474,7 @@ const handleSubmit = async () => {
   }
 
   .auth-input-hok input {
-    height: 36px;
+    height: 44px;
     font-size: 16px; /* 防止 iOS 自动缩放 */
   }
 

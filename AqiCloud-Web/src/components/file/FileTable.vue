@@ -1,14 +1,23 @@
 <template>
   <div class="file-table-wrapper">
     <el-table
+      :key="isMobile ? 'mobile' : 'desktop'"
       :data="fileList"
       style="width: 100%"
       @selection-change="handleSelectionChange"
       :row-class-name="tableRowClassName"
       class="file-table"
     >
-      <el-table-column type="selection" width="55" class-name="selection-col" />
-      <el-table-column prop="fileName" :label="t('file.name')" min-width="200">
+      <el-table-column
+        type="selection"
+        :width="isMobile ? 40 : 55"
+        class-name="selection-col"
+      />
+      <el-table-column
+        prop="fileName"
+        :label="t('file.name')"
+        :min-width="isMobile ? 120 : 200"
+      >
         <template #default="scope">
           <div
             class="file-name"
@@ -27,6 +36,7 @@
         </template>
       </el-table-column>
       <el-table-column
+        v-if="!isMobile"
         prop="fileType"
         :label="t('file.type')"
         width="100"
@@ -39,7 +49,7 @@
       <el-table-column
         prop="fileSize"
         :label="t('file.size')"
-        width="100"
+        :width="isMobile ? 72 : 100"
         align="right"
         class-name="size-col"
       >
@@ -48,6 +58,7 @@
         </template>
       </el-table-column>
       <el-table-column
+        v-if="!isMobile"
         prop="gmtModified"
         :label="t('file.updateTime')"
         width="160"
@@ -70,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { DSFileIcon } from "@/components/design-system";
 import {
@@ -102,6 +113,18 @@ const emit = defineEmits<{
   openFileInfo: [file: API.FileDTO];
   copyFile: [files: API.FileDTO[], currentPath: string];
 }>();
+
+// 移动端断点（与全局移动端样式一致：≤768px）
+const isMobile = ref(window.innerWidth <= 768);
+const handleResize = (): void => {
+  isMobile.value = window.innerWidth <= 768;
+};
+onMounted(() => {
+  window.addEventListener("resize", handleResize);
+});
+onUnmounted(() => {
+  window.removeEventListener("resize", handleResize);
+});
 
 // 右键菜单相关状态
 const showContextMenu = ref(false);
@@ -344,23 +367,7 @@ const tableRowClassName = (): string => {
     max-width: none;
   }
 
-  /* 类型列 */
-  ::v-deep(.type-col) {
-    width: 70px !important;
-    min-width: 70px !important;
-  }
-
-  /* 大小列 */
-  ::v-deep(.size-col) {
-    width: 80px !important;
-    min-width: 80px !important;
-  }
-
-  /* 日期列 */
-  ::v-deep(.date-col) {
-    width: 100px !important;
-    min-width: 100px !important;
-  }
+  /* 类型/日期列在移动端不渲染，大小列宽度由组件 prop 控制 */
 
   .file-name {
     min-width: 0;
@@ -400,17 +407,6 @@ const tableRowClassName = (): string => {
     min-width: 100%;
   }
 
-  /* 小屏幕隐藏日期列 */
-  ::v-deep(.date-col) {
-    display: none !important;
-  }
-
-  /* 更小屏幕选择框进一步缩小 */
-  ::v-deep(.selection-col) {
-    width: 36px !important;
-    min-width: 36px !important;
-  }
-
   .file-name-text {
     font-size: 13px;
   }
@@ -423,17 +419,6 @@ const tableRowClassName = (): string => {
   ::v-deep(.el-table__body) td {
     padding: 8px 2px;
     font-size: 12px;
-  }
-
-  /* 类型和大小列更紧凑 */
-  ::v-deep(.type-col) {
-    width: 60px !important;
-    min-width: 60px !important;
-  }
-
-  ::v-deep(.size-col) {
-    width: 70px !important;
-    min-width: 70px !important;
   }
 }
 </style>

@@ -213,5 +213,8 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/:pathMatch(.*)",
     redirect: "/404",
+    meta: {
+      hideInMenu: true,
+    },
   },
 ];

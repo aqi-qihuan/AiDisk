@@ -236,6 +236,9 @@ const isActiveRoute = (path: string): boolean => {
  */
 const visibleRoutes = computed(() => {
   return routes.filter((item) => {
+    if (!item.name) {
+      return false;
+    }
     if (item.meta?.hideInMenu) {
       return false;
     }
