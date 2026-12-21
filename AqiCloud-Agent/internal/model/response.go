@@ -39,6 +39,7 @@ const (
 	CodeAccountNotExists = 250002
 	CodeWrongPassword    = 250003
 	CodeNotLogin         = 20004
+	CodeNoAuth           = 20005
 	CodeFileNotFound     = 220404
 	CodeFileUploadError  = 220408
 	CodeFileSizeExceeded = 220409

@@ -1,6 +1,8 @@
 package controller
 
 import (
+	"errors"
+	"io"
 	"net/http"
 
 	"github.com/aqi/AqiCloud-Agent/internal/model"
@@ -23,6 +25,33 @@ func (c *AccountController) Register(r *gin.RouterGroup) {
 	group.POST("/upload_avatar", c.uploadAvatar)
 	group.GET("/detail", c.detail)
 	group.POST("/update/my", c.update)
+
+	adminGroup := r.Group("/api/v1/user")
+	adminGroup.POST("/list", c.listUsers)
+	adminGroup.POST("/update", c.updateUser)
+}
+
+func (c *AccountController) requireAdmin(ctx *gin.Context) (int64, bool) {
+	value, exists := ctx.Get("account_id")
+	if !exists {
+		ctx.JSON(http.StatusOK, model.Error("请先登录", model.CodeNotLogin))
+		return 0, false
+	}
+	accountID, ok := value.(int64)
+	if !ok || accountID == 0 {
+		ctx.JSON(http.StatusOK, model.Error("请先登录", model.CodeNotLogin))
+		return 0, false
+	}
+	isAdmin, err := c.svc.IsAdmin(ctx.Request.Context(), accountID)
+	if err != nil {
+		ctx.JSON(http.StatusOK, model.Error("获取用户信息失败", model.CodeAccountNotExists))
+		return 0, false
+	}
+	if !isAdmin {
+		ctx.JSON(http.StatusOK, model.Error("需要管理员权限", model.CodeNoAuth))
+		return 0, false
+	}
+	return accountID, true
 }
 
 // register 用户注册
@@ -139,6 +168,60 @@ func (c *AccountController) update(ctx *gin.Context) {
 		return
 	}
 	if err := c.svc.UpdateAccount(ctx.Request.Context(), accountID.(int64), &req); err != nil {
+		ctx.JSON(http.StatusOK, model.Error(err.Error(), model.CodeAccountNotExists))
+		return
+	}
+	ctx.JSON(http.StatusOK, model.Success(nil))
+}
+
+// listUsers 分页获取用户列表（管理员）
+// @Summary      分页获取用户列表
+// @Description  管理员分页查询用户列表
+// @Tags         账号管理
+// @Accept       json
+// @Produce      json
+// @Param        body  body     model.UserQueryReq  true  "查询条件"
+// @Security     Token
+// @Success      200   {object}  model.JsonData
+// @Router       /api/v1/user/list [post]
+func (c *AccountController) listUsers(ctx *gin.Context) {
+	if _, ok := c.requireAdmin(ctx); !ok {
+		return
+	}
+	var req model.UserQueryReq
+	if err := ctx.ShouldBindJSON(&req); err != nil && !errors.Is(err, io.EOF) {
+		ctx.JSON(http.StatusOK, model.Error("参数错误", model.CodeParamError))
+		return
+	}
+	result, err := c.svc.ListAccounts(ctx.Request.Context(), &req)
+	if err != nil {
+		ctx.JSON(http.StatusOK, model.Error("获取用户列表失败", model.CodeParamError))
+		return
+	}
+	ctx.JSON(http.StatusOK, model.Success(result))
+}
+
+// updateUser 管理员更新用户信息
+// @Summary      更新用户信息（管理员）
+// @Description  管理员更新指定用户的用户名、邮箱、头像、容量和角色
+// @Tags         账号管理
+// @Accept       json
+// @Produce      json
+// @Param        body  body     model.UserUpdateReq  true  "更新信息"
+// @Security     Token
+// @Success      200   {object}  model.JsonData
+// @Router       /api/v1/user/update [post]
+func (c *AccountController) updateUser(ctx *gin.Context) {
+	operatorID, ok := c.requireAdmin(ctx)
+	if !ok {
+		return
+	}
+	var req model.UserUpdateReq
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		ctx.JSON(http.StatusOK, model.Error("参数错误", model.CodeParamError))
+		return
+	}
+	if err := c.svc.AdminUpdateAccount(ctx.Request.Context(), operatorID, &req); err != nil {
 		ctx.JSON(http.StatusOK, model.Error(err.Error(), model.CodeAccountNotExists))
 		return
 	}

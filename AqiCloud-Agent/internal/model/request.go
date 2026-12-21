@@ -23,6 +23,53 @@ type AccountUpdateReq struct {
 	AvatarURL string `json:"avatarUrl"`
 }
 
+type UserQueryReq struct {
+	Current  int         `json:"current"`
+	PageSize int         `json:"pageSize"`
+	UserID   stringInt64 `json:"userId"`
+	Username string      `json:"username"`
+	Role     *int        `json:"role"`
+}
+
+func (s *UserQueryReq) UnmarshalJSON(data []byte) error {
+	type Alias UserQueryReq
+	aux := &struct {
+		UserID stringInt64 `json:"userId"`
+		*Alias
+	}{
+		Alias: (*Alias)(s),
+	}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+	s.UserID = aux.UserID
+	return nil
+}
+
+type UserUpdateReq struct {
+	UserID    stringInt64 `json:"userId"`
+	Username  *string     `json:"username"`
+	AvatarURL *string     `json:"avatarUrl"`
+	Email     *string     `json:"email"`
+	Capacity  *int64      `json:"capacity"`
+	Role      *int        `json:"role"`
+}
+
+func (s *UserUpdateReq) UnmarshalJSON(data []byte) error {
+	type Alias UserUpdateReq
+	aux := &struct {
+		UserID stringInt64 `json:"userId"`
+		*Alias
+	}{
+		Alias: (*Alias)(s),
+	}
+	if err := json.Unmarshal(data, &aux); err != nil {
+		return err
+	}
+	s.UserID = aux.UserID
+	return nil
+}
+
 type FolderCreateReq struct {
 	FolderName string `json:"folderName" binding:"required"`
 	ParentID   int64  `json:"parentId"`

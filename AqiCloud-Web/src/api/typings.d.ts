@@ -215,9 +215,9 @@ declare namespace API {
     sortField?: string;
     /** 排序顺序（默认升序） */
     sortOrder?: string;
-    userId?: number;
+    userId?: number | string;
     username?: string;
-    role?: string;
+    role?: string | number;
     createTime?: string;
     updateTime?: string;
   };
@@ -241,7 +241,7 @@ declare namespace API {
   };
 
   type UserUpdateRequest = {
-    userId?: number;
+    userId?: number | string;
     username?: string;
     avatarUrl?: string;
     email?: string;
@@ -257,7 +257,7 @@ declare namespace API {
 
   type UserDTO = {
     /** 用户ID */
-    id?: number;
+    id?: number | string;
     /* 根文件ID  */
     rootFileId?: string;
     /* 根文件夹名 */
@@ -288,10 +288,10 @@ declare namespace API {
   };
 
   type sDTO = {
-    accountId?: string;
-    id?: string;
-    totalSize: string;
-    usedSize: string;
+    accountId?: string | number;
+    id?: string | number;
+    totalSize?: string | number;
+    usedSize?: string | number;
   };
   // ==========文件相关==========
 

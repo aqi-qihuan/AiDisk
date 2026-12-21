@@ -124,7 +124,7 @@
             <template #default="{ row }">
               <div class="user-info-cell">
                 <el-image
-                  :src="row.avatarUrl || getDefaultAvatar(row.userId)"
+                  :src="row.avatarUrl || getDefaultAvatar(row.id)"
                   class="user-avatar"
                   fit="cover"
                 />
@@ -133,8 +133,8 @@
                   <div class="user-email">{{ row.email || "未设置邮箱" }}</div>
                   <div v-if="isMobile" class="user-meta-mobile">
                     {{ formatRole(row.role) }} ·
-                    {{ formatUsedStorage(row.storage) }}/{{
-                      formatTotalStorage(row.storage)
+                    {{ formatUsedStorage(row.storageDTO) }}/{{
+                      formatTotalStorage(row.storageDTO)
                     }}
                   </div>
                 </div>
@@ -148,15 +148,15 @@
                   <span class="storage-title">存储空间</span>
                   <span
                     class="storage-percentage"
-                    :class="getStoragePercentageClass(row.storage)"
+                    :class="getStoragePercentageClass(row.storageDTO)"
                   >
-                    {{ calculateStoragePercentage(row.storage) }}%
+                    {{ calculateStoragePercentage(row.storageDTO) }}%
                   </span>
                 </div>
                 <div class="storage-progress-wrapper">
                   <el-progress
-                    :percentage="calculateStoragePercentage(row.storage)"
-                    :status="getStorageStatus(row.storage)"
+                    :percentage="calculateStoragePercentage(row.storageDTO)"
+                    :status="getStorageStatus(row.storageDTO)"
                     :stroke-width="6"
                     :show-text="false"
                   />
@@ -165,13 +165,13 @@
                   <div class="storage-item">
                     <span class="storage-label">已使用</span>
                     <span class="storage-value used">{{
-                      formatUsedStorage(row.storage)
+                      formatUsedStorage(row.storageDTO)
                     }}</span>
                   </div>
                   <div class="storage-item">
                     <span class="storage-label">总容量</span>
                     <span class="storage-value total">{{
-                      formatTotalStorage(row.storage)
+                      formatTotalStorage(row.storageDTO)
                     }}</span>
                   </div>
                 </div>
@@ -533,26 +533,26 @@ const getRoleVariant = (role: number) => {
  * 格式化已使用存储
  * @param storage
  */
-const formatUsedStorage = (storage: API.StorageDTO | undefined) => {
+const formatUsedStorage = (storage: API.sDTO | undefined) => {
   if (!storage) return "0 B";
-  return calculateStorageSize(storage.storageSize || 0);
+  return calculateStorageSize(Number(storage.usedSize || 0));
 };
 
 /**
  * 格式化总存储
  * @param storage
  */
-const formatTotalStorage = (storage: API.StorageDTO | undefined) => {
+const formatTotalStorage = (storage: API.sDTO | undefined) => {
   if (!storage) return "0 B";
-  return calculateStorageSize(storage.totalStorageSize || 0);
+  return calculateStorageSize(Number(storage.totalSize || 0));
 };
 
 /**
  * 获取存储百分比样式类
  * @param storage
  */
-const getStoragePercentageClass = (storage: API.StorageDTO | undefined) => {
-  const percentage = Number(calculateStoragePercentage(storage));
+const getStoragePercentageClass = (storage: API.sDTO | undefined) => {
+  const percentage = calculateStoragePercentage(storage);
   if (percentage >= 80) return "danger";
   if (percentage >= 50) return "warning";
   return "success";
@@ -562,20 +562,19 @@ const getStoragePercentageClass = (storage: API.StorageDTO | undefined) => {
  * 计算存储使用百分比
  * @param storage
  */
-const calculateStoragePercentage = (storage: API.StorageDTO | undefined) => {
-  if (!storage || !storage.totalStorageSize) return 0;
-  return (
-    ((storage.storageSize || 0) / storage.totalStorageSize) *
-    100
-  ).toFixed(2);
+const calculateStoragePercentage = (storage: API.sDTO | undefined) => {
+  const total = Number(storage?.totalSize || 0);
+  if (!storage || total <= 0) return 0;
+  const used = Number(storage.usedSize || 0);
+  return Math.min(100, Number(((used / total) * 100).toFixed(2)));
 };
 
 /**
  * 获取存储状态
  * @param storage
  */
-const getStorageStatus = (storage: API.StorageDTO | undefined) => {
-  const percentage = Number(calculateStoragePercentage(storage));
+const getStorageStatus = (storage: API.sDTO | undefined) => {
+  const percentage = calculateStoragePercentage(storage);
   if (percentage > 80) return "exception";
   if (percentage > 50) return "warning";
   return "success";
@@ -604,7 +603,7 @@ const calculateStorageSize = (size: number | undefined) => {
  * 获取默认头像
  * @param userId
  */
-const getDefaultAvatar = (userId?: string) => {
+const getDefaultAvatar = (userId?: string | number) => {
   const seed = userId || Math.random().toString(36).substring(2, 15);
   return `https://api.dicebear.com/9.x/micah/svg?seed=${seed}`;
 };
@@ -614,9 +613,14 @@ const getDefaultAvatar = (userId?: string) => {
  * @param user
  */
 const openEditDialog = (user: API.UserDTO) => {
-  const { createTime, updateTime, storage, ...updateInfo } = user;
+  const totalBytes = Number(user.storageDTO?.totalSize || 0);
   editForm.value = {
-    ...updateInfo,
+    userId: user.id,
+    username: user.username,
+    email: user.email,
+    capacity: totalBytes > 0 ? Math.round(totalBytes / 1024 / 1024) : undefined,
+    role: user.role,
+    avatarUrl: user.avatarUrl,
   };
   editDialogVisible.value = true;
 };
@@ -627,11 +631,19 @@ const openEditDialog = (user: API.UserDTO) => {
 const updateUserInfo = async () => {
   updating.value = true;
   try {
-    // 确保 editForm 中包含了最新的 avatarUrl
+    const capacityMB = Number(editForm.value.capacity || 0);
     const updateData: API.UserUpdateRequest = {
-      ...editForm.value,
-      avatarUrl: editForm.value.avatarUrl, // 确保包含了头像 URL
+      userId: editForm.value.userId,
+      email: editForm.value.email,
+      avatarUrl: editForm.value.avatarUrl,
+      role: editForm.value.role,
     };
+    if (editForm.value.username?.trim()) {
+      updateData.username = editForm.value.username.trim();
+    }
+    if (capacityMB > 0) {
+      updateData.capacity = Math.round(capacityMB * 1024 * 1024);
+    }
 
     const res = await updateUser(updateData);
     if (res.data.code === 0) {
