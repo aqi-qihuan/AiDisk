@@ -533,6 +533,7 @@ watch(
   padding: 16px;
   border-top: 1px solid rgba(212, 168, 83, 0.15);
   background: rgba(13, 17, 23, 0.95);
+  -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 

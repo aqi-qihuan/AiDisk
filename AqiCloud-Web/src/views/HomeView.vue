@@ -342,7 +342,6 @@ const scrollToFeatures = () => {
 
 <style>
 /* HOK 暗色设计系统 — Home (页面级变量，不污染全局) */
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 .home-view {
   --primary: #f59e0b;
@@ -363,7 +362,7 @@ const scrollToFeatures = () => {
 
 <style scoped>
 .home-view {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   background: #0b0b10;
   overflow-x: hidden;
   font-family: var(--font-primary);
@@ -372,7 +371,7 @@ const scrollToFeatures = () => {
 /* ===== Hero Section ===== */
 .hero-section {
   position: relative;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   display: flex;
   align-items: center;
   padding: 120px 48px;

@@ -133,7 +133,7 @@
   </div>
 </template>
 <script lang="ts">
-import { defineComponent, ref, onMounted, nextTick, watch } from "vue";
+import { defineComponent, ref, onMounted, onUnmounted, nextTick, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import LoadingDots from "@/components/common/LoadingDots.vue";
 import { useLoginUserStore } from "@/store/user";
@@ -309,25 +309,37 @@ export default defineComponent({
       scrollToBottom();
     };
 
+    let vvHandler: (() => void) | null = null;
+    let vv: VisualViewport | null = null;
+
     onMounted(() => {
       scrollToBottom();
-      // 聚焦到输入框
-      if (textareaRef.value) {
+      // 仅桌面端自动聚焦，避免移动端进入页面即弹出软键盘
+      if (textareaRef.value && window.innerWidth > 768) {
         textareaRef.value.focus();
       }
 
-      // 移动端虚拟键盘适配
+      // 移动端虚拟键盘适配（卸载时移除监听）
       if (window.visualViewport) {
-        const viewport = window.visualViewport;
-        const onResize = () => {
-          const chatContainer = document.querySelector('.chat-container') as HTMLElement;
-          if (chatContainer) {
-            chatContainer.style.height = viewport.height + 'px';
+        vv = window.visualViewport;
+        vvHandler = () => {
+          const chatContainer = document.querySelector(
+            ".chat-container",
+          ) as HTMLElement | null;
+          if (chatContainer && vv) {
+            chatContainer.style.height = vv.height + "px";
           }
           scrollToBottom();
         };
-        viewport.addEventListener('resize', onResize);
-        viewport.addEventListener('scroll', onResize);
+        vv.addEventListener("resize", vvHandler);
+        vv.addEventListener("scroll", vvHandler);
+      }
+    });
+
+    onUnmounted(() => {
+      if (vv && vvHandler) {
+        vv.removeEventListener("resize", vvHandler);
+        vv.removeEventListener("scroll", vvHandler);
       }
     });
 
@@ -454,6 +466,7 @@ export default defineComponent({
     0 1px 3px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(212, 168, 83, 0.1);
   border-bottom-left-radius: 6px;
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(212, 168, 83, 0.15);
 }
@@ -496,6 +509,7 @@ export default defineComponent({
 
 .welcome-card {
   background: rgba(20, 22, 40, 0.8);
+  -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
   border-radius: 24px;
   padding: var(--ds-spacing-8);

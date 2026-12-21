@@ -224,7 +224,7 @@ const functionalColors = [
 <style scoped>
 /* Container */
 .design-system-demo {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   background-color: rgba(219, 39, 119, 0.04);
   padding: 24px;
   box-sizing: border-box;

@@ -571,10 +571,9 @@ const techs = [
 
 <style scoped>
 /* ===== HOK Design System - About Page ===== */
-@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 .about-view {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   background: var(--p-bg-dark);
   font-family: var(--font-body);
   overflow-x: hidden;
@@ -634,6 +633,7 @@ const techs = [
   color: var(--p-secondary);
   font-weight: 500;
   margin-bottom: 24px;
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 

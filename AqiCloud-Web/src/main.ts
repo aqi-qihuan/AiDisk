@@ -1,6 +1,5 @@
 import "@/access";
 import "@/styles/design-tokens.css";
-import "bytemd/dist/index.css";
 import ElementPlus from "element-plus";
 import "element-plus/dist/index.css";
 import zhCn from "element-plus/es/locale/lang/zh-cn";

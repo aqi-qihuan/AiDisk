@@ -47,7 +47,7 @@
 
 <style scoped>
 #user-layout {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;

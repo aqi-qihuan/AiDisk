@@ -1,42 +1,22 @@
 import ACCESS_ENUM from "@/access/accessEnum";
-import UserLayout from "@/layouts/UserLayout.vue";
-import AboutView from "@/views/AboutView.vue";
 import HomeView from "@/views/HomeView.vue";
-import AdminUserView from "@/views/admin/AdminUserView.vue";
-import FileView from "@/views/file/FileView.vue";
-import MyShareView from "@/views/file/MyShareView.vue";
-import RecycleView from "@/views/file/RecycleView.vue";
-import LoginView from "@/views/user/LoginView.vue";
-import RegisterView from "@/views/user/RegisterView.vue";
-import NoAuthView from "@/views/error/NoAuthView.vue";
-import NotFoundView from "@/views/error/NotFoundView.vue";
-import ServerErrorView from "@/views/error/ServerErrorView.vue";
 import { RouteRecordRaw } from "vue-router";
-import SearchView from "@/views/file/Search.vue";
-import PictureView from "@/views/file/Picture.vue";
-import ChatView from "@/views/file/Chat.vue";
-import DocumentView from "@/views/file/Document.vue";
-import AnswerView from "@/views/file/Answer.vue";
-import DesignSystemDemo from "@/components/design-system/DesignSystemDemo.vue";
-import ComponentUsage from "@/components/design-system/ComponentUsage.vue";
-import TermsView from "@/views/TermsView.vue";
-import PrivacyView from "@/views/PrivacyView.vue";
 
 export const routes: Array<RouteRecordRaw> = [
   {
     path: "/user",
     name: "用户",
-    component: UserLayout,
+    component: () => import("@/layouts/UserLayout.vue"),
     children: [
       {
         path: "/user/login",
         name: "用户登录",
-        component: LoginView,
+        component: () => import("@/views/user/LoginView.vue"),
       },
       {
         path: "/user/register",
         name: "用户注册",
-        component: RegisterView,
+        component: () => import("@/views/user/RegisterView.vue"),
       },
     ],
     meta: {
@@ -54,7 +34,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/design-system",
     name: "设计系统",
-    component: DesignSystemDemo,
+    component: () => import("@/components/design-system/DesignSystemDemo.vue"),
     meta: {
       hideInMenu: true,
       access: ACCESS_ENUM.NOT_LOGIN,
@@ -63,7 +43,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/component-usage",
     name: "组件使用示例",
-    component: ComponentUsage,
+    component: () => import("@/components/design-system/ComponentUsage.vue"),
     meta: {
       hideInMenu: true,
       access: ACCESS_ENUM.NOT_LOGIN,
@@ -72,13 +52,13 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/file",
     name: "文件",
-    component: FileView,
+    component: () => import("@/views/file/FileView.vue"),
     meta: { isAuth: true }, // 需要登录
   },
   {
     path: "/admin/user",
     name: "管理",
-    component: AdminUserView,
+    component: () => import("@/views/admin/AdminUserView.vue"),
     meta: {
       access: ACCESS_ENUM.ADMIN,
       isAuth: true,
@@ -87,7 +67,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/about",
     name: "关于",
-    component: AboutView,
+    component: () => import("@/views/AboutView.vue"),
     meta: {
       access: ACCESS_ENUM.NOT_LOGIN,
       isAuth: true,
@@ -96,7 +76,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/terms",
     name: "使用条款",
-    component: TermsView,
+    component: () => import("@/views/TermsView.vue"),
     meta: {
       access: ACCESS_ENUM.NOT_LOGIN,
       hideInMenu: true,
@@ -105,7 +85,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/privacy",
     name: "隐私政策",
-    component: PrivacyView,
+    component: () => import("@/views/PrivacyView.vue"),
     meta: {
       access: ACCESS_ENUM.NOT_LOGIN,
       hideInMenu: true,
@@ -114,7 +94,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/share",
     name: "我的分享",
-    component: MyShareView,
+    component: () => import("@/views/file/MyShareView.vue"),
     meta: {
       hideInMenu: true,
       isAuth: true,
@@ -123,7 +103,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/recycle",
     name: "回收站",
-    component: RecycleView,
+    component: () => import("@/views/file/RecycleView.vue"),
     meta: {
       hideInMenu: true,
       isAuth: true,
@@ -132,7 +112,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/AI",
     name: "人工智能",
-    component: MyShareView,
+    component: () => import("@/views/file/MyShareView.vue"),
     meta: {
       hideInMenu: true,
       isAuth: true,
@@ -142,7 +122,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/Answer",
     name: "AI网盘智答",
-    component: AnswerView,
+    component: () => import("@/views/file/Answer.vue"),
     meta: {
       hideInMenu: true,
       isAuth: true,
@@ -152,7 +132,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/Chat",
     name: "AI聊天智能助理-可联网",
-    component: ChatView,
+    component: () => import("@/views/file/Chat.vue"),
     meta: {
       hideInMenu: true,
       isAuth: true,
@@ -161,7 +141,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/Document",
     name: "AI在线文档助手",
-    component: DocumentView,
+    component: () => import("@/views/file/Document.vue"),
     meta: {
       hideInMenu: true,
       isAuth: true,
@@ -170,7 +150,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/picture",
     name: "图片管理",
-    component: PictureView,
+    component: () => import("@/views/file/Picture.vue"),
     meta: {
       hideInMenu: true,
       isAuth: true,
@@ -189,7 +169,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/403",
     name: "403",
-    component: NoAuthView,
+    component: () => import("@/views/error/NoAuthView.vue"),
     meta: {
       hideInMenu: true,
     },
@@ -197,7 +177,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/404",
     name: "404",
-    component: NotFoundView,
+    component: () => import("@/views/error/NotFoundView.vue"),
     meta: {
       hideInMenu: true,
     },
@@ -205,7 +185,7 @@ export const routes: Array<RouteRecordRaw> = [
   {
     path: "/500",
     name: "500",
-    component: ServerErrorView,
+    component: () => import("@/views/error/ServerErrorView.vue"),
     meta: {
       hideInMenu: true,
     },

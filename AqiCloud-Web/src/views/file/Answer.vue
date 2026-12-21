@@ -625,6 +625,7 @@ export default defineComponent({
     0 1px 3px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(212, 168, 83, 0.1);
   border-bottom-left-radius: 6px;
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(212, 168, 83, 0.15);
 }
@@ -650,6 +651,7 @@ export default defineComponent({
 
 .welcome-card {
   background: rgba(20, 22, 40, 0.8);
+  -webkit-backdrop-filter: blur(24px);
   backdrop-filter: blur(24px);
   border-radius: 24px;
   padding: var(--ds-spacing-8);

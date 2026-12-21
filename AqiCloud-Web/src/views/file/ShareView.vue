@@ -731,7 +731,7 @@ onMounted(() => {
 /* 验证页面 */
 .verify-page {
   display: flex;
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   position: relative;
   overflow: hidden;
 }
@@ -949,7 +949,7 @@ onMounted(() => {
 
 /* 文件列表容器 */
 .file-container {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   padding-bottom: 100px;
 }
 
@@ -959,7 +959,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
   position: relative;
   z-index: 1;

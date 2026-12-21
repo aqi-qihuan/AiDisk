@@ -219,7 +219,7 @@ const submitQuestion = async () => {
 .search-container {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  height: 100vh; height: 100dvh;
   background: linear-gradient(135deg, #d4a853 0%, #a855f7 100%);
 }
 

@@ -81,7 +81,7 @@ import DSButton from "@/components/design-system/DSButton.vue";
 
 <style scoped>
 .error-page {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;

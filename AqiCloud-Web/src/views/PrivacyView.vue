@@ -831,7 +831,7 @@ const closeMobileToc = () => {
 <style scoped>
 /* ===== HOK 暗色主题 - Privacy ===== */
 .privacy-page {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   background: #14141c;
   font-family: var(--font-primary);
   overflow-x: hidden;

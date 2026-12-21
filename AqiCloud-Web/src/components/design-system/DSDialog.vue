@@ -258,9 +258,9 @@ watch(
 
 .ds-dialog-fullscreen {
   width: 100vw;
-  height: 100vh;
+  height: 100vh; height: 100dvh;
   max-width: 100vw;
-  max-height: 100vh;
+  max-height: 100vh; height: 100dvh;
   border-radius: 0;
 }
 

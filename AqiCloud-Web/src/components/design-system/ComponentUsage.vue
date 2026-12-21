@@ -287,7 +287,7 @@ const handleClose = () => {
 
 <style scoped>
 .component-usage-demo {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   background-color: var(--color-bg-card, #1A1A24);
   padding: 24px;
   box-sizing: border-box;

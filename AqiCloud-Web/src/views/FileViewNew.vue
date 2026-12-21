@@ -341,7 +341,7 @@ const batchDelete = () => {
 .file-view {
   padding: 32px 48px;
   background: var(--color-gray-50, #f9fafb);
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
 }
 
 /* Page Header */

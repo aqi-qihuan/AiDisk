@@ -389,6 +389,7 @@ watch(
   justify-content: space-between;
   padding: 16px 24px;
   background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(102, 126, 234, 0.1);
   position: relative;

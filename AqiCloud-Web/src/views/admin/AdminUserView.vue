@@ -643,7 +643,7 @@ watchEffect(() => {
 
 <style scoped>
 .admin-user-view {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   padding: var(--ds-spacing-lg);
   background: linear-gradient(135deg, #0B0B10 0%, #1A1A24 100%);
 }
@@ -1229,7 +1229,7 @@ watchEffect(() => {
 
 /* ===== 页面容器 ===== */
 .admin-user-view {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   padding: var(--spacing-lg);
   background: var(--color-bg);
 }

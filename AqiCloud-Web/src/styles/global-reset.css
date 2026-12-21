@@ -395,7 +395,7 @@ th {
 /* Width & Height */
 .w-full { width: 100%; }
 .h-full { height: 100%; }
-.min-h-screen { min-height: 100vh; }
+.min-h-screen { min-height: 100vh; min-height: 100dvh; }
 
 /* Border Radius */
 .rounded-sm { border-radius: var(--radius-sm, 4px); }

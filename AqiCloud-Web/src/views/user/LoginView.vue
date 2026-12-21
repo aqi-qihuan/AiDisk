@@ -452,7 +452,7 @@ const handleSubmit = async () => {
     border-left: none;
     border-right: none;
     padding: 48px 24px 32px;
-    min-height: 100vh;
+    min-height: 100vh; min-height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;

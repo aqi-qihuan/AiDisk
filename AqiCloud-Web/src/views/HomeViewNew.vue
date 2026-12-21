@@ -403,10 +403,9 @@ const scrollToFeatures = () => {
 
 <style scoped>
 /* Import Inter font */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 .home-view {
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
   background: var(--color-gray-50, #f9fafb);
   font-family:
     "Inter",

@@ -153,6 +153,8 @@ onUnmounted(() => {
 
 .context-menu-item {
   padding: var(--spacing-sm, 10px) var(--spacing-md, 16px);
+  min-height: 44px;
+  box-sizing: border-box;
   cursor: pointer;
   display: flex;
   align-items: center;

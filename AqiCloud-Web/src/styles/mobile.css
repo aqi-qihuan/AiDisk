@@ -78,13 +78,20 @@ button:active,
     padding: 10px 16px;
   }
 
+  /* 表单控件：16px 防止 iOS 聚焦自动缩放，44px 满足触控最小热区 */
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select,
   .el-input__inner,
-  .el-textarea__inner {
-    font-size: 14px;
+  .el-textarea__inner,
+  .el-select .el-input__inner {
+    font-size: 16px !important;
   }
 
-  .el-select .el-input__inner {
-    font-size: 14px;
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    min-height: 44px;
   }
 
   /* Dialog适配 */
@@ -142,15 +149,25 @@ button:active,
   }
 
   .el-pager li {
-    min-width: 32px;
-    height: 32px;
-    line-height: 32px;
-    font-size: 13px;
+    min-width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 14px;
   }
 
   .el-pagination button {
-    min-width: 32px;
-    height: 32px;
+    min-width: 44px;
+    height: 44px;
+  }
+
+  /* 表格内复选框热区放大到 44px */
+  .el-table .el-checkbox {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
   }
 
   /* Card适配 */

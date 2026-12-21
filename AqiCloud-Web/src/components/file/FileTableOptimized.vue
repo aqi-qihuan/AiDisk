@@ -550,6 +550,7 @@ const tableRowClassName = () => {
   padding: 12px 16px;
   margin-bottom: 8px;
   background: rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-radius: 12px;
   border: 1px solid rgba(0, 0, 0, 0.04);

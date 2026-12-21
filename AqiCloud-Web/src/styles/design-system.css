@@ -7,7 +7,6 @@
  */
 
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* ===================================
    CSS Variables - HOK Dark Theme
@@ -305,7 +304,7 @@ body {
   line-height: var(--leading-relaxed);
   color: var(--color-text-primary);
   background-color: var(--color-bg);
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
 }
 
 /* ===================================
@@ -586,8 +585,8 @@ body {
 .w-full { width: 100%; }
 .w-auto { width: auto; }
 .h-full { height: 100%; }
-.h-screen { height: 100vh; }
-.min-h-screen { min-height: 100vh; }
+.h-screen { height: 100vh; height: 100dvh; }
+.min-h-screen { min-height: 100vh; min-height: 100dvh; }
 
 /* ===================================
    Overflow Utilities

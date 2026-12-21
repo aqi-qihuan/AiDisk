@@ -10,7 +10,7 @@
     >
       <el-table-column
         type="selection"
-        :width="isMobile ? 40 : 55"
+        :width="isMobile ? 44 : 55"
         class-name="selection-col"
       />
       <el-table-column
@@ -67,6 +67,23 @@
       >
         <template #default="scope">
           {{ formatDateTime(scope.row.gmtModified) }}
+        </template>
+      </el-table-column>
+      <el-table-column
+        v-if="isMobile"
+        width="44"
+        align="center"
+        class-name="actions-col"
+      >
+        <template #default="scope">
+          <button
+            class="mobile-more-btn"
+            type="button"
+            aria-label="更多操作"
+            @click.stop="handleContextMenu($event, scope.row)"
+          >
+            ⋯
+          </button>
         </template>
       </el-table-column>
     </el-table>
@@ -351,10 +368,29 @@ const tableRowClassName = (): string => {
     min-width: 100%;
   }
 
-  /* 选择框列缩小 */
+  /* 选择框列（含 44px 触控热区） */
   ::v-deep(.selection-col) {
-    width: 40px !important;
-    min-width: 40px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+  }
+
+  .mobile-more-btn {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #d4a853;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .mobile-more-btn:active {
+    opacity: 0.7;
   }
 
   ::v-deep(.selection-col) .el-checkbox {
@@ -382,16 +418,16 @@ const tableRowClassName = (): string => {
 
   ::v-deep(.el-table__header) th {
     font-size: 13px;
-    padding: 10px 4px;
+    padding: 6px 4px;
   }
 
   ::v-deep(.el-table__body) td {
-    padding: 10px 4px;
+    padding: 6px 4px;
     font-size: 13px;
   }
 
   ::v-deep(.custom-row) {
-    height: 48px;
+    height: 56px;
   }
 
   /* 文件图标缩小 */
@@ -413,11 +449,11 @@ const tableRowClassName = (): string => {
 
   ::v-deep(.el-table__header) th {
     font-size: 12px;
-    padding: 8px 2px;
+    padding: 4px 2px;
   }
 
   ::v-deep(.el-table__body) td {
-    padding: 8px 2px;
+    padding: 4px 2px;
     font-size: 12px;
   }
 }
