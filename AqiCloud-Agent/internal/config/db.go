@@ -2,6 +2,7 @@ package config
 
 import (
 	"fmt"
+	"log"
 	"sync"
 
 	"github.com/aqi/AqiCloud-Agent/internal/model"
@@ -23,7 +24,8 @@ func GetDB() *gorm.DB {
 
 		var err error
 		db, err = gorm.Open(mysql.Open(dsn), &gorm.Config{
-			Logger: logger.Default.LogMode(logger.Silent),
+			Logger:                                   logger.Default.LogMode(logger.Silent),
+			DisableForeignKeyConstraintWhenMigrating: true,
 		})
 		if err != nil {
 			panic("数据库连接失败: " + err.Error())
@@ -34,7 +36,7 @@ func GetDB() *gorm.DB {
 
 func AutoMigrate() {
 	db := GetDB()
-	db.AutoMigrate(
+	err := db.AutoMigrate(
 		&model.Account{},
 		&model.Storage{},
 		&model.AccountFile{},
@@ -42,7 +44,8 @@ func AutoMigrate() {
 		&model.Share{},
 		&model.ShareFile{},
 		&model.FileChunk{},
-		&model.FileType{},
-		&model.FileSuffix{},
 	)
+	if err != nil {
+		log.Printf("⚠ 数据库自动迁移失败: %v", err)
+	}
 }

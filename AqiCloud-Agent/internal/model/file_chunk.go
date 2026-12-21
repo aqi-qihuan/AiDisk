@@ -4,7 +4,7 @@ import "time"
 
 type FileChunk struct {
 	ID          int64     `gorm:"column:id;primaryKey" json:"id"`
-	Identifier  string    `gorm:"column:identifier" json:"identifier"`
+	Identifier  string    `gorm:"column:identifier;size:500" json:"identifier"`
 	UploadID    string    `gorm:"column:upload_id" json:"uploadId"`
 	FileName    string    `gorm:"column:file_name" json:"fileName"`
 	BucketName  string    `gorm:"column:bucket_name" json:"bucketName"`
@@ -20,18 +20,18 @@ type FileChunk struct {
 func (FileChunk) TableName() string { return "file_chunk" }
 
 type FileChunkDTO struct {
-	ID           int64          `json:"id"`
-	Identifier   string         `json:"identifier"`
-	UploadID     string         `json:"uploadId"`
-	FileName     string         `json:"fileName"`
-	BucketName   string         `json:"bucketName"`
-	ObjectKey    string         `json:"objectKey"`
-	TotalSize    int64          `json:"totalSize"`
-	ChunkSize    int64          `json:"chunkSize"`
-	ChunkNum     int            `json:"chunkNum"`
-	AccountID    int64          `json:"accountId"`
-	Finished     bool           `json:"finished"`
-	ExitPartList []PartSummary  `json:"exitPartList"`
+	ID           int64         `json:"id"`
+	Identifier   string        `json:"identifier"`
+	UploadID     string        `json:"uploadId"`
+	FileName     string        `json:"fileName"`
+	BucketName   string        `json:"bucketName"`
+	ObjectKey    string        `json:"objectKey"`
+	TotalSize    int64         `json:"totalSize"`
+	ChunkSize    int64         `json:"chunkSize"`
+	ChunkNum     int           `json:"chunkNum"`
+	AccountID    int64         `json:"accountId"`
+	Finished     bool          `json:"finished"`
+	ExitPartList []PartSummary `json:"exitPartList"`
 }
 
 // PartSummary mirrors AWS SDK PartSummary / Java com.amazonaws.services.s3.model.PartSummary

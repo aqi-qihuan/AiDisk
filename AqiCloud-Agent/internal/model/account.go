@@ -42,7 +42,7 @@ type Account struct {
 	Username    string    `gorm:"column:username" json:"username"`
 	Password    string    `gorm:"column:password" json:"-"`
 	AvatarURL   string    `gorm:"column:avatar_url" json:"avatarUrl"`
-	Phone       string    `gorm:"column:phone" json:"phone"`
+	Phone       string    `gorm:"column:phone;size:255" json:"phone"`
 	Email       string    `gorm:"column:email" json:"email"`
 	Role        string    `gorm:"column:role" json:"role"`
 	Del         bool      `gorm:"column:del" json:"del"`
