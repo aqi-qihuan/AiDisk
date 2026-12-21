@@ -27,6 +27,8 @@ AqiCloud-Agent 是一个基于 Go 语言开发的 AI 智能化云盘系统后端
 - 📚 **完整 API 文档** - 基于 Swagger 的自动化 API 文档
 - 🐳 **容器化部署** - 提供 Dockerfile，支持容器化部署
 
+> ℹ️ **对象存储说明（生产环境）**：生产环境的 MinIO 已被 **RustFS 1.0.0** 替代（S3 兼容，容器 `aurora-rustfs:9000`，经 nginx `/minio/`、`/avatar/` 代理）。代码与环境变量名沿用 `MINIO_*` 前缀，只需把 `MINIO_ENDPOINT` 等值指向 RustFS 端点；存储桶 `ai-pan`、`avatar` 不变。不要依赖 `aurora-minio` 别名（RustFS 重建后已消失）。本地开发仍可用 MinIO 做 S3 兼容测试。
+
 ## 🛠️ 技术栈
 
 ### 后端框架
@@ -37,7 +39,7 @@ AqiCloud-Agent 是一个基于 Go 语言开发的 AI 智能化云盘系统后端
 
 ### 数据存储
 - **数据库**: MySQL 8.0+
-- **对象存储**: MinIO / AWS S3 兼容存储
+- **对象存储**: RustFS 1.0.0（生产，S3 兼容，已替代 MinIO）/ MinIO（本地测试可选）
 
 ### AI 服务
 - **DashScope API** (阿里云百炼)
@@ -100,7 +102,7 @@ AqiCloud-Agent/
 
 - **Go**: 1.27.5 或更高版本
 - **MySQL**: 8.0 或更高版本
-- **MinIO**: 最新版本（或使用 AWS S3）
+- **对象存储**: RustFS 1.0.0（生产；本地可用 MinIO / AWS S3 兼容服务测试）
 - **(可选) Ollama**: 用于本地 AI 模型部署
 
 ### 方式一：从源码构建
@@ -136,6 +138,7 @@ MYSQL_USER=root
 MYSQL_PASSWORD=your_password
 MYSQL_DATABASE=aqi-cloud-pan
 
+# 生产环境指向 RustFS（aurora-rustfs:9000）；本地测试可用 MinIO（localhost:9000）
 MINIO_ENDPOINT=localhost:9000
 MINIO_ACCESS_KEY=your_access_key
 MINIO_SECRET_KEY=your_secret_key
@@ -214,6 +217,7 @@ services:
       - mysql_data:/var/lib/mysql
     restart: unless-stopped
 
+  # 本地测试用的 MinIO（生产环境由共享的 RustFS 承载，不在此处启动）
   minio:
     image: minio/minio:latest
     command: server /data --console-address ":9001"
@@ -252,10 +256,10 @@ docker-compose up -d
 | `MYSQL_USER` | MySQL 用户名 | - | ✅ |
 | `MYSQL_PASSWORD` | MySQL 密码 | - | ✅ |
 | `MYSQL_DATABASE` | MySQL 数据库名 | - | ✅ |
-| `MINIO_ENDPOINT` | MinIO 端点地址 | - | ✅ |
-| `MINIO_ACCESS_KEY` | MinIO 访问密钥 | - | ✅ |
-| `MINIO_SECRET_KEY` | MinIO 秘密密钥 | - | ✅ |
-| `MINIO_BUCKET` | MinIO 存储桶名 | ai-pan | ❌ |
+| `MINIO_ENDPOINT` | S3 端点地址（生产为 RustFS `aurora-rustfs:9000`） | - | ✅ |
+| `MINIO_ACCESS_KEY` | S3 访问密钥（RustFS AK） | - | ✅ |
+| `MINIO_SECRET_KEY` | S3 秘密密钥（RustFS SK） | - | ✅ |
+| `MINIO_BUCKET` | 存储桶名（RustFS/MinIO 通用） | ai-pan | ❌ |
 | `MINIO_AVATAR_BUCKET` | 头像存储桶名 | avatar | ❌ |
 | `JWT_SECRET` | JWT 密钥（至少 32 字符） | - | ✅ |
 | `JWT_LOGIN_SUBJECT` | 登录 JWT 主题 | AQI | ❌ |
@@ -269,9 +273,11 @@ docker-compose up -d
 | `DEFAULT_STORAGE_SIZE` | 默认存储空间（字节） | 10737418240 (10GB) | ❌ |
 | `MAX_UPLOAD_SIZE` | 单次上传最大大小（字节） | 104857600 (100MB) | ❌ |
 
-### MinIO 配置指南
+### 对象存储配置指南（RustFS / MinIO）
 
-1. **安装 MinIO**
+> 生产环境由 **RustFS 1.0.0** 提供 S3 兼容对象存储（`aurora-rustfs:9000`），由共享平台维护，AiDisk 侧不重建该容器。下方 Docker 示例为**本地测试**用的 MinIO，二者 S3 协议兼容、配置方式一致。
+
+1. **本地启动 MinIO（仅测试用）**
 
 ```bash
 # Docker 方式
@@ -284,9 +290,9 @@ docker run -d -p 9000:9000 -p 9001:9001 \
 
 2. **创建存储桶**
 
-访问 MinIO 控制台：http://localhost:9001
-- 使用默认凭证登录（minioadmin/minioadmin）
-- 创建 `ai-pan` 和 `avatar` 两个存储桶
+访问控制台：http://localhost:9001
+- 本地 MinIO 使用默认凭证登录（minioadmin/minioadmin）
+- 创建 `ai-pan` 和 `avatar` 两个存储桶（生产环境在 RustFS 上同名）
 
 3. **配置 .env**
 
@@ -627,7 +633,7 @@ git push origin feature/your-feature-name
 
 - [Gin](https://gin-gonic.com/) - Web 框架
 - [GORM](https://gorm.io/) - ORM 库
-- [MinIO](https://min.io/) - 对象存储
+- [RustFS](https://rustfs.com/) - 对象存储（生产使用，S3 兼容，已替代 MinIO）
 - [Swag](https://github.com/swaggo/swag) - Swagger 文档生成
 
 ---
@@ -635,9 +641,9 @@ git push origin feature/your-feature-name
 
 cd C:\Users\aqi\Desktop\AIPAN-LLM\AiDisk\AqiCloud-Agent
 
-# 2. 设置环境变量并编译
+# 2. 设置环境变量并编译（推荐加 go1.27.5 运行时基线参数）
 
-$env:CGO_ENABLED="0"; $env:GOOS="linux"; $env:GOARCH="amd64"; go build -ldflags "-w -s" -o AqiCloud-Agent ./cmd/server
+$env:CGO_ENABLED="0"; $env:GOOS="linux"; $env:GOARCH="amd64"; $env:GOFLAGS="-trimpath -tags=netgo"; go build -ldflags "-s -w" -o AqiCloud-Agent ./cmd/server
 
 # 3. 检查生成的文件
 

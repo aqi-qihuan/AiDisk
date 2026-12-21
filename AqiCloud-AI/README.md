@@ -15,6 +15,8 @@
 
 AqiCloud-Ai 是一个基于 Go 语言和 Eino AI Agent 框架开发的轻量级 AI 智能体中心，提供聊天、文档处理、网盘查询三大 Agent 能力。系统采用 RESTful API 设计，集成多种 AI 服务（Ollama、OpenAI Compatible），空载内存仅 ~55MB，适合资源受限环境部署。
 
+> ℹ️ **对象存储说明**：AqiCloud-Ai 本身不直连对象存储，仅依赖 MySQL 与 Redis。同生态的网盘服务 AqiCloud-Agent 已将 MinIO 替换为 **RustFS 1.0.0**（S3 兼容，生产容器 `aurora-rustfs:9000`）。两者共享 MySQL 与 Redis；若通过 Agent 间接读写文件/头像，实际后端是 RustFS。
+
 ### ✨ 核心特性
 
 - 🤖 **AI 聊天助理** — 对话历史、上下文摘要、实时搜索（Web Search Tool）

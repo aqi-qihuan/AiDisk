@@ -23,6 +23,8 @@ AiDisk 是一个基于 Go + Vue 3 开发的 AI 智能云盘系统，提供完整
 
 系统采用微服务模式部署，各服务职责清晰，支持 Docker Compose 一键部署。
 
+> ℹ️ **对象存储说明（生产环境）**：生产环境的 MinIO 已被 **RustFS 1.0.0** 替代（S3 兼容，容器 `aurora-rustfs:9000`，经 nginx `/minio/`、`/avatar/` 代理）。迁移主因是许可证（AGPLv3）与供应链安全。为保持代码兼容，环境变量名仍沿用 `MINIO_*`（`MINIO_ENDPOINT` / `MINIO_ACCESS_KEY` / `MINIO_SECRET_KEY` / `MINIO_BUCKET` / `MINIO_AVATAR_BUCKET`），只需把值指向 RustFS 端点；存储桶 `ai-pan`、`avatar` 不变。**不要依赖 `aurora-minio` 别名**（RustFS 重建后该别名已消失）。本地开发仍可用 MinIO 做 S3 兼容测试，但生产统一为 RustFS。
+
 ---
 
 ## ✨ 核心特性
@@ -135,7 +137,7 @@ docker-compose logs -f
 - **前端界面**: http://localhost:8081
 - **Agent API**: http://localhost:9090
 - **AI API**: http://localhost:8000
-- **MinIO 控制台**: http://localhost:9001
+- **对象存储控制台（RustFS / MinIO）**: http://localhost:9001
 - **Swagger 文档**: http://localhost:9090/swagger/index.html
 
 ---
@@ -152,7 +154,7 @@ docker-compose logs -f
 | **Node.js** | >= 26.14.0（npm >= 11.21.3） | 前端构建 |
 | **MySQL** | >= 8.0 | 数据库 |
 | **Redis** | >= 7.0 | 缓存（AI 服务需要）|
-| **MinIO** | latest | 对象存储 |
+| **RustFS** | 1.0.0 | 对象存储（S3 兼容，已替代 MinIO；本地可用 MinIO 测试） |
 | **(可选) Ollama** | latest | 本地 LLM 部署 |
 
 #### 2. 安装依赖
@@ -166,7 +168,9 @@ cd ../AqiCloud-AI && go mod download
 cd AqiCloud-Web && npm install
 ```
 
-#### 3. 启动依赖服务（MySQL + Redis + MinIO）
+#### 3. 启动依赖服务（MySQL + Redis + 对象存储）
+
+> 本地测试可用 MinIO（如下示例）；生产环境统一使用 RustFS 1.0.0，二者均为 S3 兼容协议，配置方式一致。
 
 **使用 Docker 快速启动：**
 
@@ -206,6 +210,7 @@ MYSQL_USER=root
 MYSQL_PASSWORD=你的密码
 MYSQL_DATABASE=aqi-cloud-pan
 
+# 生产环境指向 RustFS（aurora-rustfs:9000）；本地测试可用 MinIO（localhost:9000）
 MINIO_ENDPOINT=localhost:9000
 MINIO_ACCESS_KEY=你的key
 MINIO_SECRET_KEY=你的密码
@@ -278,10 +283,10 @@ make build-frontend # 前端
 | `MYSQL_USER` | MySQL 用户 | - | ✅ |
 | `MYSQL_PASSWORD` | MySQL 密码 | - | ✅ |
 | `MYSQL_DATABASE` | MySQL 数据库 | - | ✅ |
-| `MINIO_ENDPOINT` | MinIO 端点 | - | ✅ |
-| `MINIO_ACCESS_KEY` | MinIO 访问密钥 | - | ✅ |
-| `MINIO_SECRET_KEY` | MinIO 秘密密钥 | - | ✅ |
-| `MINIO_BUCKET` | MinIO 桶名 | ai-pan | ❌ |
+| `MINIO_ENDPOINT` | S3 端点（生产为 RustFS `aurora-rustfs:9000`） | - | ✅ |
+| `MINIO_ACCESS_KEY` | S3 访问密钥（RustFS AK） | - | ✅ |
+| `MINIO_SECRET_KEY` | S3 秘密密钥（RustFS SK） | - | ✅ |
+| `MINIO_BUCKET` | 桶名（RustFS/MinIO 通用） | ai-pan | ❌ |
 | `JWT_SECRET` | JWT 密钥（至少 32 字符） | - | ✅ |
 | `JWT_ALGORITHM` | JWT 算法 | HS256 | ❌ |
 | `JWT_EXPIRE_DAYS` | Token 过期天数 | 7 | ❌ |
@@ -672,7 +677,7 @@ MIT 许可证允许：
 
 - [Gin](https://gin-gonic.com/) - Web 框架
 - [GORM](https://gorm.io/) - ORM 库
-- [MinIO](https://min.io/) - 对象存储
+- [RustFS](https://rustfs.com/) - 对象存储（生产使用，S3 兼容，已替代 MinIO）
 - [Redis](https://redis.io/) - 缓存数据库
 - [Eino](https://github.com/cloudwego/eino) - AI Agent 框架
 - [JWT](https://github.com/golang-jwt/jwt) - JWT 认证
