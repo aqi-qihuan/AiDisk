@@ -97,6 +97,7 @@
           </div>
         </div>
         <el-table
+          :key="isMobile ? 'mobile' : 'desktop'"
           :data="dataList"
           style="width: 100%"
           stripe
@@ -106,6 +107,7 @@
           element-loading-text="加载中..."
         >
           <el-table-column
+            v-if="!isMobile"
             type="index"
             label="序号"
             width="60"
@@ -118,7 +120,7 @@
                   (searchParams.pageSize ?? 10)
             "
           />
-          <el-table-column label="用户信息" min-width="200">
+          <el-table-column label="用户信息" :min-width="isMobile ? 180 : 200">
             <template #default="{ row }">
               <div class="user-info-cell">
                 <el-image
@@ -129,11 +131,17 @@
                 <div class="user-details">
                   <div class="user-name">{{ row.username }}</div>
                   <div class="user-email">{{ row.email || "未设置邮箱" }}</div>
+                  <div v-if="isMobile" class="user-meta-mobile">
+                    {{ formatRole(row.role) }} ·
+                    {{ formatUsedStorage(row.storage) }}/{{
+                      formatTotalStorage(row.storage)
+                    }}
+                  </div>
                 </div>
               </div>
             </template>
           </el-table-column>
-          <el-table-column label="存储空间" min-width="240">
+          <el-table-column v-if="!isMobile" label="存储空间" min-width="240">
             <template #default="{ row }">
               <div class="storage-cell">
                 <div class="storage-header">
@@ -170,14 +178,14 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column label="角色" width="100" align="center">
+          <el-table-column v-if="!isMobile" label="角色" width="100" align="center">
             <template #default="{ row }">
               <DSTag :variant="getRoleVariant(row.role)" class="role-tag">
                 {{ formatRole(row.role) }}
               </DSTag>
             </template>
           </el-table-column>
-          <el-table-column label="更新时间" width="160">
+          <el-table-column v-if="!isMobile" label="更新时间" width="160">
             <template #default="{ row }">
               <div class="time-cell">
                 <el-icon><Clock /></el-icon>
@@ -185,7 +193,7 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column label="创建时间" width="160">
+          <el-table-column v-if="!isMobile" label="创建时间" width="160">
             <template #default="{ row }">
               <div class="time-cell">
                 <el-icon><Calendar /></el-icon>
@@ -195,8 +203,7 @@
           </el-table-column>
           <el-table-column
             label="操作"
-            width="100"
-            fixed="right"
+            :width="isMobile ? 88 : 100"
             align="center"
           >
             <template #default="{ row }">
@@ -385,7 +392,7 @@
 import { listUsersByPage, updateUser } from "@/api/user";
 import ImageUpload from "@/components/common/ImageUpload.vue";
 import { ElMessage } from "element-plus";
-import { ref, watchEffect } from "vue";
+import { ref, watchEffect, onMounted, onUnmounted } from "vue";
 import {
   UserFilled,
   User,
@@ -404,6 +411,14 @@ import DSTag from "@/components/design-system/DSTag.vue";
 const formSearchParams = ref<API.UserQueryRequest>({});
 const updating = ref(false);
 const loading = ref(false);
+
+// 移动端适配（≤768px 隐藏次要列，保留用户信息与操作）
+const isMobile = ref(window.innerWidth <= 768);
+const handleResize = () => {
+  isMobile.value = window.innerWidth <= 768;
+};
+onMounted(() => window.addEventListener("resize", handleResize));
+onUnmounted(() => window.removeEventListener("resize", handleResize));
 
 // 初始化搜索条件
 const initSearchParams = {
@@ -1337,6 +1352,13 @@ watchEffect(() => {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--spacing-sm);
+  }
+
+  .user-meta-mobile {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+    line-height: 1.4;
   }
 
   .user-avatar {

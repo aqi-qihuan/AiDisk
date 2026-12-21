@@ -135,8 +135,13 @@
               formatFileSize(picture.fileSize)
             }}</span>
             <span class="picture-date">{{
-              formatDate(picture.updateTime)
+              formatDate(picture.gmtModified)
             }}</span>
+          </div>
+          <div class="picture-mobile-actions">
+            <button type="button" @click.stop="handlePreview(picture)">预览</button>
+            <button type="button" @click.stop="handleDownload(picture)">下载</button>
+            <button type="button" class="danger" @click.stop="handleDelete(picture)">删除</button>
           </div>
         </div>
       </div>
@@ -157,7 +162,37 @@
 
     <!-- 图片列表视图 -->
     <div v-else class="picture-list">
+      <div v-if="isMobile" class="picture-list-mobile">
+        <div
+          v-for="picture in pictureList"
+          :key="picture.id"
+          class="mobile-picture-item"
+          @click="handlePictureClick(picture)"
+        >
+          <div class="mobile-thumbnail">
+            <img
+              :src="getFileUrl(picture)"
+              :alt="picture.fileName"
+              loading="lazy"
+              @error="handleImageError"
+            />
+          </div>
+          <div class="mobile-picture-info">
+            <div class="mobile-picture-name">{{ picture.fileName }}</div>
+            <div class="mobile-picture-meta">
+              {{ formatFileSize(picture.fileSize) }} ·
+              {{ formatDate(picture.gmtModified) }}
+            </div>
+            <div class="mobile-picture-actions">
+              <button type="button" @click.stop="handlePreview(picture)">预览</button>
+              <button type="button" @click.stop="handleDownload(picture)">下载</button>
+              <button type="button" class="danger" @click.stop="handleDelete(picture)">删除</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <el-table
+        v-if="!isMobile"
         :data="pictureList"
         style="width: 100%"
         @row-click="handlePictureClick"
@@ -187,9 +222,9 @@
             {{ formatFileSize(row.fileSize) }}
           </template>
         </el-table-column>
-        <el-table-column prop="updateTime" label="修改时间" width="180">
+        <el-table-column prop="gmtModified" label="修改时间" width="180">
           <template #default="{ row }">
-            {{ formatDate(row.updateTime) }}
+            {{ formatDate(row.gmtModified) }}
           </template>
         </el-table-column>
         <el-table-column label="操作" width="200" fixed="right">
@@ -299,16 +334,15 @@ import {
   Grid,
   List,
 } from "@element-plus/icons-vue";
-import { useFileStore } from "@/store/file";
+import { getFolderContents, delFiles } from "@/api/file";
 import DSButton from "@/components/design-system/DSButton.vue";
 import DSTag from "@/components/design-system/DSTag.vue";
 import FileUpload from "@/components/file/FileUpload.vue";
 import request from "@/utils/request";
 
-const fileStore = useFileStore();
-
 // 响应式数据
 const pictureList = ref<API.FileDTO[]>([]);
+const allPictures = ref<API.FileDTO[]>([]);
 const loading = ref(false);
 const searchKeyword = ref("");
 const sortBy = ref("date");
@@ -378,24 +412,48 @@ const formatDate = (dateString: string) => {
   });
 };
 
-// 获取图片列表
+// 从全量图片按搜索/排序/分页得到展示列表
+const applyView = () => {
+  const kw = searchKeyword.value.trim().toLowerCase();
+  let list = allPictures.value.filter((item) =>
+    kw ? (item.fileName || "").toLowerCase().includes(kw) : true,
+  );
+  switch (sortBy.value) {
+    case "name":
+      list = [...list].sort((a, b) => a.fileName.localeCompare(b.fileName));
+      break;
+    case "size":
+      list = [...list].sort((a, b) => b.fileSize - a.fileSize);
+      break;
+    case "date":
+      list = [...list].sort(
+        (a, b) =>
+          new Date(b.gmtModified).getTime() - new Date(a.gmtModified).getTime(),
+      );
+      break;
+  }
+  total.value = list.length;
+  const start = (currentPage.value - 1) * pageSize.value;
+  pictureList.value = list.slice(start, start + pageSize.value);
+};
+
+// 获取图片列表（根目录下的图片文件）
 const fetchPictures = async () => {
   loading.value = true;
   cleanupBlobUrls();
   try {
-    // 调用API获取图片类型的文件
-    const response = await fileStore.getFileList({
-      current: currentPage.value,
-      size: pageSize.value,
-      path: "/",
-      keyword: searchKeyword.value,
-      fileType: "image", // 图片类型
+    const response = await getFolderContents({ parent_id: 0 });
+    const raw: API.FileDTO[] = Array.isArray(response.data?.data)
+      ? response.data.data
+      : [];
+    const imageSuffixes = ["jpg", "jpeg", "png", "gif", "bmp", "webp", "svg"];
+    allPictures.value = raw.filter((file: API.FileDTO) => {
+      if (file.isDir === 1) return false;
+      const type = (file.fileType || "").toLowerCase();
+      const suffix = (file.fileSuffix || "").toLowerCase();
+      return type === "image" || imageSuffixes.includes(suffix);
     });
-
-    if (response.data.data) {
-      pictureList.value = response.data.data;
-      total.value = response.data.data.length || 0;
-    }
+    applyView();
   } catch (error) {
     console.error("获取图片列表失败:", error);
     ElMessage.error("获取图片列表失败");
@@ -407,30 +465,13 @@ const fetchPictures = async () => {
 // 搜索处理
 const handleSearch = () => {
   currentPage.value = 1;
-  fetchPictures();
+  applyView();
 };
 
 // 排序处理
 const handleSort = () => {
-  // 根据排序方式对列表进行排序
-  const list = [...pictureList.value];
-
-  switch (sortBy.value) {
-    case "name":
-      list.sort((a, b) => a.fileName.localeCompare(b.fileName));
-      break;
-    case "size":
-      list.sort((a, b) => b.fileSize - a.fileSize);
-      break;
-    case "date":
-      list.sort(
-        (a, b) =>
-          new Date(b.updateTime).getTime() - new Date(a.updateTime).getTime(),
-      );
-      break;
-  }
-
-  pictureList.value = list;
+  currentPage.value = 1;
+  applyView();
 };
 
 // 图片点击处理
@@ -480,8 +521,11 @@ const handleDelete = async (picture: API.FileDTO) => {
       },
     );
 
-    // 调用删除API
-    await fileStore.deleteFile(picture.id);
+    const res = await delFiles({ fileIds: [String(picture.id)] });
+    if (res.data && res.data.success === false) {
+      ElMessage.error(res.data?.msg || "删除失败");
+      return;
+    }
     ElMessage.success("删除成功");
     fetchPictures();
   } catch (error) {
@@ -513,12 +557,13 @@ const handleUploadSuccess = () => {
 // 分页处理
 const handleSizeChange = (size: number) => {
   pageSize.value = size;
-  fetchPictures();
+  currentPage.value = 1;
+  applyView();
 };
 
 const handleCurrentChange = (page: number) => {
   currentPage.value = page;
-  fetchPictures();
+  applyView();
 };
 
 // 初始化
@@ -798,6 +843,10 @@ onUnmounted(() => {
   padding: var(--ds-spacing-md);
 }
 
+.picture-mobile-actions {
+  display: none;
+}
+
 .picture-name {
   font-size: var(--ds-text-size-md);
   font-weight: var(--ds-text-weight-medium);
@@ -1027,6 +1076,95 @@ onUnmounted(() => {
 
   .title-wrapper h1 {
     font-size: var(--ds-text-size-xl);
+  }
+
+  /* 触屏无 hover：隐藏悬浮层，卡片内常显操作按钮 */
+  .picture-overlay {
+    display: none;
+  }
+
+  .picture-mobile-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .picture-mobile-actions button,
+  .mobile-picture-actions button {
+    flex: 1;
+    min-height: 44px;
+    border: 1px solid rgba(219, 39, 119, 0.25);
+    background: rgba(255, 255, 255, 0.7);
+    color: #831843;
+    border-radius: 8px;
+    font-size: 13px;
+    padding: 0 4px;
+  }
+
+  .picture-mobile-actions button.danger,
+  .mobile-picture-actions button.danger {
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.3);
+  }
+
+  .picture-list-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .mobile-picture-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+  }
+
+  .mobile-thumbnail {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f3f4f6;
+  }
+
+  .mobile-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .mobile-picture-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mobile-picture-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e1b4b;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mobile-picture-meta {
+    font-size: 12px;
+    color: #64748b;
+    margin: 4px 0 8px;
+  }
+
+  .mobile-picture-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .pagination-container {
+    flex-direction: column;
+    gap: 10px;
   }
 }
 </style>
