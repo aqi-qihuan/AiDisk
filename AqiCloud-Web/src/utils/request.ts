@@ -74,15 +74,6 @@ myAxios.interceptors.request.use(
 // 添加响应拦截器
 myAxios.interceptors.response.use(
   function (response) {
-    console.log("Raw response:", response);
-    // localStorage.setItem("time", response.data.data.createTime)
-
-    // 检查并处理数据（如果需要）
-    if (typeof response.data === "object") {
-      console.log("Parsed data in response interceptor:", response.data);
-    }
-
-    // 继续原有的逻辑...
     const { data } = response;
     if (data.code === 20004) {
       if (

@@ -491,8 +491,6 @@ const handleFileClick = async (file: API.FileDTO) => {
     localStorage.setItem("shareid", String(file.id));
     localStorage.setItem("parentId", String(file.parentId));
     await updateFileList();
-  } else {
-    console.log("File clicked:", file);
   }
 };
 

@@ -99,6 +99,8 @@ interface JsonData<T = any> {
 }
 ```
 
+> 角色统一为数字：`1` 管理员、`0` 普通用户、`-1` 封号；数据库存储 `ADMIN` / `COMMON` / `BANNED`，接口层完成转换。`capacity` 单位为字节，管理页编辑框按 MB 展示与提交换算。
+
 ---
 
 ### 1.2 用户登录 🔐
@@ -154,14 +156,16 @@ interface UserRegisterRequest {
 **请求参数**:
 ```typescript
 interface UserUpdateRequest {
-  userId?: number;     // 用户ID
-  username?: string;   // 用户名
+  userId?: number | string; // 用户ID（雪花ID建议用字符串）
+  username?: string;   // 用户名（为空时不提交）
   avatarUrl?: string;  // 头像URL
   email?: string;      // 邮箱
-  capacity?: number;    // 容量
-  role?: number;       // 角色
+  capacity?: number;    // 容量（字节）
+  role?: number;       // 角色：1 管理员 / 0 普通 / -1 封号
 }
 ```
+
+**响应示例**: `{"code":0,"data":null,"msg":null,"success":true}`
 
 ---
 
@@ -211,13 +215,42 @@ interface UserQueryRequest {
   pageSize?: number;    // 页面大小
   sortField?: string;    // 排序字段
   sortOrder?: string;    // 排序顺序（默认升序）
-  userId?: number;       // 用户ID
-  username?: string;     // 用户名
-  role?: string;        // 角色
+  userId?: number | string; // 用户ID（雪花ID建议用字符串）
+  username?: string;     // 用户名（模糊匹配）
+  role?: number | string; // 角色
   createTime?: string;   // 创建时间
   updateTime?: string;   // 更新时间
 }
 ```
+
+**响应示例**:
+```json
+{
+  "code": 0,
+  "data": {
+    "records": [
+      {
+        "id": "708371380025954304",
+        "username": "test1",
+        "avatarUrl": "/minio/avatar/2026/5/14/xxx.jpg",
+        "email": "",
+        "role": 1,
+        "capacity": 10737418240,
+        "storageDTO": { "usedSize": 0, "totalSize": 10737418240 },
+        "createTime": "2026-05-09 17:34:57",
+        "updateTime": "2026-05-09 17:34:57"
+      }
+    ],
+    "total": 22,
+    "current": 1,
+    "pageSize": 10
+  },
+  "msg": null,
+  "success": true
+}
+```
+
+> 仅管理员可调用；普通用户返回 `code=20005`「需要管理员权限」。
 
 ---
 

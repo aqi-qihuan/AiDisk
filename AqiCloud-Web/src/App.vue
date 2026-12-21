@@ -16,19 +16,10 @@ import BasicLayout from "@/layouts/BasicLayout.vue";
 import zhCn from "element-plus/es/locale/lang/zh-cn";
 import enUS from "element-plus/es/locale/lang/en";
 import { getStoredLocale } from "@/locales";
-import { onMounted } from "vue";
 import { useRoute } from "vue-router";
 
 const route = useRoute();
 const epLocale = getStoredLocale() === "zh-CN" ? zhCn : enUS;
-
-const doInit = () => {
-  console.log("欢迎来到小七云盘");
-};
-
-onMounted(() => {
-  doInit();
-});
 </script>
 
 <style>

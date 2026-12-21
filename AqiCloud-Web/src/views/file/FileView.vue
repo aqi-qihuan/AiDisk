@@ -842,16 +842,10 @@ const handleBatchDownload = async (filesToDownload: API.FileDTO[]) => {
     for (const file of filesToDownload) {
       // 兼容 isDir 和 isDirectory 两种字段名
       const isDirValue = file.isDir ?? file.isDirectory;
-      console.log(
-        `处理文件/文件夹: ${file.fileName}, isDir: ${file.isDir}, isDirectory: ${file.isDirectory}, 判断结果: ${isDirValue}`,
-      );
 
       // 添加文件/文件夹ID到列表（后端会处理文件夹递归）
       if (file.id) {
         fileIds.push(String(file.id));
-        console.log(
-          `添加文件/文件夹ID到下载列表: ${file.fileName}, ID: ${file.id}`,
-        );
       }
     }
 
@@ -864,14 +858,13 @@ const handleBatchDownload = async (filesToDownload: API.FileDTO[]) => {
     loadingInstance.setText(`正在打包下载 ${fileIds.length} 个文件...`);
 
     // 使用后端 ZIP 打包下载接口
-    const baseUrl = "http://127.0.0.1:8080/api";
+    const baseUrl = "/api";
     const token = loginUserStore.token || "";
 
     // 构建表单数据
     const formData = new FormData();
     formData.append("fileIdsStr", fileIds.join(","));
 
-    console.log(`发送批量下载请求，文件IDs:`, fileIds);
 
     try {
       const response = await fetch(`${baseUrl}/file/v1/batch_download`, {
@@ -882,7 +875,6 @@ const handleBatchDownload = async (filesToDownload: API.FileDTO[]) => {
         body: formData,
       });
 
-      console.log(`批量下载响应状态:`, response.status);
 
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -900,7 +892,6 @@ const handleBatchDownload = async (filesToDownload: API.FileDTO[]) => {
 
       // 下载ZIP文件
       const blob = await response.blob();
-      console.log(`ZIP文件大小:`, blob.size);
 
       if (blob.size === 0) {
         throw new Error("下载的ZIP文件大小为0");
@@ -924,7 +915,6 @@ const handleBatchDownload = async (filesToDownload: API.FileDTO[]) => {
 
       loadingInstance.close();
       ElMessage.success(`成功下载 ${fileIds.length} 个文件的压缩包`);
-      console.log(`批量下载完成: ${filename}`);
     } catch (error) {
       console.error(`批量下载失败:`, error);
       loadingInstance.close();
@@ -945,14 +935,12 @@ const collectFilesFromFolder = async (
   folderPath: string,
 ): Promise<void> => {
   try {
-    console.log(`正在获取文件夹内容: ${folder.fileName}, id: ${folder.id}`);
 
     // 使用 getFolderContents 不修改全局状态
     const response = await getFolderContents({
       parent_id: folder.id || "",
     });
 
-    console.log(`文件夹 ${folder.fileName} 的 API 响应:`, response.data);
 
     if (!response.data || !response.data.success) {
       console.warn(
@@ -963,16 +951,9 @@ const collectFilesFromFolder = async (
     }
 
     const children = response.data.data || [];
-    console.log(
-      `文件夹 ${folder.fileName} 包含 ${children.length} 个子项:`,
-      children,
-    );
 
     // 如果文件夹为空，添加一个标记文件来创建空文件夹结构
     if (children.length === 0) {
-      console.log(
-        `文件夹 ${folder.fileName} 为空，添加占位文件以创建文件夹结构`,
-      );
       fileList.push({
         fileId: "EMPTY_FOLDER_MARKER",
         fileName: `${folderPath}/.gitkeep`,
@@ -983,10 +964,6 @@ const collectFilesFromFolder = async (
     for (const child of children) {
       const childPath = `${folderPath}/${child.fileName}`;
       // 详细打印子项的所有字段，用于排查问题
-      console.log(`处理子项详情:`, JSON.stringify(child));
-      console.log(
-        `处理子项: ${child.fileName}, isDir: ${child.isDir}, isDirectory: ${child.isDirectory}, id: ${child.id}`,
-      );
 
       // 兼容 isDir 和 isDirectory 两种字段名
       const isDirValue = child.isDir ?? child.isDirectory;
@@ -999,7 +976,6 @@ const collectFilesFromFolder = async (
           fileId: String(child.id),
           fileName: childPath,
         });
-        console.log(`添加文件到下载列表: ${childPath}, fileId: ${child.id}`);
       }
     }
   } catch (error) {

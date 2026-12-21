@@ -268,20 +268,16 @@ const inputValue = ref("");
 const fileName = ref("项目文档.pdf");
 
 const handleClick = () => {
-  console.log("按钮被点击");
 };
 
 const handleClear = () => {
-  console.log("输入框已清除");
   inputValue.value = "";
 };
 
 const handleChange = (value: string) => {
-  console.log("输入值变化:", value);
 };
 
 const handleClose = () => {
-  console.log("标签已关闭");
 };
 </script>
 
