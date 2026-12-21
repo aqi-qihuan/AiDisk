@@ -27,7 +27,7 @@ AqiCloud-Agent 是一个基于 Go 语言开发的 AI 智能化云盘系统后端
 - 📚 **完整 API 文档** - 基于 Swagger 的自动化 API 文档
 - 🐳 **容器化部署** - 提供 Dockerfile，支持容器化部署
 
-> ℹ️ **对象存储说明（生产环境）**：生产环境的 MinIO 已被 **RustFS 1.0.0** 替代（S3 兼容，容器 `aurora-rustfs:9000`，经 nginx `/minio/`、`/avatar/` 代理）。代码与环境变量名沿用 `MINIO_*` 前缀，只需把 `MINIO_ENDPOINT` 等值指向 RustFS 端点；存储桶 `ai-pan`、`avatar` 不变。不要依赖 `aurora-minio` 别名（RustFS 重建后已消失）。本地开发仍可用 MinIO 做 S3 兼容测试。
+> ℹ️ **对象存储说明（生产环境）**：生产环境的 MinIO 已被 **RustFS 1.0.7** 替代（S3 兼容，容器 `aurora-rustfs:9000`，经 nginx `/minio/`、`/avatar/` 代理）。代码与环境变量名沿用 `MINIO_*` 前缀，只需把 `MINIO_ENDPOINT` 等值指向 RustFS 端点；存储桶 `ai-pan`、`avatar` 不变。不要依赖 `aurora-minio` 别名（RustFS 重建后已消失）。本地开发仍可用 MinIO 做 S3 兼容测试。
 
 ## 🛠️ 技术栈
 
@@ -39,7 +39,7 @@ AqiCloud-Agent 是一个基于 Go 语言开发的 AI 智能化云盘系统后端
 
 ### 数据存储
 - **数据库**: MySQL 8.0+
-- **对象存储**: RustFS 1.0.0（生产，S3 兼容，已替代 MinIO）/ MinIO（本地测试可选）
+- **对象存储**: RustFS 1.0.7（生产，S3 兼容，已替代 MinIO）/ MinIO（本地测试可选）
 
 ### AI 服务
 - **DashScope API** (阿里云百炼)
@@ -102,7 +102,7 @@ AqiCloud-Agent/
 
 - **Go**: 1.27.5 或更高版本
 - **MySQL**: 8.0 或更高版本
-- **对象存储**: RustFS 1.0.0（生产；本地可用 MinIO / AWS S3 兼容服务测试）
+- **对象存储**: RustFS 1.0.7（生产；本地可用 MinIO / AWS S3 兼容服务测试）
 - **(可选) Ollama**: 用于本地 AI 模型部署
 
 ### 方式一：从源码构建
@@ -275,7 +275,7 @@ docker-compose up -d
 
 ### 对象存储配置指南（RustFS / MinIO）
 
-> 生产环境由 **RustFS 1.0.0** 提供 S3 兼容对象存储（`aurora-rustfs:9000`），由共享平台维护，AiDisk 侧不重建该容器。下方 Docker 示例为**本地测试**用的 MinIO，二者 S3 协议兼容、配置方式一致。
+> 生产环境由 **RustFS 1.0.7** 提供 S3 兼容对象存储（`aurora-rustfs:9000`），由共享平台维护，AiDisk 侧不重建该容器。下方 Docker 示例为**本地测试**用的 MinIO，二者 S3 协议兼容、配置方式一致。
 
 1. **本地启动 MinIO（仅测试用）**
 
