@@ -132,9 +132,6 @@ export const routes: Array<RouteRecordRaw> = [
     path: "/Chat",
     name: "AI聊天智能助理-可联网",
     component: () => import("@/views/file/Chat.vue"),
-    meta: {
-      hideInMenu: true,
-    },
   },
   {
     path: "/Document",

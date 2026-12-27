@@ -25,7 +25,7 @@
             <DSButton
               variant="golden"
               size="lg"
-              @click="goToFiles"
+              @click="goToChat"
               class="cta-button"
             >
               <svg class="btn-icon" width="20" height="20">
@@ -307,9 +307,9 @@ import DSTag from "@/components/design-system/DSTag.vue";
 const router = useRouter();
 const { t } = useI18n();
 
-// 跳转到文件页面
-const goToFiles = () => {
-  router.push("/file");
+// 跳转到 AI 聊天（游客可直接体验）
+const goToChat = () => {
+  router.push("/Chat");
 };
 
 // 跳转到注册页面
