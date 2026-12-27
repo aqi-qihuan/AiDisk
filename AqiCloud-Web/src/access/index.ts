@@ -8,7 +8,10 @@ router.beforeEach(async (to, from, next) => {
     if (loginStatus) {
       next();
     } else {
-      next("/user/login");
+      next({
+        path: "/user/login",
+        query: { redirect: to.fullPath },
+      });
       ElMessage.error("请先登录！");
     }
   } else {

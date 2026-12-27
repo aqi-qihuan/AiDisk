@@ -138,6 +138,8 @@ import { useI18n } from "vue-i18n";
 import LoadingDots from "@/components/common/LoadingDots.vue";
 import { useLoginUserStore } from "@/store/user";
 import { getApiUrl, API_PATHS } from "@/config/api";
+import { ElMessageBox } from "element-plus";
+import { useRoute, useRouter } from "vue-router";
 import userAvatar from "@/assets/assistant-avatar.png";
 import assistantAvatar from "@/assets/user-avatar.png";
 import {
@@ -158,6 +160,9 @@ export default defineComponent({
   },
   setup() {
     const { t } = useI18n();
+    const route = useRoute();
+    const router = useRouter();
+    const userStore = useLoginUserStore();
     const messages = ref<
       Array<{
         isUser: boolean;
@@ -253,6 +258,28 @@ export default defineComponent({
     const sendMessage = async () => {
       if (!inputMessage.value.trim() || isSending.value) return;
 
+      if (!userStore.token) {
+        userStore.pendingGuestMessage = inputMessage.value;
+        userStore.pendingGuestPath = route.path;
+        ElMessageBox.confirm(
+          "登录后即可发送 AI 对话并保存历史记录，是否现在登录？",
+          "需要登录",
+          {
+            confirmButtonText: "去登录",
+            cancelButtonText: "稍后再说",
+            type: "info",
+          },
+        )
+          .then(() => {
+            router.push({
+              path: "/user/login",
+              query: { redirect: route.fullPath },
+            });
+          })
+          .catch(() => {});
+        return;
+      }
+
       const userMessage = inputMessage.value;
       messages.value.push({
         isUser: true,
@@ -314,6 +341,18 @@ export default defineComponent({
 
     onMounted(() => {
       scrollToBottom();
+      // 登录后自动发送游客暂存的问题
+      if (
+        userStore.token &&
+        userStore.pendingGuestMessage &&
+        userStore.pendingGuestPath === route.path
+      ) {
+        const pending = userStore.pendingGuestMessage;
+        userStore.pendingGuestMessage = "";
+        userStore.pendingGuestPath = "";
+        inputMessage.value = pending;
+        nextTick(() => sendMessage());
+      }
       // 仅桌面端自动聚焦，避免移动端进入页面即弹出软键盘
       if (textareaRef.value && window.innerWidth > 768) {
         textareaRef.value.focus();

@@ -17,6 +17,10 @@ export const useLoginUserStore = defineStore(
 
     const avatarUrl = ref("");
 
+    // 游客在 AI 输入框暂存的问题，登录成功后自动发送
+    const pendingGuestMessage = ref("");
+    const pendingGuestPath = ref("");
+
     function setAvatarUrl(newAvatarUrl: string) {
       avatarUrl.value = newAvatarUrl;
     }
@@ -69,7 +73,12 @@ export const useLoginUserStore = defineStore(
         loginStatus.value = true;
         token.value = res.data.data;
         await fetchLoginUser();
-        router.push({ path: "/", replace: true });
+        const redirect = new URLSearchParams(window.location.search).get("redirect");
+        const target =
+          redirect && redirect.startsWith("/") && !redirect.startsWith("//")
+            ? redirect
+            : "/";
+        router.push({ path: target, replace: true });
         ElMessage.success("登录成功");
         useFileStores().clearFilePaths();
         localStorage.setItem("Path", "/");
@@ -121,6 +130,8 @@ export const useLoginUserStore = defineStore(
       token,
       avatarUrl,
       setAvatarUrl,
+      pendingGuestMessage,
+      pendingGuestPath,
     };
   },
   { persist: true },

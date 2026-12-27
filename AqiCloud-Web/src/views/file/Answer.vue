@@ -124,7 +124,8 @@ import LoadingDots from "@/components/common/LoadingDots.vue";
 import DSButton from "@/components/design-system/DSButton.vue";
 import DSTag from "@/components/design-system/DSTag.vue";
 import { getApiUrl, API_PATHS } from "@/config/api";
-import { ElMessage } from "element-plus";
+import { ElMessage, ElMessageBox } from "element-plus";
+import { useRoute, useRouter } from "vue-router";
 import { downloadUrlParam } from "@/api/file";
 import JSONBIG from "json-bigint";
 import userAvatar from "@/assets/user-avatar.png";
@@ -181,6 +182,9 @@ export default defineComponent({
   },
   setup() {
     const { t } = useI18n();
+    const route = useRoute();
+    const router = useRouter();
+    const userStore = useLoginUserStore();
     const messages = ref<Array<{ isUser: boolean; content: string }>>([]);
     const inputMessage = ref("");
     const messageList = ref<HTMLElement | null>(null);
@@ -259,6 +263,28 @@ export default defineComponent({
 
     const sendMessage = async () => {
       if (!inputMessage.value.trim() || isLoading.value) return;
+
+      if (!userStore.token) {
+        userStore.pendingGuestMessage = inputMessage.value;
+        userStore.pendingGuestPath = route.path;
+        ElMessageBox.confirm(
+          "登录后即可查询个人网盘并保存对话记录，是否现在登录？",
+          "需要登录",
+          {
+            confirmButtonText: "去登录",
+            cancelButtonText: "稍后再说",
+            type: "info",
+          },
+        )
+          .then(() => {
+            router.push({
+              path: "/user/login",
+              query: { redirect: route.fullPath },
+            });
+          })
+          .catch(() => {});
+        return;
+      }
 
       const userMessage = inputMessage.value;
       messages.value.push({ isUser: true, content: userMessage });
@@ -501,6 +527,22 @@ export default defineComponent({
 
       scrollToBottom();
     };
+
+    onMounted(() => {
+      scrollToBottom();
+      // 登录后自动发送游客暂存的问题
+      if (
+        userStore.token &&
+        userStore.pendingGuestMessage &&
+        userStore.pendingGuestPath === route.path
+      ) {
+        const pending = userStore.pendingGuestMessage;
+        userStore.pendingGuestMessage = "";
+        userStore.pendingGuestPath = "";
+        inputMessage.value = pending;
+        nextTick(() => sendMessage());
+      }
+    });
 
     return {
       t,

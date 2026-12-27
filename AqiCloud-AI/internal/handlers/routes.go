@@ -122,7 +122,7 @@ func RegisterRoutes(r *gin.Engine) {
 	r.Group("/api/document")
 	doc := r.Group("/api/document")
 	{
-		doc.POST("/stream", docStream)
+		doc.POST("/stream", AuthMiddleware(), docStream)
 		doc.GET("/providers", getDocProviders)
 	}
 

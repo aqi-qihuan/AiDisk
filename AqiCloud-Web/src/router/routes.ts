@@ -125,7 +125,6 @@ export const routes: Array<RouteRecordRaw> = [
     component: () => import("@/views/file/Answer.vue"),
     meta: {
       hideInMenu: true,
-      isAuth: true,
     },
   },
 
@@ -135,7 +134,6 @@ export const routes: Array<RouteRecordRaw> = [
     component: () => import("@/views/file/Chat.vue"),
     meta: {
       hideInMenu: true,
-      isAuth: true,
     },
   },
   {
