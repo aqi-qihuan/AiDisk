@@ -275,16 +275,7 @@
               rel="noopener noreferrer"
               class="icp-link cursor-pointer"
             >
-              京ICP备XXXXXXXX号-1
-            </a>
-            <span class="icp-divider">|</span>
-            <a
-              href="http://www.beian.gov.cn/portal/registerSystemInfo"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="icp-link cursor-pointer"
-            >
-              京公网安备 XXXXXXXXXXXX号
+              豫ICP备2021007034号-1
             </a>
           </div>
         </div>
@@ -1088,10 +1079,6 @@ const scrollToFeatures = () => {
 
 .icp-link:hover {
   color: var(--secondary);
-}
-
-.icp-divider {
-  color: rgba(255, 255, 255, 0.15);
 }
 
 /* ===== Animations ===== */
