@@ -1,1 +1,55 @@
-<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1729660491259" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="4480" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32"><path d="M621.568 424.448c-15.872-79.872-86.016-140.288-170.496-140.288-67.072 0-125.44 37.888-154.112 93.696-69.632 7.68-124.416 66.56-124.416 138.24 0 76.8 62.464 139.264 139.264 139.264h301.568c64 0 116.224-52.224 116.224-116.224-0.512-60.416-48.128-110.08-108.032-114.688z" fill="#AAD4FF" p-id="4481"></path><path d="M714.24 482.304c-15.872-79.872-86.016-140.288-170.496-140.288-67.072 0-125.44 37.888-154.112 93.696-69.632 7.68-124.416 66.56-124.416 138.24 0 76.8 62.464 139.264 139.264 139.264h301.568c64 0 116.224-52.224 116.224-116.224 0-60.416-47.616-110.08-108.032-114.688z" fill="#2B95FF" p-id="4482"></path><path d="M947.2 516.608h-29.696v-29.696c0-6.656-5.12-11.776-11.776-11.776s-11.776 5.12-11.776 11.776v29.696h-29.696c-6.656 0-11.776 5.12-11.776 11.776s5.12 11.776 11.776 11.776h29.696v29.696c0 6.656 5.12 11.776 11.776 11.776s11.776-5.12 11.776-11.776v-29.696h29.696c6.656 0 11.776-5.12 11.776-11.776s-5.632-11.776-11.776-11.776zM785.92 837.632c-20.48 0-30.72-16.384-38.4-28.672-7.68-12.288-11.264-17.408-18.432-17.408-6.656 0-10.752 5.12-18.432 17.408-7.168 12.288-17.408 28.672-38.4 28.672-20.48 0-30.72-16.384-38.4-28.672-7.68-12.288-11.264-17.408-18.432-17.408-6.656 0-11.776-5.12-11.776-11.776 0-6.656 5.12-11.776 11.776-11.776 20.48 0 30.72 16.384 38.4 28.672 7.68 12.288 11.264 17.408 18.432 17.408 6.656 0 10.752-5.12 18.432-17.408 7.168-12.288 17.408-28.672 38.4-28.672 20.48 0 30.72 16.384 38.4 28.672 7.68 12.288 11.264 17.408 18.432 17.408s10.752-5.632 18.432-17.408c7.168-12.288 17.408-28.672 38.4-28.672 6.656 0 11.776 5.12 11.776 11.776 0 6.656-5.12 11.776-11.776 11.776-7.168 0-10.752 5.12-18.432 17.408-7.68 11.776-17.92 28.672-38.4 28.672z" fill="#A8D4FF" p-id="4483"></path><path d="M181.76 320.512l15.36-47.104-62.464 31.744z" fill="#D9EDFF" p-id="4484"></path><path d="M172.032 713.728m-32.768 0a32.768 32.768 0 1 0 65.536 0 32.768 32.768 0 1 0-65.536 0Z" fill="#D9EDFF" p-id="4485"></path><path d="M819.712 304.128l-49.664-49.664c-3.584-3.584-9.216-3.584-12.8 0l-49.664 49.664c-3.584 3.584-3.584 9.216 0 12.8l49.664 49.664c3.584 3.584 9.216 3.584 12.8 0l49.664-49.664c3.584-3.072 3.584-9.216 0-12.8z m-56.32 43.52l-36.864-36.864 36.864-36.864 36.864 36.864-36.864 36.864z" fill="#A8D4FF" p-id="4486"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B0A16"/>
+      <stop offset="100%" stop-color="#1E1030"/>
+    </linearGradient>
+    <radialGradient id="nebulaPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF4FA3" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FF4FA3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7B5CFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7B5CFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF6DE"/>
+      <stop offset="100%" stop-color="#FFA5D4"/>
+    </linearGradient>
+    <filter id="glowPink" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="glowStar" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <mask id="moonMask">
+      <rect width="1024" height="1024" fill="black"/>
+      <circle cx="512" cy="505" r="222.5" fill="white"/>
+      <circle cx="609.5" cy="427.5" r="222.5" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="20" y="20" width="984" height="984" rx="220" fill="url(#bgGrad)"/>
+  <circle cx="830" cy="830" r="470" fill="url(#nebulaPink)"/>
+  <circle cx="275" cy="250" r="420" fill="url(#nebulaViolet)"/>
+  <g fill="none">
+    <circle cx="512" cy="505" r="390" stroke="#E6B8FF" stroke-opacity="0.55" stroke-width="4"/>
+    <circle cx="512" cy="505" r="350" stroke="#FF9ECF" stroke-opacity="0.4" stroke-width="2.5"/>
+    <circle cx="512" cy="505" r="370" stroke="#FFD98A" stroke-opacity="0.6" stroke-width="4.5" stroke-dasharray="18 42" stroke-linecap="round"/>
+  </g>
+  <g fill="#FFD166" fill-opacity="0.85">
+    <polygon points="902.0,477.8 919.0,505.0 902.0,532.2 885.0,505.0"/>
+    <polygon points="512.0,867.8 529.0,895.0 512.0,922.2 495.0,895.0"/>
+    <polygon points="122.0,477.8 139.0,505.0 122.0,532.2 105.0,505.0"/>
+    <polygon points="512.0,87.8 529.0,115.0 512.0,142.2 495.0,115.0"/>
+  </g>
+  <circle cx="512" cy="505" r="222.5" fill="#FF5CA8" fill-opacity="0.35" filter="url(#glowPink)" mask="url(#moonMask)"/>
+  <g mask="url(#moonMask)">
+    <circle cx="512" cy="505" r="222.5" fill="url(#moonGrad)"/>
+  </g>
+  <circle cx="609.5" cy="427.5" r="222.5" fill="#120B20" fill-opacity="0.38" stroke="#C77DFF" stroke-opacity="0.35" stroke-width="3"/>
+  <polygon points="710.0,193.0 720.6,269.4 797.0,280.0 720.6,290.6 710.0,367.0 699.4,290.6 623.0,280.0 699.4,269.4" fill="#FFF3C4" filter="url(#glowStar)"/>
+  <polygon points="710.0,193.0 720.6,269.4 797.0,280.0 720.6,290.6 710.0,367.0 699.4,290.6 623.0,280.0 699.4,269.4" fill="#FFF3C4"/>
+  <polygon points="300.0,713.0 306.4,753.6 347.0,760.0 306.4,766.4 300.0,807.0 293.6,766.4 253.0,760.0 293.6,753.6" fill="#FFB8DC"/>
+  <polygon points="790.0,655.0 794.9,685.1 825.0,690.0 794.9,694.9 790.0,725.0 785.1,694.9 755.0,690.0 785.1,685.1" fill="#D8B4FF"/>
+  <polygon points="235.0,250.0 239.2,275.8 265.0,280.0 239.2,284.2 235.0,310.0 230.8,284.2 205.0,280.0 230.8,275.8" fill="#FFE49A"/>
+</svg>
