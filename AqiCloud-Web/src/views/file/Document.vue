@@ -150,7 +150,7 @@
         <div class="input-row">
           <div class="input-item">
             <label class="input-label">
-              <span class="label-dot" style="background: #d4a853"></span>
+              <span class="label-dot" style="background: #1a88ff"></span>
               概要长度
             </label>
             <input
@@ -162,7 +162,7 @@
           </div>
           <div class="input-item">
             <label class="input-label">
-              <span class="label-dot" style="background: #c9a96e"></span>
+              <span class="label-dot" style="background: #00a1ff"></span>
               输出语言
             </label>
             <input
@@ -174,7 +174,7 @@
           </div>
           <div class="input-item">
             <label class="input-label">
-              <span class="label-dot" style="background: #b8943f"></span>
+              <span class="label-dot" style="background: #0066cc"></span>
               生成风格
             </label>
             <input
@@ -573,10 +573,10 @@ const startGeneration = async () => {
   overflow-y: auto;
   background: rgba(20, 22, 40, 0.7);
   border-radius: 24px;
-  border: 1px solid rgba(212, 168, 83, 0.12);
+  border: 1px solid rgba(26, 136, 255, 0.12);
   box-shadow:
     0 4px 30px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(212, 168, 83, 0.05);
+    inset 0 1px 0 rgba(26, 136, 255, 0.05);
   position: relative;
 }
 
@@ -587,7 +587,7 @@ const startGeneration = async () => {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #d4a853 0%, #c9a96e 50%, #b8943f 100%);
+  background: linear-gradient(90deg, #1a88ff 0%, #00a1ff 50%, #0066cc 100%);
   border-radius: 24px 24px 0 0;
   opacity: 0.8;
 }
@@ -629,7 +629,7 @@ const startGeneration = async () => {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 50%, #b8943f 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 50%, #0066cc 100%);
   animation: rotate 4s linear infinite;
 }
 
@@ -645,7 +645,7 @@ const startGeneration = async () => {
   position: absolute;
   inset: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -657,12 +657,12 @@ const startGeneration = async () => {
 .welcome-title {
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #d4a853 0%, #f0c060 50%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #f0c060 50%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: 8px;
-  text-shadow: 0 2px 10px rgba(212, 168, 83, 0.3);
+  text-shadow: 0 2px 10px rgba(26, 136, 255, 0.3);
 }
 
 .welcome-subtitle {
@@ -673,7 +673,7 @@ const startGeneration = async () => {
 
 .welcome-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 168, 83, 0.2), transparent);
+  background: linear-gradient(90deg, transparent, rgba(26, 136, 255, 0.2), transparent);
   margin: 32px 0;
 }
 
@@ -692,28 +692,28 @@ const startGeneration = async () => {
   padding: 20px;
   background: rgba(20, 22, 40, 0.5);
   border-radius: 16px;
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .feature-item:hover {
   background: rgba(30, 32, 55, 0.7);
-  border-color: rgba(212, 168, 83, 0.25);
-  box-shadow: 0 8px 24px rgba(212, 168, 83, 0.1);
+  border-color: rgba(26, 136, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(26, 136, 255, 0.1);
   transform: translateY(-2px);
 }
 
 .feature-icon {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #0a0a1a;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(212, 168, 83, 0.25);
+  box-shadow: 0 4px 12px rgba(26, 136, 255, 0.25);
 }
 
 .feature-icon .el-icon {
@@ -755,7 +755,7 @@ const startGeneration = async () => {
 .typing-indicator .dot {
   width: 6px;
   height: 6px;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   border-radius: 50%;
   animation: typing 1.4s ease-in-out infinite;
 }
@@ -797,15 +797,15 @@ const startGeneration = async () => {
   inset: 0;
   border-radius: 50%;
   border: 3px solid transparent;
-  border-top-color: #d4a853;
-  border-right-color: #c9a96e;
+  border-top-color: #1a88ff;
+  border-right-color: #00a1ff;
   animation: spin 1s linear infinite;
 }
 
 .loading-icon {
   position: absolute;
   inset: 12px;
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -832,10 +832,10 @@ const startGeneration = async () => {
   padding: 24px;
   background: rgba(20, 22, 40, 0.7);
   border-radius: 20px;
-  border: 1px solid rgba(212, 168, 83, 0.12);
+  border: 1px solid rgba(26, 136, 255, 0.12);
   box-shadow:
     0 4px 30px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(212, 168, 83, 0.05);
+    inset 0 1px 0 rgba(26, 136, 255, 0.05);
 }
 
 /* 区域标签 */
@@ -850,7 +850,7 @@ const startGeneration = async () => {
 }
 
 .label-icon {
-  color: #d4a853;
+  color: #1a88ff;
   font-size: 18px;
 }
 
@@ -872,7 +872,7 @@ const startGeneration = async () => {
 .input-wrapper .ds-input {
   width: 100%;
   padding: 14px 44px 14px 16px;
-  border: 1px solid rgba(212, 168, 83, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   border-radius: 12px;
   font-size: 15px;
   background: rgba(15, 18, 35, 0.6);
@@ -882,9 +882,9 @@ const startGeneration = async () => {
 }
 
 .input-wrapper .ds-input:focus {
-  border-color: #d4a853;
+  border-color: #1a88ff;
   background: rgba(20, 22, 40, 0.8);
-  box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.08);
+  box-shadow: 0 0 0 4px rgba(26, 136, 255, 0.08);
 }
 
 .input-icon {
@@ -894,7 +894,7 @@ const startGeneration = async () => {
   transform: translateY(-50%);
   width: 24px;
   height: 24px;
-  background: #d4a853;
+  background: #1a88ff;
   color: #0a0a1a;
   border-radius: 50%;
   display: flex;
@@ -908,7 +908,7 @@ const startGeneration = async () => {
   align-items: center;
   gap: 8px;
   padding: 14px 24px;
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   color: #0a0a1a;
   border: none;
   border-radius: 12px;
@@ -916,12 +916,12 @@ const startGeneration = async () => {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 12px rgba(212, 168, 83, 0.3);
+  box-shadow: 0 4px 12px rgba(26, 136, 255, 0.3);
 }
 
 .select-file-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 168, 83, 0.4);
+  box-shadow: 0 6px 20px rgba(26, 136, 255, 0.4);
 }
 
 .select-file-btn:active {
@@ -963,7 +963,7 @@ const startGeneration = async () => {
 .input-item .ds-input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid rgba(212, 168, 83, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   border-radius: 10px;
   font-size: 14px;
   background: rgba(15, 18, 35, 0.6);
@@ -973,8 +973,8 @@ const startGeneration = async () => {
 }
 
 .input-item .ds-input:focus {
-  border-color: #d4a853;
-  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.08);
+  border-color: #1a88ff;
+  box-shadow: 0 0 0 3px rgba(26, 136, 255, 0.08);
   background: rgba(20, 22, 40, 0.8);
 }
 
@@ -996,7 +996,7 @@ const startGeneration = async () => {
   padding: 16px 48px;
   background: rgba(30, 32, 55, 0.7);
   color: #6b6b78;
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   border-radius: 14px;
   font-size: 16px;
   font-weight: 600;
@@ -1005,20 +1005,20 @@ const startGeneration = async () => {
 }
 
 .generate-btn:not(.disabled) {
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   color: #0a0a1a;
   cursor: pointer;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(212, 168, 83, 0.35);
+  box-shadow: 0 4px 16px rgba(26, 136, 255, 0.35);
 }
 
 .generate-btn:not(.disabled):hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(212, 168, 83, 0.45);
+  box-shadow: 0 6px 24px rgba(26, 136, 255, 0.45);
 }
 
 .generate-btn.loading {
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   color: #0a0a1a;
   cursor: wait;
 }
@@ -1047,7 +1047,7 @@ const startGeneration = async () => {
   padding: 12px;
   background: rgba(15, 18, 35, 0.5);
   border-radius: 10px;
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
 }
 
 .file-list {
@@ -1071,14 +1071,14 @@ const startGeneration = async () => {
 
 .file-list-item:hover {
   background: rgba(20, 22, 40, 0.5);
-  border-color: rgba(212, 168, 83, 0.15);
+  border-color: rgba(26, 136, 255, 0.15);
   transform: translateX(4px);
 }
 
 .file-list-item.is-selected {
-  background: rgba(212, 168, 83, 0.1);
-  border-color: rgba(212, 168, 83, 0.3);
-  color: #d4a853;
+  background: rgba(26, 136, 255, 0.1);
+  border-color: rgba(26, 136, 255, 0.3);
+  color: #1a88ff;
 }
 
 /* ========== 动画 ========== */

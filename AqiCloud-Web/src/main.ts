@@ -44,6 +44,5 @@ app.use(i18n);
 // 初始化主题（暗色模式为默认）
 const themeStore = useThemeStore();
 themeStore.initTheme();
-themeStore.watchSystemTheme();
 
 app.mount("#app");

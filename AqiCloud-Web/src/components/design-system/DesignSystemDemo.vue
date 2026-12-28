@@ -215,7 +215,7 @@ const primaryColors = [
 
 const functionalColors = [
   { name: "Success", hex: "#10B981" },
-  { name: "Warning", hex: "#F59E0B" },
+  { name: "Warning", hex: "#00a1ff" },
   { name: "Error", hex: "#EF4444" },
   { name: "Info", hex: "#3B82F6" },
 ];
@@ -225,7 +225,7 @@ const functionalColors = [
 /* Container */
 .design-system-demo {
   min-height: 100vh; min-height: 100dvh;
-  background-color: rgba(219, 39, 119, 0.04);
+  background-color: rgba(26, 136, 255, 0.04);
   padding: 24px;
   box-sizing: border-box;
   overflow-y: auto;
@@ -390,7 +390,7 @@ const functionalColors = [
 }
 
 .ds-btn-primary {
-  background-color: #DB2777;
+  background-color: #1a88ff;
   color: white;
 }
 
@@ -406,13 +406,13 @@ const functionalColors = [
 
 .ds-btn-secondary {
   background-color: #ffffff;
-  color: #DB2777;
+  color: #1a88ff;
   border: 1px solid #e2e8f0;
 }
 
 .ds-btn-secondary:hover:not(:disabled) {
-  border-color: #DB2777;
-  background-color: rgba(219, 39, 119, 0.04);
+  border-color: #1a88ff;
+  background-color: rgba(26, 136, 255, 0.04);
 }
 
 .ds-btn-secondary:disabled {
@@ -469,12 +469,12 @@ const functionalColors = [
 
 .ds-input:focus {
   outline: none;
-  border-color: #DB2777;
-  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.1);
+  border-color: #1a88ff;
+  box-shadow: 0 0 0 3px rgba(26, 136, 255, 0.1);
 }
 
 .ds-input:disabled {
-  background-color: rgba(219, 39, 119, 0.04);
+  background-color: rgba(26, 136, 255, 0.04);
   cursor: not-allowed;
 }
 
@@ -535,7 +535,7 @@ const functionalColors = [
   gap: 12px;
   padding: 16px 24px;
   border-top: 1px solid #e2e8f0;
-  background-color: rgba(219, 39, 119, 0.04);
+  background-color: rgba(26, 136, 255, 0.04);
 }
 
 /* Tags */
@@ -554,8 +554,8 @@ const functionalColors = [
 }
 
 .ds-tag-primary {
-  background-color: rgba(219, 39, 119, 0.1);
-  color: #DB2777;
+  background-color: rgba(26, 136, 255, 0.1);
+  color: #1a88ff;
 }
 
 .ds-tag-success {
@@ -565,7 +565,7 @@ const functionalColors = [
 
 .ds-tag-warning {
   background-color: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
+  color: #00a1ff;
 }
 
 .ds-tag-error {
@@ -632,7 +632,7 @@ const functionalColors = [
 .grid-number {
   font-size: 48px;
   font-weight: 700;
-  color: #DB2777;
+  color: #1a88ff;
   margin-bottom: 8px;
 }
 

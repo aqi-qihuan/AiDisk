@@ -56,12 +56,12 @@ const handleClick = () => {
 
 .ds-menu-item:hover {
   color: #e8d5b0;
-  background-color: rgba(212, 168, 83, 0.06);
+  background-color: rgba(26, 136, 255, 0.06);
 }
 
 .ds-menu-item.is-active {
-  color: #d4a853;
-  background-color: rgba(212, 168, 83, 0.1);
+  color: #1a88ff;
+  background-color: rgba(26, 136, 255, 0.1);
 }
 
 .ds-menu-item.is-active::before {
@@ -72,7 +72,7 @@ const handleClick = () => {
   transform: translateY(-50%);
   width: 3px;
   height: 20px;
-  background: linear-gradient(180deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(180deg, #1a88ff 0%, #00a1ff 100%);
   border-radius: 0 2px 2px 0;
 }
 

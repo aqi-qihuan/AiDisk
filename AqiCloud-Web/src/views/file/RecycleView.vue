@@ -121,8 +121,8 @@
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stop-color="#D4A853" />
-                <stop offset="100%" stop-color="#C9A96E" />
+                <stop offset="0%" stop-color="#1a88ff" />
+                <stop offset="100%" stop-color="#00a1ff" />
               </linearGradient>
               <linearGradient
                 id="recycleGrad2"
@@ -131,8 +131,8 @@
                 x2="100%"
                 y2="100%"
               >
-                <stop offset="0%" stop-color="#B8943F" />
-                <stop offset="100%" stop-color="#D4A853" />
+                <stop offset="0%" stop-color="#0066cc" />
+                <stop offset="100%" stop-color="#1a88ff" />
               </linearGradient>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -204,13 +204,13 @@
               cx="85"
               cy="35"
               r="15"
-              fill="rgba(212, 168, 83, 0.15)"
-              stroke="#D4A853"
+              fill="rgba(26, 136, 255, 0.15)"
+              stroke="#1a88ff"
               stroke-width="2"
             />
             <path
               d="M77 35l5 5 10-10"
-              stroke="#D4A853"
+              stroke="#1a88ff"
               stroke-width="3"
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -428,7 +428,7 @@ onMounted(() => {
   height: 300px;
   background: radial-gradient(
     circle,
-    rgba(212, 168, 83, 0.12) 0%,
+    rgba(26, 136, 255, 0.12) 0%,
     transparent 70%
   );
   top: -100px;
@@ -480,11 +480,11 @@ onMounted(() => {
 .operation-card {
   margin-bottom: var(--ds-spacing-4);
   padding: var(--ds-spacing-3) var(--ds-spacing-4);
-  border-left: 4px solid #d4a853;
+  border-left: 4px solid #1a88ff;
   background: rgba(20, 22, 40, 0.7);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(212, 168, 83, 0.12);
+  border: 1px solid rgba(26, 136, 255, 0.12);
   animation: fadeInUp 0.5s ease-out;
   position: relative;
   z-index: 1;
@@ -509,7 +509,7 @@ onMounted(() => {
   background: rgba(20, 22, 40, 0.7);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   animation: fadeInUp 0.5s ease-out 0.1s both;
   position: relative;
   z-index: 1;
@@ -534,7 +534,7 @@ onMounted(() => {
   justify-content: center;
   margin-bottom: var(--ds-spacing-4);
   animation: float 3s ease-in-out infinite;
-  filter: drop-shadow(0 10px 20px rgba(212, 168, 83, 0.1));
+  filter: drop-shadow(0 10px 20px rgba(26, 136, 255, 0.1));
 }
 
 .empty-svg {

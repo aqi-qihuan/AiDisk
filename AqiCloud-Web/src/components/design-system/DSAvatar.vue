@@ -91,8 +91,8 @@ const handleImageError = () => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(219, 39, 119, 0.1);
-  color: #DB2777;
+  background-color: rgba(26, 136, 255, 0.1);
+  color: #1a88ff;
   overflow: hidden;
   flex-shrink: 0;
   box-sizing: border-box;

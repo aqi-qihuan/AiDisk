@@ -72,13 +72,13 @@ p {
 }
 
 a {
-  color: var(--color-primary, #DB2777);
+  color: var(--color-primary, #1a88ff);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 a:hover {
-  color: var(--color-secondary, #F472B6);
+  color: var(--color-secondary, #00a1ff);
 }
 
 /* ===================================
@@ -129,8 +129,8 @@ input[type="url"]:focus,
 input[type="search"]:focus,
 textarea:focus {
   outline: none;
-  border-color: var(--color-primary, #DB2777);
-  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.15);
+  border-color: var(--color-primary, #1a88ff);
+  box-shadow: 0 0 0 3px rgba(26, 136, 255, 0.15);
 }
 
 /* ===================================
@@ -225,7 +225,7 @@ th {
 }
 
 .text-warning {
-  color: var(--color-warning, #F59E0B);
+  color: var(--color-warning, #00a1ff);
 }
 
 .text-error {

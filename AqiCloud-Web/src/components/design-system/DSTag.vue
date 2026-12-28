@@ -85,12 +85,12 @@ const handleClose = (event: MouseEvent) => {
 /* Variants */
 .ds-tag-primary {
   background-color: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
+  color: #00a1ff;
 }
 
 .ds-tag-secondary {
-  background-color: rgba(217, 119, 6, 0.1);
-  color: #d97706;
+  background-color: rgba(26, 136, 255, 0.1);
+  color: #1a88ff;
 }
 
 .ds-tag-success {
@@ -100,7 +100,7 @@ const handleClose = (event: MouseEvent) => {
 
 .ds-tag-warning {
   background-color: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
+  color: #00a1ff;
 }
 
 .ds-tag-danger {
@@ -115,9 +115,9 @@ const handleClose = (event: MouseEvent) => {
 
 /* Tag Gold — HOK 金色标签 */
 .ds-tag-gold {
-  background: rgba(217, 119, 6, 0.12);
-  color: var(--color-gold, #fbbf24);
-  border: 1px solid rgba(217, 119, 6, 0.15);
+  background: rgba(26, 136, 255, 0.12);
+  color: var(--color-gold, #a0daf7);
+  border: 1px solid rgba(26, 136, 255, 0.15);
 }
 
 /* Rounded */

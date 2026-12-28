@@ -354,7 +354,7 @@ const handleClose = () => {
 .code-block code {
   font-family: "Fira Code", "Courier New", monospace;
   font-size: 14px;
-  color: var(--color-primary, #DB2777);
+  color: var(--color-primary, #1a88ff);
   line-height: 1.6;
 }
 </style>

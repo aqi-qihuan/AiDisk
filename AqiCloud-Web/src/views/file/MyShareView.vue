@@ -366,7 +366,7 @@ onMounted(() => {
   height: 300px;
   background: radial-gradient(
     circle,
-    rgba(212, 168, 83, 0.12) 0%,
+    rgba(26, 136, 255, 0.12) 0%,
     transparent 70%
   );
   top: -100px;
@@ -428,8 +428,8 @@ onMounted(() => {
 
 .title-icon {
   font-size: 28px;
-  color: #d4a853;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  color: #1a88ff;
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -466,7 +466,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 16px;
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   transition: all 0.2s ease;
   position: relative;
@@ -474,9 +474,9 @@ onMounted(() => {
 }
 
 .stat-card:hover {
-  box-shadow: 0 20px 40px rgba(212, 168, 83, 0.08);
+  box-shadow: 0 20px 40px rgba(26, 136, 255, 0.08);
   transform: translateY(-2px);
-  border-color: rgba(212, 168, 83, 0.2);
+  border-color: rgba(26, 136, 255, 0.2);
 }
 
 .stat-icon {
@@ -490,18 +490,18 @@ onMounted(() => {
 }
 
 .stat-icon.public {
-  background: rgba(212, 168, 83, 0.12);
-  color: #d4a853;
+  background: rgba(26, 136, 255, 0.12);
+  color: #1a88ff;
 }
 
 .stat-icon.private {
   background: rgba(201, 169, 110, 0.12);
-  color: #c9a96e;
+  color: #00a1ff;
 }
 
 .stat-icon.total {
   background: rgba(184, 148, 63, 0.12);
-  color: #b8943f;
+  color: #0066cc;
 }
 
 .stat-info {
@@ -534,7 +534,7 @@ onMounted(() => {
   border-radius: 16px;
   padding: 64px 24px;
   text-align: center;
-  border: 1px dashed rgba(212, 168, 83, 0.15);
+  border: 1px dashed rgba(26, 136, 255, 0.15);
   position: relative;
   z-index: 1;
 }
@@ -549,8 +549,8 @@ onMounted(() => {
   justify-content: center;
   margin: 0 auto 20px;
   font-size: 36px;
-  color: #d4a853;
-  border: 1px solid rgba(212, 168, 83, 0.15);
+  color: #1a88ff;
+  border: 1px solid rgba(26, 136, 255, 0.15);
 }
 
 .empty-title {
@@ -585,7 +585,7 @@ onMounted(() => {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-radius: 16px;
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   overflow: hidden;
   transition: all 0.2s ease;
   display: flex;
@@ -595,9 +595,9 @@ onMounted(() => {
 }
 
 .share-card:hover {
-  box-shadow: 0 20px 40px rgba(212, 168, 83, 0.08);
+  box-shadow: 0 20px 40px rgba(26, 136, 255, 0.08);
   transform: translateY(-4px);
-  border-color: rgba(212, 168, 83, 0.25);
+  border-color: rgba(26, 136, 255, 0.25);
 }
 
 .share-card.expired {
@@ -621,7 +621,7 @@ onMounted(() => {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -640,13 +640,13 @@ onMounted(() => {
 }
 
 .share-type-badge.no_code {
-  background: rgba(212, 168, 83, 0.12);
-  color: #d4a853;
+  background: rgba(26, 136, 255, 0.12);
+  color: #1a88ff;
 }
 
 .share-type-badge.need_code {
   background: rgba(201, 169, 110, 0.12);
-  color: #c9a96e;
+  color: #00a1ff;
 }
 
 /* 卡片内容 */
@@ -693,7 +693,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   cursor: pointer;
   transition: all 0.2s ease;
   user-select: none;
@@ -701,7 +701,7 @@ onMounted(() => {
 
 .share-code:hover {
   background: rgba(15, 18, 35, 0.7);
-  border-color: rgba(212, 168, 83, 0.25);
+  border-color: rgba(26, 136, 255, 0.25);
 }
 
 .code-left {
@@ -717,7 +717,7 @@ onMounted(() => {
 }
 
 .share-code:hover .code-toggle-icon {
-  color: #d4a853;
+  color: #1a88ff;
 }
 
 .code-label {
@@ -728,7 +728,7 @@ onMounted(() => {
 .code-value {
   font-size: 14px;
   font-weight: 600;
-  color: #d4a853;
+  color: #1a88ff;
   font-family: monospace;
   letter-spacing: 2px;
 }
@@ -756,12 +756,12 @@ onMounted(() => {
 }
 
 .action-btn.copy {
-  background: rgba(212, 168, 83, 0.1);
-  color: #d4a853;
+  background: rgba(26, 136, 255, 0.1);
+  color: #1a88ff;
 }
 
 .action-btn.copy:hover {
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   color: #0a0a1a;
 }
 

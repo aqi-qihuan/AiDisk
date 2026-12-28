@@ -193,7 +193,7 @@ const handleSubmit = async () => {
   height: 400px;
   top: -100px;
   right: -50px;
-  background: radial-gradient(circle, #d4a853, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
 }
 
 .hok-glow-orb.gold {
@@ -201,7 +201,7 @@ const handleSubmit = async () => {
   height: 300px;
   bottom: -50px;
   left: -50px;
-  background: radial-gradient(circle, #d97706, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
 }
 
 .hok-glow-orb.purple {
@@ -210,7 +210,7 @@ const handleSubmit = async () => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, #db2777, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
   opacity: 0.12;
 }
 
@@ -247,10 +247,10 @@ const handleSubmit = async () => {
   font-size: 28px;
   font-weight: 800;
   color: #0b0b10;
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 50%, #a0daf7 100%);
   border-radius: 14px;
   box-shadow:
-    0 4px 20px rgba(217, 119, 6, 0.3),
+    0 4px 20px rgba(26, 136, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -294,8 +294,8 @@ const handleSubmit = async () => {
 }
 
 .auth-input-hok:focus-within {
-  border-color: rgba(219, 39, 119, 0.3);
-  box-shadow: 0 0 12px rgba(219, 39, 119, 0.08);
+  border-color: rgba(26, 136, 255, 0.3);
+  box-shadow: 0 0 12px rgba(26, 136, 255, 0.08);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -345,7 +345,7 @@ const handleSubmit = async () => {
   width: 16px;
   height: 16px;
   border-radius: 4px;
-  background: rgba(219, 39, 119, 0.3);
+  background: rgba(26, 136, 255, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -353,13 +353,13 @@ const handleSubmit = async () => {
 
 .auth-forgot {
   font-size: 13px;
-  color: #fbbf24;
+  color: #a0daf7;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .auth-forgot:hover {
-  color: #fde68a;
+  color: #dfc8f5;
 }
 
 /* 登录按钮 - 金色渐变 */
@@ -372,7 +372,7 @@ const handleSubmit = async () => {
   height: 48px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, #d97706, #f59e0b, #fbbf24);
+  background: linear-gradient(135deg, #1a88ff, #00a1ff, #a0daf7);
   color: #0b0b10;
   font-family: "Plus Jakarta Sans", "Fira Code", sans-serif;
   font-size: 16px;
@@ -380,7 +380,7 @@ const handleSubmit = async () => {
   cursor: pointer;
   transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow:
-    0 4px 20px rgba(217, 119, 6, 0.3),
+    0 4px 20px rgba(26, 136, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   letter-spacing: 0.02em;
 }
@@ -388,7 +388,7 @@ const handleSubmit = async () => {
 .auth-btn-hok:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow:
-    0 8px 32px rgba(217, 119, 6, 0.4),
+    0 8px 32px rgba(26, 136, 255, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -409,14 +409,14 @@ const handleSubmit = async () => {
 }
 
 .auth-link {
-  color: #fbbf24;
+  color: #a0daf7;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .auth-link:hover {
-  color: #fde68a;
+  color: #dfc8f5;
 }
 
 /* ===== 移动端适配 - HOK 标准 ===== */

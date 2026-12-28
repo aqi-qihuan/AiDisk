@@ -262,11 +262,11 @@ const iconColorClass = computed(() => {
 
 /* 颜色类 */
 .color-folder {
-  color: #fbbf24;
+  color: #a0daf7;
 }
 
 .color-primary {
-  color: var(--color-primary, #DB2777);
+  color: var(--color-primary, #1a88ff);
 }
 
 .color-purple {
@@ -278,7 +278,7 @@ const iconColorClass = computed(() => {
 }
 
 .color-warning {
-  color: var(--color-warning, #f59e0b);
+  color: var(--color-warning, #00a1ff);
 }
 
 .color-gray {
@@ -286,7 +286,7 @@ const iconColorClass = computed(() => {
 }
 
 .color-primary {
-  color: #DB2777;
+  color: #1a88ff;
 }
 
 .color-yellow {

@@ -548,10 +548,10 @@ const techs = [
 <style>
 /* Global CSS variables - must be in unscoped style to apply to :root */
 :root {
-  --p-primary: #d4a853;
-  --p-secondary: #c9a96e;
-  --p-gold: #d97706;
-  --p-gold-light: #fbbf24;
+  --p-primary: #1a88ff;
+  --p-secondary: #00a1ff;
+  --p-gold: #1a88ff;
+  --p-gold-light: #a0daf7;
   --p-bg-dark: #0b0b10;
   --p-bg-card: #1a1a24;
   --p-bg-surface: #14141c;
@@ -562,8 +562,8 @@ const techs = [
   --p-glass-bg: rgba(255, 255, 255, 0.04);
   --p-glass-hover: rgba(255, 255, 255, 0.08);
   --p-radius: 16px;
-  --p-glows: 0 0 24px rgba(219, 39, 119, 0.25);
-  --p-glowg: 0 0 24px rgba(217, 119, 6, 0.3);
+  --p-glows: 0 0 24px rgba(26, 136, 255, 0.25);
+  --p-glowg: 0 0 24px rgba(26, 136, 255, 0.3);
   --font-display: "Plus Jakarta Sans", "Fira Code", sans-serif;
   --font-body: "Fira Sans", sans-serif;
 }
@@ -600,10 +600,10 @@ const techs = [
   opacity: 0.4;
 }
 .hero-glow.pink {
-  background: radial-gradient(circle, #d4a853, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
 }
 .hero-glow.gold {
-  background: radial-gradient(circle, #d97706, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
 }
 
 .hero-grid {
@@ -626,8 +626,8 @@ const techs = [
   align-items: center;
   gap: 8px;
   padding: 6px 16px;
-  background: rgba(219, 39, 119, 0.1);
-  border: 1px solid rgba(219, 39, 119, 0.2);
+  background: rgba(26, 136, 255, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.2);
   border-radius: 999px;
   font-size: 13px;
   color: var(--p-secondary);
@@ -647,11 +647,11 @@ const techs = [
 }
 
 .gold-gradient {
-  background: linear-gradient(135deg, #fbbf24 0%, #fde68a 50%, #c9a96e 100%);
+  background: linear-gradient(135deg, #a0daf7 0%, #dfc8f5 50%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 24px rgba(251, 191, 36, 0.2));
+  filter: drop-shadow(0 0 24px rgba(160, 218, 247, 0.2));
 }
 
 .hero-subtitle {
@@ -719,8 +719,8 @@ const techs = [
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(251, 191, 36, 0.2),
-    rgba(219, 39, 119, 0.2),
+    rgba(160, 218, 247, 0.2),
+    rgba(26, 136, 255, 0.2),
     transparent
   );
   opacity: 0;
@@ -758,23 +758,23 @@ const techs = [
 .section-icon-box.pink {
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.15),
-    rgba(219, 39, 119, 0.05)
+    rgba(26, 136, 255, 0.15),
+    rgba(26, 136, 255, 0.05)
   );
-  border: 1px solid rgba(219, 39, 119, 0.2);
+  border: 1px solid rgba(26, 136, 255, 0.2);
   color: var(--p-secondary);
-  box-shadow: 0 0 12px rgba(219, 39, 119, 0.08);
+  box-shadow: 0 0 12px rgba(26, 136, 255, 0.08);
 }
 
 .section-icon-box.gold {
   background: linear-gradient(
     135deg,
-    rgba(217, 119, 6, 0.15),
-    rgba(217, 119, 6, 0.05)
+    rgba(26, 136, 255, 0.15),
+    rgba(26, 136, 255, 0.05)
   );
-  border: 1px solid rgba(217, 119, 6, 0.2);
+  border: 1px solid rgba(26, 136, 255, 0.2);
   color: var(--p-gold-light);
-  box-shadow: 0 0 12px rgba(217, 119, 6, 0.08);
+  box-shadow: 0 0 12px rgba(26, 136, 255, 0.08);
 }
 
 .section-icon-box.emerald {
@@ -812,7 +812,7 @@ const techs = [
   padding: 24px;
   background: rgba(255, 255, 255, 0.02);
   border-radius: 12px;
-  border-left: 4px solid #d4a853;
+  border-left: 4px solid #1a88ff;
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-left-width: 4px;
 }
@@ -877,20 +877,20 @@ const techs = [
 .hl-icon-box.pink {
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.12),
-    rgba(219, 39, 119, 0.04)
+    rgba(26, 136, 255, 0.12),
+    rgba(26, 136, 255, 0.04)
   );
-  border: 1px solid rgba(219, 39, 119, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   color: var(--p-secondary);
 }
 
 .hl-icon-box.gold {
   background: linear-gradient(
     135deg,
-    rgba(217, 119, 6, 0.12),
-    rgba(217, 119, 6, 0.04)
+    rgba(26, 136, 255, 0.12),
+    rgba(26, 136, 255, 0.04)
   );
-  border: 1px solid rgba(217, 119, 6, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   color: var(--p-gold-light);
 }
 
@@ -934,8 +934,8 @@ const techs = [
 }
 
 .hl-tag:hover {
-  background: rgba(219, 39, 119, 0.1);
-  border-color: rgba(219, 39, 119, 0.2);
+  background: rgba(26, 136, 255, 0.1);
+  border-color: rgba(26, 136, 255, 0.2);
   color: var(--p-secondary);
 }
 
@@ -968,7 +968,7 @@ const techs = [
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(251, 191, 36, 0.3),
+    rgba(160, 218, 247, 0.3),
     transparent
   );
   opacity: 0;
@@ -1003,10 +1003,10 @@ const techs = [
 .feat-icon-box.pink {
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.12),
-    rgba(219, 39, 119, 0.04)
+    rgba(26, 136, 255, 0.12),
+    rgba(26, 136, 255, 0.04)
   );
-  border: 1px solid rgba(219, 39, 119, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   color: var(--p-secondary);
 }
 
@@ -1033,10 +1033,10 @@ const techs = [
 .feat-icon-box.gold {
   background: linear-gradient(
     135deg,
-    rgba(217, 119, 6, 0.12),
-    rgba(217, 119, 6, 0.04)
+    rgba(26, 136, 255, 0.12),
+    rgba(26, 136, 255, 0.04)
   );
-  border: 1px solid rgba(217, 119, 6, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   color: var(--p-gold-light);
 }
 
@@ -1097,14 +1097,14 @@ const techs = [
 }
 
 .step-num.pink {
-  background: rgba(219, 39, 119, 0.12);
-  border: 1px solid rgba(219, 39, 119, 0.2);
+  background: rgba(26, 136, 255, 0.12);
+  border: 1px solid rgba(26, 136, 255, 0.2);
   color: var(--p-secondary);
 }
 
 .step-num.gold {
-  background: rgba(217, 119, 6, 0.12);
-  border: 1px solid rgba(217, 119, 6, 0.2);
+  background: rgba(26, 136, 255, 0.12);
+  border: 1px solid rgba(26, 136, 255, 0.2);
   color: var(--p-gold-light);
 }
 
@@ -1219,8 +1219,8 @@ const techs = [
 }
 
 .prog-tag:hover {
-  background: rgba(219, 39, 119, 0.08);
-  border-color: rgba(219, 39, 119, 0.15);
+  background: rgba(26, 136, 255, 0.08);
+  border-color: rgba(26, 136, 255, 0.15);
   color: var(--p-secondary);
 }
 
@@ -1277,10 +1277,10 @@ const techs = [
 .tech-icon-box.pink {
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.12),
-    rgba(219, 39, 119, 0.04)
+    rgba(26, 136, 255, 0.12),
+    rgba(26, 136, 255, 0.04)
   );
-  border: 1px solid rgba(219, 39, 119, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   color: var(--p-secondary);
 }
 
@@ -1297,10 +1297,10 @@ const techs = [
 .tech-icon-box.gold {
   background: linear-gradient(
     135deg,
-    rgba(217, 119, 6, 0.12),
-    rgba(217, 119, 6, 0.04)
+    rgba(26, 136, 255, 0.12),
+    rgba(26, 136, 255, 0.04)
   );
-  border: 1px solid rgba(217, 119, 6, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   color: var(--p-gold-light);
 }
 
@@ -1340,8 +1340,8 @@ const techs = [
 
 .contact-item:hover {
   color: var(--p-text);
-  background: rgba(219, 39, 119, 0.04);
-  border-color: rgba(219, 39, 119, 0.15);
+  background: rgba(26, 136, 255, 0.04);
+  border-color: rgba(26, 136, 255, 0.15);
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
@@ -1370,7 +1370,7 @@ const techs = [
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(251, 191, 36, 0.1),
+    rgba(160, 218, 247, 0.1),
     transparent
   );
   margin-bottom: 24px;

@@ -113,7 +113,7 @@ onMounted(() => {
 .capacity-process {
   padding: 16px;
   background-color: rgba(15, 18, 35, 0.6);
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   border-radius: 12px;
   transition: all 0.3s;
 }
@@ -188,7 +188,7 @@ onMounted(() => {
 
 :deep(.el-progress-bar__inner) {
   border-radius: 4px;
-  background: linear-gradient(90deg, #c9a96e 0%, #d4a853 100%) !important;
+  background: linear-gradient(90deg, #00a1ff 0%, #1a88ff 100%) !important;
   transition: all 0.3s;
 }
 
@@ -198,7 +198,7 @@ onMounted(() => {
 
 :deep(.el-progress-circle path:first-child) {
   opacity: 0.12;
-  stroke: rgba(212, 168, 83, 0.3);
+  stroke: rgba(26, 136, 255, 0.3);
 }
 
 :deep(.el-progress-circle path:last-child) {
@@ -207,11 +207,11 @@ onMounted(() => {
 }
 
 :deep(.el-progress.is-success path:last-child) {
-  stroke: #d4a853;
+  stroke: #1a88ff;
 }
 
 :deep(.el-progress.is-warning path:last-child) {
-  stroke: #d4a853;
+  stroke: #1a88ff;
 }
 
 :deep(.el-progress.is-exception path:last-child) {

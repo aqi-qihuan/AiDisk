@@ -642,10 +642,10 @@ export default defineComponent({
 
 /* 用户消息 - 粉紫色渐变气泡 */
 .message-item.user-message .message-content {
-  background: linear-gradient(135deg, #c9a96e 0%, #d4a853 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #1a88ff 100%);
   color: #0a0a1a;
   box-shadow:
-    0 8px 24px rgba(212, 168, 83, 0.25),
+    0 8px 24px rgba(26, 136, 255, 0.25),
     0 2px 4px rgba(0, 0, 0, 0.3);
   border-bottom-right-radius: 6px;
   font-weight: 500;
@@ -653,7 +653,7 @@ export default defineComponent({
 
 .message-item.user-message .message-content:hover {
   box-shadow:
-    0 12px 32px rgba(212, 168, 83, 0.35),
+    0 12px 32px rgba(26, 136, 255, 0.35),
     0 4px 8px rgba(0, 0, 0, 0.25);
   transform: translateY(-1px);
 }
@@ -665,20 +665,20 @@ export default defineComponent({
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.3),
     0 1px 3px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(212, 168, 83, 0.1);
+    inset 0 1px 0 rgba(26, 136, 255, 0.1);
   border-bottom-left-radius: 6px;
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 168, 83, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
 }
 
 .message-item.assistant-message .message-content:hover {
   box-shadow:
     0 8px 24px rgba(0, 0, 0, 0.4),
     0 2px 6px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(212, 168, 83, 0.15);
+    inset 0 1px 0 rgba(26, 136, 255, 0.15);
   transform: translateY(-1px);
-  border-color: rgba(212, 168, 83, 0.25);
+  border-color: rgba(26, 136, 255, 0.25);
 }
 
 /* 欢迎消息 - 全新设计 */
@@ -699,11 +699,11 @@ export default defineComponent({
   padding: var(--ds-spacing-8);
   max-width: 480px;
   width: 100%;
-  border: 1px solid rgba(212, 168, 83, 0.2);
+  border: 1px solid rgba(26, 136, 255, 0.2);
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(212, 168, 83, 0.1) inset,
-    0 0 40px rgba(212, 168, 83, 0.05);
+    0 0 0 1px rgba(26, 136, 255, 0.1) inset,
+    0 0 40px rgba(26, 136, 255, 0.05);
   animation: slideUp 0.6s ease-out;
 }
 
@@ -723,7 +723,7 @@ export default defineComponent({
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 50%, #b8943f 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 50%, #0066cc 100%);
   animation: rotate 3s linear infinite;
 }
 
@@ -739,7 +739,7 @@ export default defineComponent({
   position: absolute;
   inset: 6px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -751,12 +751,12 @@ export default defineComponent({
 .welcome-title {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #d4a853 0%, #f0c060 50%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #f0c060 50%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   margin-bottom: var(--ds-spacing-2);
-  text-shadow: 0 2px 10px rgba(212, 168, 83, 0.3);
+  text-shadow: 0 2px 10px rgba(26, 136, 255, 0.3);
 }
 
 .welcome-subtitle {
@@ -770,7 +770,7 @@ export default defineComponent({
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(212, 168, 83, 0.25),
+    rgba(26, 136, 255, 0.25),
     transparent
   );
   margin: var(--ds-spacing-6) 0;
@@ -798,29 +798,29 @@ export default defineComponent({
   padding: var(--ds-spacing-4);
   background: rgba(20, 22, 40, 0.5);
   border-radius: 16px;
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .suggestion-card:hover {
   background: rgba(30, 32, 55, 0.7);
-  border-color: rgba(212, 168, 83, 0.35);
-  box-shadow: 0 8px 24px rgba(212, 168, 83, 0.12);
+  border-color: rgba(26, 136, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(26, 136, 255, 0.12);
   transform: translateY(-2px);
 }
 
 .suggestion-icon {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   color: #0a0a1a;
-  box-shadow: 0 4px 12px rgba(212, 168, 83, 0.25);
+  box-shadow: 0 4px 12px rgba(26, 136, 255, 0.25);
 }
 
 .suggestion-content {
@@ -844,18 +844,18 @@ export default defineComponent({
 .suggestion-arrow {
   width: 32px;
   height: 32px;
-  background: rgba(212, 168, 83, 0.1);
+  background: rgba(26, 136, 255, 0.1);
   border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #d4a853;
+  color: #1a88ff;
   font-weight: 600;
   transition: all 0.3s ease;
 }
 
 .suggestion-card:hover .suggestion-arrow {
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   color: #0a0a1a;
   transform: translateX(4px);
 }
@@ -866,7 +866,7 @@ export default defineComponent({
   justify-content: center;
   gap: var(--ds-spacing-3);
   padding-top: var(--ds-spacing-4);
-  border-top: 1px solid rgba(212, 168, 83, 0.15);
+  border-top: 1px solid rgba(26, 136, 255, 0.15);
 }
 
 .typing-indicator {
@@ -877,7 +877,7 @@ export default defineComponent({
 .typing-indicator .dot {
   width: 6px;
   height: 6px;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   border-radius: 50%;
   animation: typing 1.4s ease-in-out infinite;
 }
@@ -919,7 +919,7 @@ export default defineComponent({
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(212, 168, 83, 0.2),
+    rgba(26, 136, 255, 0.2),
     transparent
   );
 }
@@ -930,7 +930,7 @@ export default defineComponent({
   margin: 0 auto;
   background: rgba(20, 22, 40, 0.7);
   border-radius: 20px;
-  border: 1px solid rgba(212, 168, 83, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   padding: var(--ds-spacing-4) var(--ds-spacing-16) var(--ds-spacing-4)
     var(--ds-spacing-5);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -940,23 +940,23 @@ export default defineComponent({
   box-shadow:
     0 4px 20px rgba(0, 0, 0, 0.4),
     0 1px 3px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(212, 168, 83, 0.05);
+    inset 0 1px 0 rgba(26, 136, 255, 0.05);
 }
 
 .input-wrapper:hover {
-  border-color: rgba(212, 168, 83, 0.25);
+  border-color: rgba(26, 136, 255, 0.25);
   box-shadow:
-    0 8px 30px rgba(212, 168, 83, 0.08),
+    0 8px 30px rgba(26, 136, 255, 0.08),
     0 2px 8px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(212, 168, 83, 0.08);
+    inset 0 1px 0 rgba(26, 136, 255, 0.08);
 }
 
 .input-wrapper:focus-within {
-  border-color: rgba(212, 168, 83, 0.45);
+  border-color: rgba(26, 136, 255, 0.45);
   box-shadow:
-    0 0 0 4px rgba(212, 168, 83, 0.06),
-    0 8px 30px rgba(212, 168, 83, 0.1),
-    inset 0 1px 0 rgba(212, 168, 83, 0.1);
+    0 0 0 4px rgba(26, 136, 255, 0.06),
+    0 8px 30px rgba(26, 136, 255, 0.1),
+    inset 0 1px 0 rgba(26, 136, 255, 0.1);
   transform: translateY(-1px);
 }
 
@@ -992,9 +992,9 @@ export default defineComponent({
 }
 
 .input-tips :deep(.ds-tag) {
-  background: rgba(212, 168, 83, 0.08);
-  border: 1px solid rgba(212, 168, 83, 0.15);
-  color: #c9a96e;
+  background: rgba(26, 136, 255, 0.08);
+  border: 1px solid rgba(26, 136, 255, 0.15);
+  color: #00a1ff;
   font-size: 11px;
   padding: 3px 10px;
   border-radius: 6px;
@@ -1003,7 +1003,7 @@ export default defineComponent({
 }
 
 .input-tips :deep(.ds-tag):hover {
-  background: rgba(212, 168, 83, 0.15);
+  background: rgba(26, 136, 255, 0.15);
   transform: translateY(-1px);
 }
 
@@ -1020,7 +1020,7 @@ export default defineComponent({
   cursor: pointer;
   border-radius: 12px;
   background: rgba(30, 32, 55, 0.8);
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
@@ -1034,9 +1034,9 @@ export default defineComponent({
 }
 
 .send-button.active {
-  background: linear-gradient(135deg, #c9a96e 0%, #d4a853 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #1a88ff 100%);
   border-color: transparent;
-  box-shadow: 0 4px 15px rgba(212, 168, 83, 0.35);
+  box-shadow: 0 4px 15px rgba(26, 136, 255, 0.35);
 }
 
 .send-button.active svg {
@@ -1050,7 +1050,7 @@ export default defineComponent({
 
 .send-button.active:hover:not(.loading) {
   transform: scale(1.05) translateY(-2px);
-  box-shadow: 0 6px 20px rgba(212, 168, 83, 0.45);
+  box-shadow: 0 6px 20px rgba(26, 136, 255, 0.45);
 }
 
 .send-button:active:not(.loading) {
@@ -1059,7 +1059,7 @@ export default defineComponent({
 
 .send-button.loading {
   cursor: wait;
-  background: linear-gradient(135deg, #c9a96e 0%, #d4a853 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #1a88ff 100%);
 }
 
 .loading-spinner {
@@ -1074,7 +1074,7 @@ export default defineComponent({
 /* 存储信息样式 */
 .storage-info {
   background: rgba(20, 22, 40, 0.7);
-  border: 1px solid rgba(212, 168, 83, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   border-radius: var(--ds-radius-lg);
   padding: var(--ds-spacing-4);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
@@ -1120,7 +1120,7 @@ export default defineComponent({
 .storage-percentage {
   font-size: var(--ds-text-size-lg);
   font-weight: 600;
-  color: #d4a853;
+  color: #1a88ff;
 }
 
 .storage-progress {
@@ -1133,10 +1133,10 @@ export default defineComponent({
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #c9a96e 0%, #d4a853 100%);
+  background: linear-gradient(90deg, #00a1ff 0%, #1a88ff 100%);
   border-radius: 4px;
   transition: width 0.3s ease;
-  box-shadow: 0 0 8px rgba(212, 168, 83, 0.3);
+  box-shadow: 0 0 8px rgba(26, 136, 255, 0.3);
 }
 
 .storage-details {
@@ -1180,7 +1180,7 @@ export default defineComponent({
 
 .file-item:hover {
   background: rgba(30, 32, 55, 0.6);
-  border-color: rgba(212, 168, 83, 0.15);
+  border-color: rgba(26, 136, 255, 0.15);
   transform: translateX(4px);
 }
 
@@ -1234,7 +1234,7 @@ export default defineComponent({
 }
 
 .file-link {
-  color: #d4a853;
+  color: #1a88ff;
   cursor: pointer;
   text-decoration: underline;
 }
@@ -1246,7 +1246,7 @@ export default defineComponent({
 /* 文件统计样式 */
 .file-statistics {
   background: rgba(20, 22, 40, 0.7);
-  border: 1px solid rgba(212, 168, 83, 0.15);
+  border: 1px solid rgba(26, 136, 255, 0.15);
   border-radius: var(--ds-radius-lg);
   padding: var(--ds-spacing-4);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
@@ -1332,7 +1332,7 @@ export default defineComponent({
 .total-number {
   font-size: 36px;
   font-weight: 600;
-  color: #d4a853;
+  color: #1a88ff;
 }
 
 .total-label {
@@ -1357,8 +1357,8 @@ export default defineComponent({
 }
 
 .file-type-item:hover {
-  background: rgba(212, 168, 83, 0.08);
-  border-color: rgba(212, 168, 83, 0.15);
+  background: rgba(26, 136, 255, 0.08);
+  border-color: rgba(26, 136, 255, 0.15);
   transform: translateY(-2px);
 }
 

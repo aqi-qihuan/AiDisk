@@ -75,7 +75,7 @@
 .orb-1 {
   width: 500px;
   height: 500px;
-  background: linear-gradient(135deg, #d4a853, #c9a96e);
+  background: linear-gradient(135deg, #1a88ff, #00a1ff);
   top: -200px;
   right: -100px;
   animation-delay: 0s;
@@ -84,7 +84,7 @@
 .orb-2 {
   width: 400px;
   height: 400px;
-  background: linear-gradient(135deg, #d97706, #fbbf24);
+  background: linear-gradient(135deg, #1a88ff, #a0daf7);
   bottom: -150px;
   left: -100px;
   animation-delay: -7s;
@@ -93,7 +93,7 @@
 .orb-3 {
   width: 300px;
   height: 300px;
-  background: linear-gradient(135deg, #d4a853, #d97706);
+  background: linear-gradient(135deg, #1a88ff, #1a88ff);
   top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -143,7 +143,7 @@
   border-radius: 24px;
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.5),
-    0 0 60px rgba(219, 39, 119, 0.05);
+    0 0 60px rgba(26, 136, 255, 0.05);
   padding: 40px;
   position: relative;
   overflow: hidden;
@@ -156,7 +156,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #d4a853, #d97706, #fbbf24);
+  background: linear-gradient(90deg, #1a88ff, #1a88ff, #a0daf7);
 }
 
 /* ===== Logo ===== */
@@ -171,12 +171,12 @@
 .logo-icon-wrapper {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #d4a853, #c9a96e);
+  background: linear-gradient(135deg, #1a88ff, #00a1ff);
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px rgba(219, 39, 119, 0.3);
+  box-shadow: 0 8px 24px rgba(26, 136, 255, 0.3);
   flex-shrink: 0;
 }
 
@@ -184,7 +184,7 @@
   font-size: 26px;
   font-weight: 700;
   font-family: "Plus Jakarta Sans", sans-serif;
-  background: linear-gradient(135deg, #d4a853 0%, #fbbf24 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #a0daf7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

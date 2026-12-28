@@ -236,7 +236,7 @@
                   x2="100%"
                   y2="100%"
                 >
-                  <stop offset="0%" stop-color="#F472B6" />
+                  <stop offset="0%" stop-color="#00a1ff" />
                   <stop offset="100%" stop-color="#C084FC" />
                 </linearGradient>
               </defs>

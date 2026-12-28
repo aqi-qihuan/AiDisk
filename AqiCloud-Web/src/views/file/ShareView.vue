@@ -71,7 +71,7 @@
                 height="32"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#DB2777"
+                stroke="#1a88ff"
                 stroke-width="1.5"
                 opacity="0.6"
               >
@@ -102,7 +102,7 @@
                 height="32"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="#F472B6"
+                stroke="#00a1ff"
                 stroke-width="1.5"
                 opacity="0.6"
               >
@@ -678,7 +678,7 @@ onMounted(() => {
   height: 300px;
   background: radial-gradient(
     circle,
-    rgba(219, 39, 119, 0.4) 0%,
+    rgba(26, 136, 255, 0.4) 0%,
     transparent 70%
   );
   top: -100px;
@@ -704,7 +704,7 @@ onMounted(() => {
   height: 200px;
   background: radial-gradient(
     circle,
-    rgba(244, 114, 182, 0.3) 0%,
+    rgba(0, 161, 255, 0.3) 0%,
     transparent 70%
   );
   top: 50%;
@@ -759,14 +759,14 @@ onMounted(() => {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border-radius: var(--radius-xl);
-  border: 1px solid rgba(219, 39, 119, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   box-shadow: var(--shadow-md);
   animation: fadeInUp 0.6s ease;
   transition: all var(--transition-base);
 }
 
 .user-card:hover {
-  box-shadow: 0 20px 40px rgba(219, 39, 119, 0.15);
+  box-shadow: 0 20px 40px rgba(26, 136, 255, 0.15);
   transform: translateY(-2px);
 }
 
@@ -969,7 +969,7 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #d4a853 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #a855f7 100%);
   color: white;
 }
 
@@ -1104,7 +1104,7 @@ onMounted(() => {
 }
 
 .folder-tree-container {
-  border: 1px solid rgba(219, 39, 119, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   border-radius: var(--radius-md);
   padding: var(--spacing-md);
   margin-bottom: var(--spacing-lg);

@@ -236,7 +236,7 @@ const tableRowClassName = (): string => {
 
 .file-name:hover .file-name-text {
   text-decoration: underline;
-  color: #d4a853;
+  color: #1a88ff;
 }
 
 .file-icon {
@@ -271,14 +271,14 @@ const tableRowClassName = (): string => {
 }
 
 ::v-deep(.el-checkbox__inner:hover) {
-  border-color: rgba(212, 168, 83, 0.5);
-  box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.08);
+  border-color: rgba(26, 136, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(26, 136, 255, 0.08);
 }
 
 ::v-deep(.el-checkbox.is-checked .el-checkbox__inner) {
-  background: linear-gradient(135deg, #c9a96e 0%, #d4a853 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #1a88ff 100%);
   border-color: transparent;
-  box-shadow: 0 2px 8px rgba(212, 168, 83, 0.3);
+  box-shadow: 0 2px 8px rgba(26, 136, 255, 0.3);
 }
 
 ::v-deep(.el-checkbox.is-checked .el-checkbox__inner::after) {
@@ -291,8 +291,8 @@ const tableRowClassName = (): string => {
 }
 
 ::v-deep(.el-checkbox__input.is-indeterminate .el-checkbox__inner) {
-  background: rgba(212, 168, 83, 0.3);
-  border-color: rgba(212, 168, 83, 0.5);
+  background: rgba(26, 136, 255, 0.3);
+  border-color: rgba(26, 136, 255, 0.5);
 }
 
 /* Selection column background */
@@ -315,17 +315,17 @@ const tableRowClassName = (): string => {
   background-color: rgba(20, 22, 40, 0.9) !important;
   color: #e8d5b0;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(212, 168, 83, 0.15);
+  border-bottom: 1px solid rgba(26, 136, 255, 0.15);
 }
 
 ::v-deep(.el-table__body) td {
   padding: 14px 0;
   font-size: 14px;
-  border-bottom-color: rgba(212, 168, 83, 0.06);
+  border-bottom-color: rgba(26, 136, 255, 0.06);
 }
 
 ::v-deep(.el-table--enable-row-hover .el-table__body tr:hover > td) {
-  background-color: rgba(212, 168, 83, 0.06) !important;
+  background-color: rgba(26, 136, 255, 0.06) !important;
 }
 
 ::v-deep(.el-table) {
@@ -382,7 +382,7 @@ const tableRowClassName = (): string => {
     justify-content: center;
     background: transparent;
     border: none;
-    color: #d4a853;
+    color: #1a88ff;
     font-size: 22px;
     line-height: 1;
     cursor: pointer;

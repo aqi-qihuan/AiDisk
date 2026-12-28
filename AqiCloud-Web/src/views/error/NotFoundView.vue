@@ -44,8 +44,8 @@
           </text>
           <defs>
             <linearGradient id="pinkGold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#DB2777" />
-              <stop offset="100%" stop-color="#FBBF24" />
+              <stop offset="0%" stop-color="#1a88ff" />
+              <stop offset="100%" stop-color="#a0daf7" />
             </linearGradient>
           </defs>
         </svg>
@@ -107,7 +107,7 @@ import DSButton from "@/components/design-system/DSButton.vue";
 .orb-1 {
   width: 400px;
   height: 400px;
-  background: #d4a853;
+  background: #1a88ff;
   top: -150px;
   right: -100px;
   animation: float 20s ease-in-out infinite;
@@ -116,7 +116,7 @@ import DSButton from "@/components/design-system/DSButton.vue";
 .orb-2 {
   width: 300px;
   height: 300px;
-  background: #d97706;
+  background: #1a88ff;
   bottom: -100px;
   left: -80px;
   animation: float 25s ease-in-out infinite reverse;

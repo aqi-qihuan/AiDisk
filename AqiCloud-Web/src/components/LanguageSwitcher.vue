@@ -118,7 +118,7 @@ const handleLanguageChange = (langValue: Locale) => {
   background: rgba(245, 158, 11, 0.1);
   border: 1px solid rgba(245, 158, 11, 0.25);
   border-radius: 8px;
-  color: #fbbf24;
+  color: #a0daf7;
   cursor: pointer;
   transition: all 0.25s ease;
   font-size: 13px;
@@ -147,13 +147,13 @@ const handleLanguageChange = (langValue: Locale) => {
 }
 
 .language-btn:hover .globe-icon {
-  color: #fbbf24;
+  color: #a0daf7;
 }
 
 .lang-code {
   font-size: 13px;
   line-height: 1;
-  color: #fbbf24;
+  color: #a0daf7;
 }
 
 .chevron-icon {
@@ -205,12 +205,12 @@ const handleLanguageChange = (langValue: Locale) => {
 
 .lang-item-hok:hover {
   background: rgba(245, 158, 11, 0.08) !important;
-  color: #fbbf24 !important;
+  color: #a0daf7 !important;
 }
 
 .lang-item-hok.is-active {
   background: rgba(245, 158, 11, 0.12) !important;
-  color: #fbbf24 !important;
+  color: #a0daf7 !important;
   font-weight: 600 !important;
 }
 
@@ -228,7 +228,7 @@ const handleLanguageChange = (langValue: Locale) => {
 }
 
 .check-icon {
-  color: #fbbf24;
+  color: #a0daf7;
   margin-left: auto;
 }
 </style>

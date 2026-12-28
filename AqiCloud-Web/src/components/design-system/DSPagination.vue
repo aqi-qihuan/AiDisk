@@ -244,7 +244,7 @@ const handleJumperChange = (e: Event) => {
 }
 
 .ds-pagination-size-changer select:hover {
-  border-color: #DB2777;
+  border-color: #1a88ff;
 }
 
 .ds-pagination-pager {
@@ -271,8 +271,8 @@ const handleJumperChange = (e: Event) => {
 }
 
 .ds-pagination-btn:hover:not(:disabled) {
-  border-color: #DB2777;
-  color: #DB2777;
+  border-color: #1a88ff;
+  color: #1a88ff;
 }
 
 .ds-pagination-btn:disabled {
@@ -281,8 +281,8 @@ const handleJumperChange = (e: Event) => {
 }
 
 .ds-pagination-btn.is-active {
-  background-color: #DB2777;
-  border-color: #DB2777;
+  background-color: #1a88ff;
+  border-color: #1a88ff;
   color: #ffffff;
 }
 
@@ -312,12 +312,12 @@ const handleJumperChange = (e: Event) => {
 }
 
 .ds-pagination-jumper input:hover {
-  border-color: #DB2777;
+  border-color: #1a88ff;
 }
 
 .ds-pagination-jumper input:focus {
-  border-color: #DB2777;
-  box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.1);
+  border-color: #1a88ff;
+  box-shadow: 0 0 0 3px rgba(26, 136, 255, 0.1);
   outline: none;
 }
 

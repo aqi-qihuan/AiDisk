@@ -24,7 +24,7 @@ withDefaults(defineProps<DSMenuProps>(), {
   display: flex;
   flex-direction: column;
   background-color: #0d1117;
-  border-right: 1px solid rgba(212, 168, 83, 0.1);
+  border-right: 1px solid rgba(26, 136, 255, 0.1);
   height: 100%;
   overflow-y: auto;
 }

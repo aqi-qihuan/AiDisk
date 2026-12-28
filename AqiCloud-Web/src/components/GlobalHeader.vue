@@ -313,9 +313,9 @@ const getDefaultAvatar = (userId?: number): string => {
 
 /* CSS变量定义 - HOK Dark Theme */
 :root {
-  --header-primary: #d4a853;
-  --header-secondary: #c9a96e;
-  --header-cta: #d97706;
+  --header-primary: #1a88ff;
+  --header-secondary: #00a1ff;
+  --header-cta: #1a88ff;
   --header-bg: rgba(20, 20, 28, 0.85);
   --header-text: #f8fafc;
   --header-font: var(--font-primary);
@@ -359,12 +359,12 @@ const getDefaultAvatar = (userId?: number): string => {
   width: 44px;
   height: 44px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  filter: drop-shadow(0 2px 4px rgba(219, 39, 119, 0.1));
+  filter: drop-shadow(0 2px 4px rgba(26, 136, 255, 0.1));
 }
 
 .logo:hover {
   transform: rotate(-5deg) scale(1.08);
-  filter: drop-shadow(0 4px 8px rgba(219, 39, 119, 0.2));
+  filter: drop-shadow(0 4px 8px rgba(26, 136, 255, 0.2));
 }
 
 .site-title {
@@ -372,7 +372,7 @@ const getDefaultAvatar = (userId?: number): string => {
   font-weight: 700;
   font-family: var(--header-font);
   margin: 0;
-  background: linear-gradient(135deg, #d4a853 0%, #ca8a04 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #ca8a04 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -416,7 +416,7 @@ const getDefaultAvatar = (userId?: number): string => {
   height: 0;
   background: radial-gradient(
     circle,
-    rgba(219, 39, 119, 0.15) 0%,
+    rgba(26, 136, 255, 0.15) 0%,
     transparent 70%
   );
   border-radius: 50%;
@@ -431,17 +431,17 @@ const getDefaultAvatar = (userId?: number): string => {
 }
 
 .nav-item:hover {
-  color: #c9a96e;
+  color: #00a1ff;
   transform: translateY(-1px);
-  background: rgba(219, 39, 119, 0.06);
+  background: rgba(26, 136, 255, 0.06);
 }
 
 .nav-item.active {
   color: #ffffff;
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.12) 0%,
-    rgba(217, 119, 6, 0.08) 100%
+    rgba(26, 136, 255, 0.12) 0%,
+    rgba(26, 136, 255, 0.08) 100%
   );
   font-weight: 600;
 }
@@ -454,9 +454,9 @@ const getDefaultAvatar = (userId?: number): string => {
   transform: translateX(-50%);
   width: 24px;
   height: 3px;
-  background: linear-gradient(90deg, #d4a853 0%, #d97706 100%);
+  background: linear-gradient(90deg, #1a88ff 0%, #1a88ff 100%);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(219, 39, 119, 0.4);
+  box-shadow: 0 2px 8px rgba(26, 136, 255, 0.4);
 }
 
 /* ==================== Right Section ==================== */
@@ -476,7 +476,7 @@ const getDefaultAvatar = (userId?: number): string => {
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   background: rgba(255, 255, 255, 0.06);
-  border: 1.5px solid rgba(219, 39, 119, 0.2);
+  border: 1.5px solid rgba(26, 136, 255, 0.2);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
@@ -484,8 +484,8 @@ const getDefaultAvatar = (userId?: number): string => {
 
 .user-profile:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(219, 39, 119, 0.4);
-  box-shadow: 0 6px 20px rgba(219, 39, 119, 0.25);
+  border-color: rgba(26, 136, 255, 0.4);
+  box-shadow: 0 6px 20px rgba(26, 136, 255, 0.25);
   transform: translateY(-2px);
 }
 
@@ -493,14 +493,14 @@ const getDefaultAvatar = (userId?: number): string => {
   border: 2px solid transparent;
   background:
     linear-gradient(#1a1a24, #1a1a24) padding-box,
-    linear-gradient(135deg, #d4a853 0%, #d97706 100%) border-box;
+    linear-gradient(135deg, #1a88ff 0%, #1a88ff 100%) border-box;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .user-profile:hover .user-avatar {
   transform: scale(1.05) rotate(5deg);
-  box-shadow: 0 4px 16px rgba(219, 39, 119, 0.35);
+  box-shadow: 0 4px 16px rgba(26, 136, 255, 0.35);
 }
 
 .username {
@@ -562,14 +562,14 @@ const getDefaultAvatar = (userId?: number): string => {
   height: 44px;
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.08) 0%,
+    rgba(26, 136, 255, 0.08) 0%,
     rgba(202, 138, 4, 0.08) 100%
   );
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1.5px solid rgba(219, 39, 119, 0.2);
+  border: 1.5px solid rgba(26, 136, 255, 0.2);
   border-radius: 12px;
-  color: #d4a853;
+  color: #1a88ff;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   margin-left: 12px;
@@ -583,7 +583,7 @@ const getDefaultAvatar = (userId?: number): string => {
   inset: 0;
   background: radial-gradient(
     circle at center,
-    rgba(219, 39, 119, 0.15) 0%,
+    rgba(26, 136, 255, 0.15) 0%,
     transparent 70%
   );
   opacity: 0;
@@ -593,11 +593,11 @@ const getDefaultAvatar = (userId?: number): string => {
 .mobile-menu-btn:hover {
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.12) 0%,
+    rgba(26, 136, 255, 0.12) 0%,
     rgba(202, 138, 4, 0.12) 100%
   );
-  border-color: rgba(219, 39, 119, 0.35);
-  box-shadow: 0 4px 16px rgba(219, 39, 119, 0.2);
+  border-color: rgba(26, 136, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(26, 136, 255, 0.2);
   transform: translateY(-2px);
 }
 
@@ -619,7 +619,7 @@ const getDefaultAvatar = (userId?: number): string => {
 .mobile-menu-btn.menu-open {
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.15) 0%,
+    rgba(26, 136, 255, 0.15) 0%,
     rgba(202, 138, 4, 0.15) 100%
   );
 }
@@ -673,7 +673,7 @@ const getDefaultAvatar = (userId?: number): string => {
   transform: translateY(-50%);
   width: 0;
   height: 70%;
-  background: linear-gradient(135deg, #d4a853 0%, #d97706 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #1a88ff 100%);
   border-radius: 0 6px 6px 0;
   transition: width 0.3s ease;
 }
@@ -683,11 +683,11 @@ const getDefaultAvatar = (userId?: number): string => {
 }
 
 .mobile-nav-item:hover {
-  color: #c9a96e;
+  color: #00a1ff;
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.08) 0%,
-    rgba(217, 119, 6, 0.06) 100%
+    rgba(26, 136, 255, 0.08) 0%,
+    rgba(26, 136, 255, 0.06) 100%
   );
   transform: translateX(4px);
   padding-left: 24px;
@@ -701,8 +701,8 @@ const getDefaultAvatar = (userId?: number): string => {
   color: #ffffff;
   background: linear-gradient(
     135deg,
-    rgba(219, 39, 119, 0.12) 0%,
-    rgba(217, 119, 6, 0.08) 100%
+    rgba(26, 136, 255, 0.12) 0%,
+    rgba(26, 136, 255, 0.08) 100%
   );
   font-weight: 600;
   padding-left: 24px;

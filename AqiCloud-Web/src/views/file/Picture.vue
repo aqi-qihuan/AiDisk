@@ -607,7 +607,7 @@ onUnmounted(() => {
   height: 300px;
   background: radial-gradient(
     circle,
-    rgba(219, 39, 119, 0.4) 0%,
+    rgba(26, 136, 255, 0.4) 0%,
     transparent 70%
   );
   top: -100px;
@@ -633,7 +633,7 @@ onUnmounted(() => {
   height: 200px;
   background: radial-gradient(
     circle,
-    rgba(244, 114, 182, 0.3) 0%,
+    rgba(0, 161, 255, 0.3) 0%,
     transparent 70%
   );
   top: 50%;
@@ -683,7 +683,7 @@ onUnmounted(() => {
   justify-content: center;
   width: 64px;
   height: 64px;
-  background: linear-gradient(135deg, #d4a853 0%, #a855f7 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #a855f7 100%);
   border-radius: var(--ds-radius-lg);
   color: white;
   animation: bounce 2s infinite;
@@ -794,7 +794,7 @@ onUnmounted(() => {
 
 .picture-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(219, 39, 119, 0.15);
+  box-shadow: 0 20px 40px rgba(26, 136, 255, 0.15);
 }
 
 .picture-thumbnail {
@@ -1093,9 +1093,9 @@ onUnmounted(() => {
   .mobile-picture-actions button {
     flex: 1;
     min-height: 44px;
-    border: 1px solid rgba(219, 39, 119, 0.25);
+    border: 1px solid rgba(26, 136, 255, 0.25);
     background: rgba(255, 255, 255, 0.7);
-    color: #831843;
+    color: #002f5b;
     border-radius: 8px;
     font-size: 13px;
     padding: 0 4px;

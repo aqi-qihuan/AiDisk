@@ -234,7 +234,7 @@ const handleRegister = async () => {
   height: 400px;
   top: -100px;
   right: -50px;
-  background: radial-gradient(circle, #d4a853, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
 }
 
 .hok-glow-orb.gold {
@@ -242,7 +242,7 @@ const handleRegister = async () => {
   height: 300px;
   bottom: -50px;
   left: -50px;
-  background: radial-gradient(circle, #d97706, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
 }
 
 .hok-glow-orb.purple {
@@ -251,7 +251,7 @@ const handleRegister = async () => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, #db2777, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
   opacity: 0.12;
 }
 
@@ -288,10 +288,10 @@ const handleRegister = async () => {
   font-size: 28px;
   font-weight: 800;
   color: #0b0b10;
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 50%, #a0daf7 100%);
   border-radius: 14px;
   box-shadow:
-    0 4px 20px rgba(217, 119, 6, 0.3),
+    0 4px 20px rgba(26, 136, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -331,12 +331,12 @@ const handleRegister = async () => {
   height: 72px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid rgba(219, 39, 119, 0.3);
+  border: 2px solid rgba(26, 136, 255, 0.3);
   transition: border-color 0.2s ease;
 }
 
 .avatar-wrapper:hover {
-  border-color: #d4a853;
+  border-color: #1a88ff;
 }
 
 .avatar-hint {
@@ -363,8 +363,8 @@ const handleRegister = async () => {
 }
 
 .auth-input-hok:focus-within {
-  border-color: rgba(219, 39, 119, 0.3);
-  box-shadow: 0 0 12px rgba(219, 39, 119, 0.08);
+  border-color: rgba(26, 136, 255, 0.3);
+  box-shadow: 0 0 12px rgba(26, 136, 255, 0.08);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -410,7 +410,7 @@ const handleRegister = async () => {
   height: 48px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(135deg, #d97706, #f59e0b, #fbbf24);
+  background: linear-gradient(135deg, #1a88ff, #00a1ff, #a0daf7);
   color: #0b0b10;
   font-family: "Plus Jakarta Sans", "Fira Code", sans-serif;
   font-size: 16px;
@@ -418,7 +418,7 @@ const handleRegister = async () => {
   cursor: pointer;
   transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow:
-    0 4px 20px rgba(217, 119, 6, 0.3),
+    0 4px 20px rgba(26, 136, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   letter-spacing: 0.02em;
 }
@@ -426,7 +426,7 @@ const handleRegister = async () => {
 .auth-btn-hok:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow:
-    0 8px 32px rgba(217, 119, 6, 0.4),
+    0 8px 32px rgba(26, 136, 255, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
@@ -447,14 +447,14 @@ const handleRegister = async () => {
 }
 
 .auth-link {
-  color: #fbbf24;
+  color: #a0daf7;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .auth-link:hover {
-  color: #fde68a;
+  color: #dfc8f5;
 }
 
 /* ===== 移动端适配 - HOK 标准 ===== */

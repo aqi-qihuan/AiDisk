@@ -558,10 +558,10 @@ const closeMobileToc = () => {
 <style>
 /* HOK 暗色设计系统 — Terms (页面级变量，不污染全局) */
 .terms-page {
-  --primary: #d4a853;
-  --secondary: #c9a96e;
-  --cta: #d97706;
-  --gold: #fbbf24;
+  --primary: #1a88ff;
+  --secondary: #00a1ff;
+  --cta: #1a88ff;
+  --gold: #a0daf7;
   --bg-dark: #0b0b10;
   --bg-surface: #14141c;
   --bg-card: #1a1a24;
@@ -601,7 +601,7 @@ const closeMobileToc = () => {
 .terms-page::before {
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, #d4a853, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
   top: -200px;
   right: -100px;
   opacity: 0.25;
@@ -609,7 +609,7 @@ const closeMobileToc = () => {
 .terms-page::after {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #d97706, transparent);
+  background: radial-gradient(circle, #1a88ff, transparent);
   bottom: -150px;
   left: -100px;
   opacity: 0.2;
@@ -641,14 +641,14 @@ const closeMobileToc = () => {
 .orb-1 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(219, 39, 119, 0.3), transparent);
+  background: radial-gradient(circle, rgba(26, 136, 255, 0.3), transparent);
   top: -150px;
   right: -100px;
 }
 .orb-2 {
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(217, 119, 6, 0.25), transparent);
+  background: radial-gradient(circle, rgba(26, 136, 255, 0.25), transparent);
   bottom: -100px;
   left: -80px;
   animation-delay: 8s;
@@ -656,7 +656,7 @@ const closeMobileToc = () => {
 .orb-3 {
   width: 250px;
   height: 250px;
-  background: radial-gradient(circle, rgba(219, 39, 119, 0.15), transparent);
+  background: radial-gradient(circle, rgba(26, 136, 255, 0.15), transparent);
   top: 40%;
   left: 35%;
   transform: translate(-50%, -50%);
@@ -684,7 +684,7 @@ const closeMobileToc = () => {
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 28px;
   margin-bottom: 24px;
-  color: #fbbf24;
+  color: #a0daf7;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   animation: float 6s infinite ease-in-out;
 }
@@ -698,7 +698,7 @@ const closeMobileToc = () => {
 .header-title {
   font-size: 3rem;
   font-weight: 800;
-  background: linear-gradient(135deg, #fbbf24 0%, #fde68a 40%, #c9a96e 100%);
+  background: linear-gradient(135deg, #a0daf7 0%, #dfc8f5 40%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -717,7 +717,7 @@ const closeMobileToc = () => {
 .header-divider {
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, #d4a853, #fbbf24);
+  background: linear-gradient(90deg, #1a88ff, #a0daf7);
   border-radius: 2px;
   margin: 20px auto 0;
 }
@@ -794,8 +794,8 @@ const closeMobileToc = () => {
 }
 
 .toc-link:hover {
-  background: rgba(219, 39, 119, 0.08);
-  color: #d4a853;
+  background: rgba(26, 136, 255, 0.08);
+  color: #1a88ff;
   transform: translateX(4px);
 }
 
@@ -805,8 +805,8 @@ const closeMobileToc = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(219, 39, 119, 0.15);
-  color: #d4a853;
+  background: rgba(26, 136, 255, 0.15);
+  color: #1a88ff;
   border-radius: 8px;
   font-size: 12px;
   font-weight: 700;
@@ -815,21 +815,21 @@ const closeMobileToc = () => {
 }
 
 .toc-link:hover .toc-number {
-  background: #d4a853;
+  background: #1a88ff;
   color: white;
   transform: rotate(10deg) scale(1.1);
 }
 
 /* ===== TOC 激活态 ===== */
 .toc-link.is-active {
-  background: rgba(219, 39, 119, 0.12);
-  color: #fbbf24;
+  background: rgba(26, 136, 255, 0.12);
+  color: #a0daf7;
   font-weight: 600;
 }
 .toc-link.is-active .toc-number {
-  background: #d4a853;
+  background: #1a88ff;
   color: white;
-  box-shadow: 0 0 12px rgba(212, 168, 83, 0.4);
+  box-shadow: 0 0 12px rgba(26, 136, 255, 0.4);
 }
 
 /* ===== 移动端目录下拉 ===== */
@@ -867,7 +867,7 @@ const closeMobileToc = () => {
 }
 .mobile-toc-summary .toc-current {
   flex: 1;
-  color: #d4a853;
+  color: #1a88ff;
   font-size: 13px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -938,7 +938,7 @@ const closeMobileToc = () => {
 .glass-section:hover {
   box-shadow:
     0 12px 40px rgba(0, 0, 0, 0.5),
-    0 0 40px rgba(219, 39, 119, 0.05);
+    0 0 40px rgba(26, 136, 255, 0.05);
   transform: translateY(-2px);
 }
 
@@ -964,13 +964,13 @@ const closeMobileToc = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   color: white;
   border-radius: 12px;
   font-size: 15px;
   font-weight: 800;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+  box-shadow: 0 4px 12px rgba(26, 136, 255, 0.3);
   transition: transform 0.3s ease;
 }
 
@@ -984,7 +984,7 @@ const closeMobileToc = () => {
 }
 
 .section-number.info {
-  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #a0daf7 100%);
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
 }
 
@@ -1069,7 +1069,7 @@ const closeMobileToc = () => {
   height: 24px;
   flex-shrink: 0;
   margin-top: 1px;
-  color: #f59e0b;
+  color: #00a1ff;
 }
 
 /* ===== 联系卡片 (HOK 暗色) ===== */
@@ -1093,7 +1093,7 @@ const closeMobileToc = () => {
 }
 
 .contact-card:hover {
-  border-color: rgba(219, 39, 119, 0.3);
+  border-color: rgba(26, 136, 255, 0.3);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   transform: translateY(-4px);
   background: rgba(255, 255, 255, 0.05);
@@ -1109,10 +1109,10 @@ const closeMobileToc = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   border-radius: 12px;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+  box-shadow: 0 4px 12px rgba(26, 136, 255, 0.3);
   transition: transform 0.3s ease;
 }
 
@@ -1163,7 +1163,7 @@ const closeMobileToc = () => {
 }
 
 .effective-date svg {
-  color: #d4a853;
+  color: #1a88ff;
 }
 
 .back-link {
@@ -1171,7 +1171,7 @@ const closeMobileToc = () => {
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #fbbf24 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 50%, #a0daf7 100%);
   color: #0b0b10;
   text-decoration: none;
   border-radius: 14px;
@@ -1179,7 +1179,7 @@ const closeMobileToc = () => {
   font-size: 14px;
   cursor: pointer;
   box-shadow:
-    0 4px 20px rgba(217, 119, 6, 0.3),
+    0 4px 20px rgba(26, 136, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -1187,7 +1187,7 @@ const closeMobileToc = () => {
 .back-link:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 8px 32px rgba(217, 119, 6, 0.4),
+    0 8px 32px rgba(26, 136, 255, 0.4),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 

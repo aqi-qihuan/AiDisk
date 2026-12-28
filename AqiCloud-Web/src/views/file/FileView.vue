@@ -1311,7 +1311,7 @@ const openFileInfo = (file: API.FileDTO) => {
 .bg-orb-1 {
   width: 500px;
   height: 500px;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   top: -200px;
   right: -100px;
   animation: floatOrb 30s ease-in-out infinite;
@@ -1320,7 +1320,7 @@ const openFileInfo = (file: API.FileDTO) => {
 .bg-orb-2 {
   width: 400px;
   height: 400px;
-  background: linear-gradient(135deg, #b8943f 0%, #8b7355 100%);
+  background: linear-gradient(135deg, #0066cc 0%, #8b7355 100%);
   bottom: -150px;
   left: -100px;
   animation: floatOrb 25s ease-in-out infinite reverse;
@@ -1331,7 +1331,7 @@ const openFileInfo = (file: API.FileDTO) => {
   background: rgba(20, 22, 40, 0.7);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.1);
   border-radius: 20px;
   margin: var(--spacing-md);
   box-shadow:
@@ -1369,8 +1369,8 @@ const openFileInfo = (file: API.FileDTO) => {
 .file-list-container::-webkit-scrollbar-thumb {
   background: linear-gradient(
     180deg,
-    rgba(212, 168, 83, 0.12) 0%,
-    rgba(212, 168, 83, 0.04) 100%
+    rgba(26, 136, 255, 0.12) 0%,
+    rgba(26, 136, 255, 0.04) 100%
   );
   border-radius: 3px;
 }
@@ -1378,8 +1378,8 @@ const openFileInfo = (file: API.FileDTO) => {
 .file-list-container::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(
     180deg,
-    rgba(212, 168, 83, 0.25) 0%,
-    rgba(212, 168, 83, 0.08) 100%
+    rgba(26, 136, 255, 0.25) 0%,
+    rgba(26, 136, 255, 0.08) 100%
   );
 }
 
@@ -1388,7 +1388,7 @@ const openFileInfo = (file: API.FileDTO) => {
   background: rgba(20, 22, 40, 0.85);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-top: 1px solid rgba(212, 168, 83, 0.1);
+  border-top: 1px solid rgba(26, 136, 255, 0.1);
   box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
   padding: 16px 24px;
   position: relative;
@@ -1450,7 +1450,7 @@ const openFileInfo = (file: API.FileDTO) => {
 
 /* ===== 对话框样式 ===== */
 :deep(.ds-dialog .el-dialog__header) {
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 50%, #8b7355 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 50%, #8b7355 100%);
   color: #0a0a1a;
   padding: 20px 24px;
   border-radius: 16px 16px 0 0;
@@ -1465,7 +1465,7 @@ const openFileInfo = (file: API.FileDTO) => {
   right: -20%;
   width: 200px;
   height: 200px;
-  background: rgba(212, 168, 83, 0.1);
+  background: rgba(26, 136, 255, 0.1);
   border-radius: 50%;
   filter: blur(40px);
 }
@@ -1492,7 +1492,7 @@ const openFileInfo = (file: API.FileDTO) => {
   overflow: hidden;
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.12),
-    0 8px 32px rgba(219, 39, 119, 0.08);
+    0 8px 32px rgba(26, 136, 255, 0.08);
 }
 
 /* ===== 预览对话框 ===== */
@@ -1507,15 +1507,15 @@ const openFileInfo = (file: API.FileDTO) => {
   backdrop-filter: blur(20px);
   box-shadow:
     0 24px 80px rgba(0, 0, 0, 0.1),
-    0 8px 32px rgba(219, 39, 119, 0.08);
+    0 8px 32px rgba(26, 136, 255, 0.08);
 }
 
 /* ===== Element Plus 表格穿透 (Light) ===== */
 :deep(.el-table) {
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
-  --el-table-header-bg-color: rgba(219, 39, 119, 0.04);
-  --el-table-row-hover-bg-color: rgba(219, 39, 119, 0.03);
+  --el-table-header-bg-color: rgba(26, 136, 255, 0.04);
+  --el-table-row-hover-bg-color: rgba(26, 136, 255, 0.03);
   --el-table-text-color: var(--color-text-primary, #1a1a2e);
   --el-table-header-text-color: var(--color-text-primary, #1a1a2e);
   --el-table-border-color: rgba(0, 0, 0, 0.05);
@@ -1524,7 +1524,7 @@ const openFileInfo = (file: API.FileDTO) => {
 }
 
 :deep(.el-table th.el-table__cell) {
-  background: rgba(212, 168, 83, 0.04) !important;
+  background: rgba(26, 136, 255, 0.04) !important;
   font-weight: 600;
   color: var(--color-text-primary, #1a1a2e);
   font-size: 13px;
@@ -1543,12 +1543,12 @@ const openFileInfo = (file: API.FileDTO) => {
 }
 
 :deep(.el-table .el-table__row:hover > td) {
-  background: rgba(212, 168, 83, 0.04) !important;
+  background: rgba(26, 136, 255, 0.04) !important;
 }
 
 :deep(.el-table .el-table__row.current-row > td) {
-  background: rgba(212, 168, 83, 0.06) !important;
-  border-left: 3px solid #d4a853;
+  background: rgba(26, 136, 255, 0.06) !important;
+  border-left: 3px solid #1a88ff;
 }
 
 /* ===== Element Plus 分页穿透 ===== */
@@ -1564,13 +1564,13 @@ const openFileInfo = (file: API.FileDTO) => {
 }
 
 :deep(.el-pagination .el-pager li.is-active) {
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
   color: #0a0a1a;
-  box-shadow: 0 4px 12px rgba(212, 168, 83, 0.25);
+  box-shadow: 0 4px 12px rgba(26, 136, 255, 0.25);
 }
 
 :deep(.el-pagination .el-pager li:hover) {
-  color: #d4a853;
+  color: #1a88ff;
 }
 
 :deep(.el-pagination button) {
@@ -1579,7 +1579,7 @@ const openFileInfo = (file: API.FileDTO) => {
 
 /* ===== Element Plus Select 穿透 ===== */
 :deep(.el-select) {
-  --el-select-border-color-hover: #d4a853;
+  --el-select-border-color-hover: #1a88ff;
 }
 
 :deep(.el-select .el-input__wrapper) {
@@ -1589,13 +1589,13 @@ const openFileInfo = (file: API.FileDTO) => {
 }
 
 :deep(.el-select .el-input__wrapper:hover) {
-  box-shadow: 0 2px 8px rgba(212, 168, 83, 0.1);
+  box-shadow: 0 2px 8px rgba(26, 136, 255, 0.1);
 }
 
 /* ===== Element Plus Checkbox 穿透 ===== */
 :deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
-  background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
-  border-color: #d4a853;
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
+  border-color: #1a88ff;
 }
 
 /* ===== 响应式 ===== */

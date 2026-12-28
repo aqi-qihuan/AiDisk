@@ -169,7 +169,7 @@ onUnmounted(() => {
 }
 
 .context-menu-item:active {
-  background-color: var(--color-primary-100, rgba(219, 39, 119, 0.1));
+  background-color: var(--color-primary-100, rgba(26, 136, 255, 0.1));
   transform: scale(0.98);
 }
 
@@ -181,7 +181,7 @@ onUnmounted(() => {
 }
 
 .context-menu-item:hover .el-icon {
-  color: var(--color-primary, #DB2777);
+  color: var(--color-primary, #1a88ff);
 }
 
 .context-menu-item span {
@@ -192,7 +192,7 @@ onUnmounted(() => {
 }
 
 .context-menu-item:hover span {
-  color: var(--color-primary, #DB2777);
+  color: var(--color-primary, #1a88ff);
 }
 
 .context-menu-divider {

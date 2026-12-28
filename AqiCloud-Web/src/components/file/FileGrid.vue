@@ -293,7 +293,7 @@ watch(
   }
 
   .file-item:active {
-    background-color: rgba(219, 39, 119, 0.08);
+    background-color: rgba(26, 136, 255, 0.08);
     transform: scale(0.97);
   }
 }

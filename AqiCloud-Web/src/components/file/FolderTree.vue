@@ -129,7 +129,7 @@ onMounted(() => {
 }
 
 ::v-deep(.el-tree-node__content:hover) {
-  background-color: rgba(219, 39, 119, 0.08);
+  background-color: rgba(26, 136, 255, 0.08);
 }
 
 ::v-deep(.el-tree-node.is-current > .el-tree-node__content) {

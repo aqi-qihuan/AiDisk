@@ -335,10 +335,10 @@ const scrollToFeatures = () => {
 /* HOK 暗色设计系统 — Home (页面级变量，不污染全局) */
 
 .home-view {
-  --primary: #f59e0b;
-  --secondary: #fbbf24;
-  --cta: #d97706;
-  --gold: #fbbf24;
+  --primary: #00a1ff;
+  --secondary: #a0daf7;
+  --cta: #1a88ff;
+  --gold: #a0daf7;
   --bg-dark: #0b0b10;
   --bg-surface: #14141c;
   --bg-card: #1a1a24;
@@ -391,7 +391,7 @@ const scrollToFeatures = () => {
 .orb-1 {
   width: 500px;
   height: 500px;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 50%, #d97706 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 50%, #1a88ff 100%);
   top: -150px;
   right: -100px;
   animation-delay: 0s;
@@ -400,7 +400,7 @@ const scrollToFeatures = () => {
 .orb-2 {
   width: 400px;
   height: 400px;
-  background: linear-gradient(135deg, #c9a96e 0%, #ca8a04 50%, #fbcfe8 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #ca8a04 50%, #fbcfe8 100%);
   bottom: -100px;
   left: -100px;
   animation-delay: 7s;
@@ -409,7 +409,7 @@ const scrollToFeatures = () => {
 .orb-3 {
   width: 300px;
   height: 300px;
-  background: linear-gradient(135deg, #ca8a04 0%, #d4a853 50%, #c9a96e 100%);
+  background: linear-gradient(135deg, #ca8a04 0%, #1a88ff 50%, #00a1ff 100%);
   top: 40%;
   left: 30%;
   transform: translate(-50%, -50%);
@@ -490,7 +490,7 @@ const scrollToFeatures = () => {
 
 .title-highlight {
   display: block;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -499,11 +499,11 @@ const scrollToFeatures = () => {
 
 .title-gold {
   display: block;
-  background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #a0daf7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.3));
+  filter: drop-shadow(0 0 20px rgba(160, 218, 247, 0.3));
 }
 
 .subtitle {
@@ -570,7 +570,7 @@ const scrollToFeatures = () => {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, #d4a853 0%, #d97706 100%);
+  background: linear-gradient(90deg, #1a88ff 0%, #1a88ff 100%);
 }
 
 .visual-card:hover {
@@ -640,7 +640,7 @@ const scrollToFeatures = () => {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #d4a853 0%, #d97706 100%);
+  background: linear-gradient(90deg, #1a88ff 0%, #1a88ff 100%);
   transform: scaleX(0);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -652,7 +652,7 @@ const scrollToFeatures = () => {
   background: linear-gradient(
     135deg,
     rgba(245, 158, 11, 0.05) 0%,
-    rgba(217, 119, 6, 0.03) 100%
+    rgba(26, 136, 255, 0.03) 100%
   );
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -681,7 +681,7 @@ const scrollToFeatures = () => {
   width: 64px;
   height: 64px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   box-shadow: 0 8px 24px rgba(245, 158, 11, 0.3);
   flex-shrink: 0;
   transition: all 0.3s ease;
@@ -719,7 +719,7 @@ const scrollToFeatures = () => {
 /* ===== Stats Section ===== */
 .stats-section {
   padding: 80px 48px;
-  background: linear-gradient(135deg, #d4a853 0%, #b8943f 50%, #1a1a24 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #0066cc 50%, #1a1a24 100%);
   position: relative;
   overflow: hidden;
 }
@@ -825,7 +825,7 @@ const scrollToFeatures = () => {
   font-size: var(--text-3xl);
   font-weight: var(--font-bold);
   color: var(--gold);
-  text-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+  text-shadow: 0 0 20px rgba(160, 218, 247, 0.3);
 }
 
 .stat-number .unit {
@@ -902,7 +902,7 @@ const scrollToFeatures = () => {
 }
 
 .cta-primary {
-  background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
   color: white;
   border: none;
   box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
@@ -989,7 +989,7 @@ const scrollToFeatures = () => {
   font-size: 28px;
   font-weight: 700;
   font-family: var(--font-display);
-  background: linear-gradient(135deg, #d4a853 0%, #fbbf24 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #a0daf7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1025,7 +1025,7 @@ const scrollToFeatures = () => {
   left: 0;
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #d4a853 0%, #d97706 100%);
+  background: linear-gradient(90deg, #1a88ff 0%, #1a88ff 100%);
   transition: width 0.3s ease;
 }
 

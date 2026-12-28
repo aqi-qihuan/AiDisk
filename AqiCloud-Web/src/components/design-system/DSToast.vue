@@ -183,11 +183,11 @@ defineExpose({
 }
 
 .ds-toast-warning {
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid #00a1ff;
 }
 
 .ds-toast-warning .ds-toast-icon {
-  color: #f59e0b;
+  color: #00a1ff;
 }
 
 .ds-toast-info {
@@ -199,11 +199,11 @@ defineExpose({
 }
 
 .ds-toast-default {
-  border-left: 4px solid #DB2777;
+  border-left: 4px solid #1a88ff;
 }
 
 .ds-toast-default .ds-toast-icon {
-  color: #DB2777;
+  color: #1a88ff;
 }
 
 /* 图标 */
@@ -270,7 +270,7 @@ defineExpose({
   bottom: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, #DB2777, #F472B6);
+  background: linear-gradient(90deg, #1a88ff, #00a1ff);
   border-radius: 0 0 12px 12px;
   animation: ds-toast-progress-shrink linear forwards;
   width: 100%;

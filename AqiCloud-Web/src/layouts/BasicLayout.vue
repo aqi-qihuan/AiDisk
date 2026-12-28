@@ -203,7 +203,7 @@ onMounted(() => {
   height: 60px;
   background-color: #0d1117;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-  border-bottom: 1px solid rgba(212, 168, 83, 0.1);
+  border-bottom: 1px solid rgba(26, 136, 255, 0.1);
 }
 
 /* ==================== Container ==================== */
@@ -218,7 +218,7 @@ onMounted(() => {
 .layout-sidebar {
   width: 240px;
   background-color: #0d1117;
-  border-right: 1px solid rgba(212, 168, 83, 0.1);
+  border-right: 1px solid rgba(26, 136, 255, 0.1);
   transition: width var(--transition-slow);
   overflow: hidden;
   flex-shrink: 0;
@@ -239,12 +239,12 @@ onMounted(() => {
 }
 
 .layout-sidebar::-webkit-scrollbar-thumb {
-  background-color: rgba(212, 168, 83, 0.12);
+  background-color: rgba(26, 136, 255, 0.12);
   border-radius: var(--radius-full);
 }
 
 .layout-sidebar::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(212, 168, 83, 0.2);
+  background-color: rgba(26, 136, 255, 0.2);
 }
 
 /* ==================== Sidebar Toggle ==================== */
@@ -280,7 +280,7 @@ onMounted(() => {
   background: linear-gradient(
     180deg,
     transparent,
-    #d4a853,
+    #1a88ff,
     transparent
   );
   border-radius: 1px;
@@ -289,7 +289,7 @@ onMounted(() => {
 
 /* 箭头图标 */
 .toggle-arrow {
-  color: #d4a853;
+  color: #1a88ff;
   opacity: 0;
   transform: translateX(-2px);
   transition: all var(--transition-base);
@@ -305,7 +305,7 @@ onMounted(() => {
   background: linear-gradient(
     180deg,
     transparent,
-    #c9a96e,
+    #00a1ff,
     transparent
   );
 }
@@ -313,7 +313,7 @@ onMounted(() => {
 .toggle-button:hover .toggle-arrow {
   opacity: 1;
   transform: translateX(0);
-  color: #c9a96e;
+  color: #00a1ff;
 }
 
 .toggle-button:active .toggle-arrow {
@@ -340,12 +340,12 @@ onMounted(() => {
 }
 
 .layout-main::-webkit-scrollbar-thumb {
-  background-color: rgba(212, 168, 83, 0.08);
+  background-color: rgba(26, 136, 255, 0.08);
   border-radius: var(--radius-full);
 }
 
 .layout-main::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(212, 168, 83, 0.15);
+  background-color: rgba(26, 136, 255, 0.15);
 }
 
 /* ==================== Responsive ==================== */
@@ -427,19 +427,19 @@ onMounted(() => {
   .mobile-toggle-button {
     width: 44px;
     height: 44px;
-    background: linear-gradient(135deg, #c9a96e 0%, #b8943f 100%);
+    background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
     border: none;
     border-radius: var(--radius-md);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(212, 168, 83, 0.3);
+    box-shadow: 0 4px 12px rgba(26, 136, 255, 0.3);
     transition: all var(--transition-base);
   }
 
   .mobile-toggle-button:hover {
-    background: linear-gradient(135deg, #d4a853 0%, #c9a96e 100%);
+    background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
     transform: scale(1.05);
   }
 

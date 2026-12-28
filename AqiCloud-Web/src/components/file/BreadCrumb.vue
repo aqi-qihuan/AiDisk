@@ -144,7 +144,7 @@ watch(
   background: rgba(20, 22, 40, 0.85);
   backdrop-filter: blur(16px) saturate(180%);
   -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(212, 168, 83, 0.12);
+  border: 1px solid rgba(26, 136, 255, 0.12);
   color: #e8d5b0;
 }
 
@@ -178,8 +178,8 @@ watch(
 }
 
 ::v-deep(.el-breadcrumb__inner:hover) {
-  background-color: rgba(212, 168, 83, 0.12);
-  color: #d4a853;
+  background-color: rgba(26, 136, 255, 0.12);
+  color: #1a88ff;
 }
 
 ::v-deep(.el-breadcrumb__separator) {

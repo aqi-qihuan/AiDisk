@@ -2,10 +2,9 @@
  * Theme Store - Dark/Light Mode Management
  *
  * Features:
- * - Dark mode as default theme
+ * - Dark mode as default theme (Kimi-style single dark canvas)
  * - Light mode opt-in toggle
  * - localStorage persistence
- * - System prefers-color-scheme detection
  * - data-theme attribute on <html> element
  */
 import { defineStore } from "pinia";
@@ -19,13 +18,10 @@ export const useThemeStore = defineStore("theme", () => {
    * Apply current theme to DOM
    */
   function applyTheme() {
-    if (isDark.value) {
-      document.documentElement.setAttribute("data-theme", "dark");
-      document.documentElement.removeAttribute("data-theme", "light");
-    } else {
-      document.documentElement.setAttribute("data-theme", "light");
-      document.documentElement.removeAttribute("data-theme", "dark");
-    }
+    document.documentElement.setAttribute(
+      "data-theme",
+      isDark.value ? "dark" : "light",
+    );
   }
 
   /**
@@ -50,37 +46,9 @@ export const useThemeStore = defineStore("theme", () => {
    * Initialize theme from localStorage or system preference
    */
   function initTheme() {
-    const saved = localStorage.getItem("theme");
-
-    if (saved === "light") {
-      isDark.value = false;
-    } else if (saved === "dark") {
-      isDark.value = true;
-    } else {
-      // No saved preference - check system preference
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-      isDark.value = prefersDark;
-    }
-
+    // 默认暗色，仅当用户显式选择浅色时才切换
+    isDark.value = localStorage.getItem("theme") !== "light";
     applyTheme();
-  }
-
-  /**
-   * Watch for system theme changes
-   */
-  function watchSystemTheme() {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = (e: MediaQueryListEvent) => {
-      // Only auto-switch if user hasn't set a preference
-      if (!localStorage.getItem("theme")) {
-        isDark.value = e.matches;
-        applyTheme();
-      }
-    };
-    mediaQuery.addEventListener("change", handler);
-    return () => mediaQuery.removeEventListener("change", handler);
   }
 
   return {
@@ -89,6 +57,5 @@ export const useThemeStore = defineStore("theme", () => {
     toggleTheme,
     setTheme,
     initTheme,
-    watchSystemTheme,
   };
 });
