@@ -339,7 +339,7 @@ onMounted(() => {
 .my-share-view {
   padding: 24px;
   min-height: calc(100vh - 64px);
-  background: linear-gradient(160deg, #0a0a1a 0%, #141428 40%, #1a1530 100%);
+  background: linear-gradient(160deg, #000000 0%, #121212 40%, #000000 100%);
   position: relative;
   overflow: hidden;
 }
@@ -438,12 +438,12 @@ onMounted(() => {
 .header-title h1 {
   font-size: 24px;
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   margin: 0;
 }
 
 .header-desc {
-  color: #8b8878;
+  color: #A1A1AA;
   font-size: 14px;
   margin: 0;
   padding-left: 40px;
@@ -513,13 +513,13 @@ onMounted(() => {
 .stat-value {
   font-size: 24px;
   font-weight: 700;
-  color: #e8d5b0;
+  color: #E4E4E7;
   line-height: 1;
 }
 
 .stat-label {
   font-size: 13px;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* 分享列表 */
@@ -556,13 +556,13 @@ onMounted(() => {
 .empty-title {
   font-size: 18px;
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   margin: 0 0 8px;
 }
 
 .empty-desc {
   font-size: 14px;
-  color: #8b8878;
+  color: #A1A1AA;
   margin: 0;
 }
 
@@ -626,7 +626,7 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  color: #0a0a1a;
+  color: #000000;
 }
 
 .share-type-badge {
@@ -658,7 +658,7 @@ onMounted(() => {
 .share-name {
   font-size: 16px;
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   margin: 0 0 12px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -677,7 +677,7 @@ onMounted(() => {
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .meta-item .el-icon {
@@ -712,7 +712,7 @@ onMounted(() => {
 
 .code-toggle-icon {
   font-size: 16px;
-  color: #8b8878;
+  color: #A1A1AA;
   transition: color 0.2s ease;
 }
 
@@ -722,7 +722,7 @@ onMounted(() => {
 
 .code-label {
   font-size: 12px;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .code-value {
@@ -762,7 +762,7 @@ onMounted(() => {
 
 .action-btn.copy:hover {
   background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
-  color: #0a0a1a;
+  color: #000000;
 }
 
 .action-btn.delete {

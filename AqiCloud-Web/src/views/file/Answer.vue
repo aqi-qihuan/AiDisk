@@ -565,7 +565,8 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: linear-gradient(160deg, #0a0a1a 0%, #141428 40%, #1a1530 100%);
+  min-height: 0;
+  background: linear-gradient(160deg, #000000 0%, #121212 40%, #000000 100%);
   position: relative;
   overflow: hidden;
 }
@@ -643,7 +644,7 @@ export default defineComponent({
 /* 用户消息 - 粉紫色渐变气泡 */
 .message-item.user-message .message-content {
   background: linear-gradient(135deg, #00a1ff 0%, #1a88ff 100%);
-  color: #0a0a1a;
+  color: #000000;
   box-shadow:
     0 8px 24px rgba(26, 136, 255, 0.25),
     0 2px 4px rgba(0, 0, 0, 0.3);
@@ -661,7 +662,7 @@ export default defineComponent({
 /* AI 消息 - 暗色毛玻璃气泡 */
 .message-item.assistant-message .message-content {
   background: rgba(20, 20, 45, 0.85);
-  color: #e8d5b0;
+  color: #E4E4E7;
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.3),
     0 1px 3px rgba(0, 0, 0, 0.2),
@@ -743,7 +744,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a0a1a;
+  color: #000000;
   font-size: 36px;
   animation: bounce 2s ease-in-out infinite;
 }
@@ -751,7 +752,7 @@ export default defineComponent({
 .welcome-title {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #1a88ff 0%, #f0c060 50%, #00a1ff 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #A0DAF7 50%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -778,7 +779,7 @@ export default defineComponent({
 
 .welcome-description {
   font-size: var(--ds-text-size-base);
-  color: #8b8878;
+  color: #A1A1AA;
   text-align: center;
   margin-bottom: var(--ds-spacing-5);
   font-weight: 500;
@@ -819,7 +820,7 @@ export default defineComponent({
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #0a0a1a;
+  color: #000000;
   box-shadow: 0 4px 12px rgba(26, 136, 255, 0.25);
 }
 
@@ -833,12 +834,12 @@ export default defineComponent({
 .suggestion-text {
   font-size: var(--ds-text-size-base);
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .suggestion-desc {
   font-size: var(--ds-text-size-sm);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .suggestion-arrow {
@@ -856,7 +857,7 @@ export default defineComponent({
 
 .suggestion-card:hover .suggestion-arrow {
   background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
-  color: #0a0a1a;
+  color: #000000;
   transform: translateX(4px);
 }
 
@@ -894,7 +895,7 @@ export default defineComponent({
 
 .footer-text {
   font-size: var(--ds-text-size-sm);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* 输入区域 - HOK暗黑史诗风格 */
@@ -972,7 +973,7 @@ export default defineComponent({
   min-height: 24px;
   overflow-y: auto;
   font-family: inherit;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .input-wrapper textarea::placeholder {
@@ -1040,7 +1041,7 @@ export default defineComponent({
 }
 
 .send-button.active svg {
-  fill: #0a0a1a;
+  fill: #000000;
   transform: translateX(1px);
 }
 
@@ -1066,7 +1067,7 @@ export default defineComponent({
   width: 18px;
   height: 18px;
   border: 2px solid rgba(10, 10, 26, 0.3);
-  border-top-color: #0a0a1a;
+  border-top-color: #000000;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1112,7 +1113,7 @@ export default defineComponent({
 .storage-title {
   font-size: var(--ds-text-size-base);
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   flex: 1;
   margin-left: var(--ds-spacing-2);
 }
@@ -1152,13 +1153,13 @@ export default defineComponent({
 
 .storage-label {
   font-size: var(--ds-text-size-sm);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .storage-value {
   font-size: var(--ds-text-size-base);
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 /* 文件列表样式 */
@@ -1230,7 +1231,7 @@ export default defineComponent({
 
 .file-name {
   flex: 1;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .file-link {
@@ -1240,7 +1241,7 @@ export default defineComponent({
 }
 
 .file-link:hover {
-  color: #f0c060;
+  color: #A0DAF7;
 }
 
 /* 文件统计样式 */
@@ -1337,7 +1338,7 @@ export default defineComponent({
 
 .total-label {
   font-size: var(--ds-text-size-sm);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .file-types {
@@ -1375,12 +1376,12 @@ export default defineComponent({
 .type-name {
   font-size: var(--ds-text-size-sm);
   font-weight: 500;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .type-count {
   font-size: var(--ds-text-size-xs);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* 加载动画 */
@@ -1388,7 +1389,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: var(--ds-spacing-1);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* 动画 */

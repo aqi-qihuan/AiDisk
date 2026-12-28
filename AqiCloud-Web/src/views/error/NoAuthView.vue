@@ -18,7 +18,7 @@
             cx="90"
             cy="70"
             r="60"
-            stroke="rgba(219,39,119,0.2)"
+            stroke="rgba(26,136,255,0.2)"
             stroke-width="2"
             fill="none"
           />

@@ -151,7 +151,8 @@ const emit = defineEmits<{
 const route = useRoute();
 const router = useRouter();
 const activeIndex = ref("");
-const isAiMenuOpen = ref(false);
+const aiRoutePaths = ["/Answer", "/Chat", "/Document"];
+const isAiMenuOpen = ref(aiRoutePaths.includes(route.path));
 
 /**
  * 切换 AI 菜单展开状态
@@ -191,6 +192,9 @@ watch(
     } else {
       activeIndex.value = newPath;
     }
+    if (aiRoutePaths.includes(newPath)) {
+      isAiMenuOpen.value = true;
+    }
   },
   { immediate: true },
 );
@@ -200,14 +204,14 @@ watch(
 .aside-container {
   height: 100%;
   position: relative;
-  background-color: #0d1117;
+  background-color: #000000;
 }
 
 .aside-menu {
   height: 100%;
   border-right: none;
   overflow-y: auto;
-  background-color: #0d1117;
+  background-color: #000000;
   padding: 8px 0 80px 0;
 }
 
@@ -224,7 +228,7 @@ watch(
   padding: 14px 20px;
   cursor: pointer;
   transition: all var(--transition-base);
-  color: #8b8878;
+  color: #A1A1AA;
   font-size: 14px;
   font-weight: 500;
 }
@@ -324,7 +328,7 @@ watch(
     #00a1ff 100%
   );
   border-radius: var(--radius-lg);
-  color: #0a0a1a;
+  color: #000000;
   font-size: 22px;
   box-shadow:
     0 4px 12px rgba(26, 136, 255, 0.3),
@@ -337,7 +341,7 @@ watch(
   position: relative;
   z-index: 2;
   animation: starPulse 2s ease-in-out infinite;
-  color: #0a0a1a;
+  color: #000000;
 }
 
 .ai-icon-glow {
@@ -400,7 +404,7 @@ watch(
   flex: 1;
   font-weight: var(--font-semibold);
   font-size: var(--text-base);
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .ai-arrow {
@@ -421,12 +425,12 @@ watch(
 
 .ai-items :deep(.ds-menu-item) {
   margin: 4px 0;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .ai-items :deep(.ds-menu-item:hover) {
   background: rgba(26, 136, 255, 0.06);
-  color: #e8d5b0;
+  color: #E4E4E7;
   transform: translateX(4px);
 }
 
@@ -442,7 +446,7 @@ watch(
     #1a88ff 0%,
     #00a1ff 100%
   );
-  color: #0a0a1a;
+  color: #000000;
   border-radius: 8px;
 }
 
@@ -452,7 +456,7 @@ watch(
   justify-content: center;
   width: 24px;
   height: 24px;
-  color: #8b8878;
+  color: #A1A1AA;
   transition: color 0.25s ease;
 }
 
@@ -480,12 +484,12 @@ watch(
 /* 优化普通菜单项样式 */
 :deep(.ds-menu-item) {
   margin: 4px 12px;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 :deep(.ds-menu-item:hover) {
   background: rgba(26, 136, 255, 0.06);
-  color: #e8d5b0;
+  color: #E4E4E7;
   transform: translateX(4px);
 }
 
@@ -503,7 +507,7 @@ watch(
   height: 36px;
   border-radius: var(--radius-md);
   background: rgba(26, 136, 255, 0.08);
-  color: #8b8878;
+  color: #A1A1AA;
   transition: all 0.25s ease;
 }
 

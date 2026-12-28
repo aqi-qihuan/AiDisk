@@ -18,7 +18,7 @@
             cx="90"
             cy="70"
             r="60"
-            stroke="rgba(219,39,119,0.2)"
+            stroke="rgba(26,136,255,0.2)"
             stroke-width="2"
             fill="none"
           />
@@ -26,7 +26,7 @@
             cx="90"
             cy="70"
             r="40"
-            stroke="rgba(251,191,36,0.15)"
+            stroke="rgba(26,136,255,0.15)"
             stroke-width="2"
             fill="none"
             stroke-dasharray="6 4"

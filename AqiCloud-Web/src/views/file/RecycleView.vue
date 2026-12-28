@@ -400,7 +400,7 @@ onMounted(() => {
 <style scoped>
 .recycle-view {
   padding: var(--ds-spacing-4);
-  background: linear-gradient(160deg, #0a0a1a 0%, #141428 40%, #1a1530 100%);
+  background: linear-gradient(160deg, #000000 0%, #121212 40%, #000000 100%);
   min-height: calc(100vh - 64px);
   position: relative;
   overflow: hidden;
@@ -545,13 +545,13 @@ onMounted(() => {
 .empty-title {
   font-size: var(--ds-text-size-lg);
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   margin-bottom: var(--ds-spacing-2);
 }
 
 .empty-description {
   font-size: var(--ds-text-size-sm);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* 浮动动画 */

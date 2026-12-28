@@ -23,7 +23,7 @@ withDefaults(defineProps<DSMenuProps>(), {
 .ds-menu {
   display: flex;
   flex-direction: column;
-  background-color: #0d1117;
+  background-color: #000000;
   border-right: 1px solid rgba(26, 136, 255, 0.1);
   height: 100%;
   overflow-y: auto;

@@ -186,7 +186,7 @@
           </div>
           <div class="input-item">
             <label class="input-label">
-              <span class="label-dot" style="background: #8b7355"></span>
+              <span class="label-dot" style="background: #3F3F46"></span>
               附加要求
             </label>
             <input
@@ -561,9 +561,10 @@ const startGeneration = async () => {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
   padding: 24px;
   gap: 20px;
-  background: linear-gradient(160deg, #0a0a1a 0%, #141428 40%, #1a1530 100%);
+  background: linear-gradient(160deg, #000000 0%, #121212 40%, #000000 100%);
 }
 
 /* ========== 内容容器 ========== */
@@ -595,7 +596,7 @@ const startGeneration = async () => {
 .generated-content {
   white-space: pre-wrap;
   line-height: 1.8;
-  color: #e8d5b0;
+  color: #E4E4E7;
   font-size: 15px;
 }
 
@@ -649,7 +650,7 @@ const startGeneration = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a0a1a;
+  color: #000000;
   font-size: 48px;
   animation: bounce 2s ease-in-out infinite;
 }
@@ -657,7 +658,7 @@ const startGeneration = async () => {
 .welcome-title {
   font-size: 32px;
   font-weight: 700;
-  background: linear-gradient(135deg, #1a88ff 0%, #f0c060 50%, #00a1ff 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #A0DAF7 50%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -667,7 +668,7 @@ const startGeneration = async () => {
 
 .welcome-subtitle {
   font-size: 16px;
-  color: #8b8878;
+  color: #A1A1AA;
   font-weight: 500;
 }
 
@@ -711,13 +712,13 @@ const startGeneration = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a0a1a;
+  color: #000000;
   flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(26, 136, 255, 0.25);
 }
 
 .feature-icon .el-icon {
-  color: #0a0a1a;
+  color: #000000;
   font-size: 24px;
 }
 
@@ -731,12 +732,12 @@ const startGeneration = async () => {
 .feature-title {
   font-size: 15px;
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .feature-desc {
   font-size: 13px;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* 底部指示器 */
@@ -772,7 +773,7 @@ const startGeneration = async () => {
 
 .footer-text {
   font-size: 14px;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* ========== 加载状态 ========== */
@@ -810,7 +811,7 @@ const startGeneration = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a0a1a;
+  color: #000000;
   font-size: 32px;
   animation: pulse 2s ease-in-out infinite;
 }
@@ -818,13 +819,13 @@ const startGeneration = async () => {
 .loading-text {
   font-size: 18px;
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   margin-bottom: 8px;
 }
 
 .loading-subtext {
   font-size: 14px;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* ========== 输入区域 ========== */
@@ -845,7 +846,7 @@ const startGeneration = async () => {
   gap: 8px;
   margin-bottom: 16px;
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   font-size: 15px;
 }
 
@@ -876,7 +877,7 @@ const startGeneration = async () => {
   border-radius: 12px;
   font-size: 15px;
   background: rgba(15, 18, 35, 0.6);
-  color: #e8d5b0;
+  color: #E4E4E7;
   transition: all 0.3s ease;
   outline: none;
 }
@@ -895,7 +896,7 @@ const startGeneration = async () => {
   width: 24px;
   height: 24px;
   background: #1a88ff;
-  color: #0a0a1a;
+  color: #000000;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -909,7 +910,7 @@ const startGeneration = async () => {
   gap: 8px;
   padding: 14px 24px;
   background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
-  color: #0a0a1a;
+  color: #000000;
   border: none;
   border-radius: 12px;
   font-size: 15px;
@@ -951,7 +952,7 @@ const startGeneration = async () => {
   gap: 8px;
   font-size: 13px;
   font-weight: 500;
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .label-dot {
@@ -967,7 +968,7 @@ const startGeneration = async () => {
   border-radius: 10px;
   font-size: 14px;
   background: rgba(15, 18, 35, 0.6);
-  color: #e8d5b0;
+  color: #E4E4E7;
   transition: all 0.3s ease;
   outline: none;
 }
@@ -1006,7 +1007,7 @@ const startGeneration = async () => {
 
 .generate-btn:not(.disabled) {
   background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
-  color: #0a0a1a;
+  color: #000000;
   cursor: pointer;
   border-color: transparent;
   box-shadow: 0 4px 16px rgba(26, 136, 255, 0.35);
@@ -1019,7 +1020,7 @@ const startGeneration = async () => {
 
 .generate-btn.loading {
   background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
-  color: #0a0a1a;
+  color: #000000;
   cursor: wait;
 }
 
@@ -1027,7 +1028,7 @@ const startGeneration = async () => {
   width: 20px;
   height: 20px;
   border: 2px solid rgba(10, 10, 26, 0.3);
-  border-top-color: #0a0a1a;
+  border-top-color: #000000;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -1064,7 +1065,7 @@ const startGeneration = async () => {
   padding: 12px 16px;
   border-radius: 10px;
   cursor: pointer;
-  color: #e8d5b0;
+  color: #E4E4E7;
   transition: all 0.3s ease;
   border: 1px solid transparent;
 }

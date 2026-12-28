@@ -1285,7 +1285,7 @@ const openFileInfo = (file: API.FileDTO) => {
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(160deg, #0a0a1a 0%, #141428 40%, #1a1530 100%);
+  background: linear-gradient(160deg, #000000 0%, #121212 40%, #000000 100%);
   font-family: var(--font-primary);
 }
 
@@ -1320,7 +1320,7 @@ const openFileInfo = (file: API.FileDTO) => {
 .bg-orb-2 {
   width: 400px;
   height: 400px;
-  background: linear-gradient(135deg, #0066cc 0%, #8b7355 100%);
+  background: linear-gradient(135deg, #0066cc 0%, #3F3F46 100%);
   bottom: -150px;
   left: -100px;
   animation: floatOrb 25s ease-in-out infinite reverse;
@@ -1328,26 +1328,19 @@ const openFileInfo = (file: API.FileDTO) => {
 
 /* ===== Light Panel ===== */
 .glass-panel {
-  background: rgba(20, 22, 40, 0.7);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(26, 136, 255, 0.1);
-  border-radius: 20px;
-  margin: var(--spacing-md);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.3),
-    0 8px 32px rgba(0, 0, 0, 0.2);
-  animation: fadeInUp 0.5s ease-out;
+  background: #121212;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  margin: 16px;
+  box-shadow: none;
+  animation: fadeInUp 0.35s var(--transition-base);
   position: relative;
   z-index: 1;
   min-height: 200px;
-  transition: box-shadow 0.3s ease;
 }
 
 .glass-panel:hover {
-  box-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.4),
-    0 12px 48px rgba(0, 0, 0, 0.3);
+  border-color: #3F3F46;
 }
 
 /* ===== 文件列表容器 ===== */
@@ -1385,12 +1378,9 @@ const openFileInfo = (file: API.FileDTO) => {
 
 /* ===== 分页容器 Light Bar ===== */
 .glass-bar {
-  background: rgba(20, 22, 40, 0.85);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border-top: 1px solid rgba(26, 136, 255, 0.1);
-  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
-  padding: 16px 24px;
+  background: #000000;
+  border-top: 1px solid #292929;
+  padding: 12px 24px;
   position: relative;
   z-index: 1;
   animation: slideUp 0.4s ease-out;
@@ -1428,7 +1418,7 @@ const openFileInfo = (file: API.FileDTO) => {
   display: block;
   font-size: 14px;
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
   margin-bottom: 8px;
   letter-spacing: -0.01em;
 }
@@ -1450,8 +1440,8 @@ const openFileInfo = (file: API.FileDTO) => {
 
 /* ===== 对话框样式 ===== */
 :deep(.ds-dialog .el-dialog__header) {
-  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 50%, #8b7355 100%);
-  color: #0a0a1a;
+  background: linear-gradient(135deg, #00a1ff 0%, #0066cc 50%, #3F3F46 100%);
+  color: #000000;
   padding: 20px 24px;
   border-radius: 16px 16px 0 0;
   position: relative;
@@ -1471,7 +1461,7 @@ const openFileInfo = (file: API.FileDTO) => {
 }
 
 :deep(.ds-dialog .el-dialog__title) {
-  color: #0a0a1a;
+  color: #000000;
   font-weight: 700;
   font-size: 16px;
   letter-spacing: -0.01em;
@@ -1565,7 +1555,7 @@ const openFileInfo = (file: API.FileDTO) => {
 
 :deep(.el-pagination .el-pager li.is-active) {
   background: linear-gradient(135deg, #00a1ff 0%, #0066cc 100%);
-  color: #0a0a1a;
+  color: #000000;
   box-shadow: 0 4px 12px rgba(26, 136, 255, 0.25);
 }
 

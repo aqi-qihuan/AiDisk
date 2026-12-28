@@ -50,12 +50,12 @@ const handleClick = () => {
   padding: 14px 20px;
   cursor: pointer;
   transition: all var(--transition-base);
-  color: #8b8878;
+  color: #A1A1AA;
   position: relative;
 }
 
 .ds-menu-item:hover {
-  color: #e8d5b0;
+  color: #E4E4E7;
   background-color: rgba(26, 136, 255, 0.06);
 }
 

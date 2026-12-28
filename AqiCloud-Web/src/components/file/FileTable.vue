@@ -313,7 +313,7 @@ const tableRowClassName = (): string => {
   font-size: 15px;
   font-weight: bold;
   background-color: rgba(20, 22, 40, 0.9) !important;
-  color: #e8d5b0;
+  color: #E4E4E7;
   padding: 14px 0;
   border-bottom: 1px solid rgba(26, 136, 255, 0.15);
 }
@@ -345,7 +345,7 @@ const tableRowClassName = (): string => {
 }
 
 ::v-deep(.el-table th.el-table__cell) {
-  color: #e8d5b0;
+  color: #E4E4E7;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;

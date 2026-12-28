@@ -140,19 +140,19 @@ onMounted(() => {
 .percentage-text {
   position: absolute;
   font-size: 9px;
-  color: #e8d5b0;
+  color: #E4E4E7;
   font-weight: normal;
 }
 
 .storage-info-mini {
   font-size: 8px;
-  color: #8b8878;
+  color: #A1A1AA;
   line-height: 1;
   margin-top: 2px;
 }
 
 .storage-title {
-  color: #8b8878;
+  color: #A1A1AA;
   font-size: 13px;
   margin-bottom: 12px;
 }
@@ -173,11 +173,11 @@ onMounted(() => {
 }
 
 .label {
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 .value {
-  color: #e8d5b0;
+  color: #E4E4E7;
   font-weight: 500;
 }
 

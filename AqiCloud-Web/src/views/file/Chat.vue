@@ -404,7 +404,8 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: linear-gradient(160deg, #0a0a1a 0%, #141428 40%, #1a1530 100%);
+  min-height: 0;
+  background: #000000;
   position: relative;
   overflow: hidden;
 }
@@ -481,7 +482,7 @@ export default defineComponent({
 /* 用户消息 - 金色渐变气泡（HOK设计） */
 .message-item.user-message .message-content {
   background: linear-gradient(135deg, #00a1ff 0%, #1a88ff 100%);
-  color: #0a0a1a;
+  color: #000000;
   font-weight: 500;
   box-shadow:
     0 8px 24px rgba(26, 136, 255, 0.25),
@@ -499,7 +500,7 @@ export default defineComponent({
 /* AI 消息 - 暗色毛玻璃气泡（HOK设计） */
 .message-item.assistant-message .message-content {
   background: rgba(20, 22, 45, 0.85);
-  color: #e8d5b0;
+  color: #E4E4E7;
   box-shadow:
     0 4px 16px rgba(0, 0, 0, 0.3),
     0 1px 3px rgba(0, 0, 0, 0.2),
@@ -547,19 +548,14 @@ export default defineComponent({
 }
 
 .welcome-card {
-  background: rgba(20, 22, 40, 0.8);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  border-radius: 24px;
+  background: #121212;
+  border-radius: 16px;
   padding: var(--ds-spacing-8);
-  max-width: 480px;
+  max-width: 560px;
   width: 100%;
-  border: 1px solid rgba(26, 136, 255, 0.2);
-  box-shadow:
-    0 20px 60px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(26, 136, 255, 0.1) inset,
-    0 0 40px rgba(26, 136, 255, 0.05);
-  animation: slideUp 0.6s ease-out;
+  border: 1px solid #292929;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  animation: slideUp 0.4s var(--transition-base);
 }
 
 .welcome-header {
@@ -598,7 +594,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a0a1a;
+  color: #000000;
   font-size: 36px;
   animation: bounce 2s ease-in-out infinite;
 }
@@ -606,7 +602,7 @@ export default defineComponent({
 .welcome-title {
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #1a88ff 0%, #f0c060 50%, #00a1ff 100%);
+  background: linear-gradient(135deg, #1a88ff 0%, #A0DAF7 50%, #00a1ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -616,7 +612,7 @@ export default defineComponent({
 
 .welcome-subtitle {
   font-size: var(--text-base);
-  color: #8b8878;
+  color: #A1A1AA;
   font-weight: 500;
 }
 
@@ -633,7 +629,7 @@ export default defineComponent({
 
 .welcome-description {
   font-size: var(--text-base);
-  color: #8b8878;
+  color: #A1A1AA;
   text-align: center;
   margin-bottom: var(--ds-spacing-5);
   font-weight: 500;
@@ -673,7 +669,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a0a1a;
+  color: #000000;
   flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(26, 136, 255, 0.25);
 }
@@ -688,7 +684,7 @@ export default defineComponent({
 .suggestion-text {
   font-size: var(--text-base);
   font-weight: 600;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .suggestion-arrow {
@@ -706,7 +702,7 @@ export default defineComponent({
 
 .suggestion-card:hover .suggestion-arrow {
   background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 100%);
-  color: #0a0a1a;
+  color: #000000;
   transform: translateX(4px);
 }
 
@@ -744,43 +740,28 @@ export default defineComponent({
 
 .footer-text {
   font-size: var(--ds-text-size-sm);
-  color: #8b8878;
+  color: #A1A1AA;
 }
 
 /* 输入区域 - HOK暗黑史诗风格 */
 .input-area {
   padding: var(--ds-spacing-4) var(--ds-spacing-6);
-  background: linear-gradient(
-    180deg,
-    rgba(10, 10, 30, 0) 0%,
-    rgba(20, 22, 40, 0.8) 20%,
-    rgba(15, 18, 35, 0.95) 100%
-  );
+  background: #000000;
+  border-top: 1px solid #292929;
   position: relative;
 }
 
 .input-area::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(26, 136, 255, 0.2),
-    transparent
-  );
+  display: none;
 }
 
 .input-wrapper {
   position: relative;
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
-  background: rgba(20, 22, 40, 0.7);
-  border-radius: 9999px;
-  border: 1px solid rgba(26, 136, 255, 0.12);
+  background: #121212;
+  border-radius: 16px;
+  border: 1px solid #292929;
   padding: var(--ds-spacing-3) var(--ds-spacing-16) var(--ds-spacing-3)
     var(--ds-spacing-5);
   transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -812,7 +793,7 @@ export default defineComponent({
   min-height: 24px;
   overflow-y: auto;
   font-family: inherit;
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .input-wrapper textarea::placeholder {
@@ -880,7 +861,7 @@ export default defineComponent({
 }
 
 .send-btn.active svg {
-  fill: #0a0a1a;
+  fill: #000000;
   transform: translateX(1px);
 }
 
@@ -906,7 +887,7 @@ export default defineComponent({
   width: 18px;
   height: 18px;
   border: 2px solid rgba(10, 10, 26, 0.3);
-  border-top-color: #0a0a1a;
+  border-top-color: #000000;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }

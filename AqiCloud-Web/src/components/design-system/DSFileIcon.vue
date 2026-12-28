@@ -290,7 +290,7 @@ const iconColorClass = computed(() => {
 }
 
 .color-yellow {
-  color: #eab308;
+  color: #A0DAF7;
 }
 
 .color-default {

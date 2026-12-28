@@ -368,16 +368,13 @@ const getDefaultAvatar = (userId?: number): string => {
 }
 
 .site-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  font-family: var(--header-font);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-family: var(--font-primary);
   margin: 0;
-  background: linear-gradient(135deg, #1a88ff 0%, #ca8a04 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.02em;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  transition: opacity var(--transition-fast);
 }
 
 .logo-section:hover .site-title {

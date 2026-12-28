@@ -222,6 +222,7 @@ const handleRegister = async () => {
 }
 
 .hok-glow-orb {
+  display: none;
   position: absolute;
   border-radius: 50%;
   filter: blur(120px);
@@ -259,17 +260,15 @@ const handleRegister = async () => {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 420px;
-  padding: 40px 36px;
-  background: rgba(26, 26, 36, 0.85);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
-  box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    0 2px 8px rgba(0, 0, 0, 0.2);
-  margin: 16px;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
 }
 
 .auth-card-header-hok {
@@ -278,13 +277,14 @@ const handleRegister = async () => {
 }
 
 .auth-logo-hok {
+  display: none !important;
   width: 56px;
   height: 56px;
   margin: 0 auto 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: "Plus Jakarta Sans", "Fira Code", sans-serif;
+  font-family: var(--font-primary);
   font-size: 28px;
   font-weight: 800;
   color: #0b0b10;
@@ -296,7 +296,7 @@ const handleRegister = async () => {
 }
 
 .auth-title-hok {
-  font-family: "Plus Jakarta Sans", "Fira Code", sans-serif;
+  font-family: var(--font-primary);
   font-size: 24px;
   font-weight: 700;
   color: #f8fafc;
@@ -412,7 +412,7 @@ const handleRegister = async () => {
   border-radius: 8px;
   background: linear-gradient(135deg, #1a88ff, #00a1ff, #a0daf7);
   color: #0b0b10;
-  font-family: "Plus Jakarta Sans", "Fira Code", sans-serif;
+  font-family: var(--font-primary);
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -497,6 +497,7 @@ const handleRegister = async () => {
   }
 
   .auth-logo-hok {
+  display: none !important;
     width: 48px;
     height: 48px;
     font-size: 24px;

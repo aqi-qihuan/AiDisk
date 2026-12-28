@@ -286,11 +286,12 @@ const handleSearch = (): void => {
 
 <style scoped>
 .operation-bar {
-  margin-bottom: 12px;
+  margin-bottom: 0;
   display: flex;
   align-items: center;
   padding: 8px 16px;
-  gap: 16px;
+  gap: 12px;
+  border-bottom: 1px solid #292929;
 }
 
 .normal-actions,

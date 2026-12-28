@@ -400,7 +400,7 @@ const scrollToFeatures = () => {
 .orb-2 {
   width: 400px;
   height: 400px;
-  background: linear-gradient(135deg, #00a1ff 0%, #ca8a04 50%, #fbcfe8 100%);
+  background: linear-gradient(135deg, #00a1ff 0%, #00A1FF 50%, #fbcfe8 100%);
   bottom: -100px;
   left: -100px;
   animation-delay: 7s;
@@ -409,7 +409,7 @@ const scrollToFeatures = () => {
 .orb-3 {
   width: 300px;
   height: 300px;
-  background: linear-gradient(135deg, #ca8a04 0%, #1a88ff 50%, #00a1ff 100%);
+  background: linear-gradient(135deg, #00A1FF 0%, #1a88ff 50%, #00a1ff 100%);
   top: 40%;
   left: 30%;
   transform: translate(-50%, -50%);

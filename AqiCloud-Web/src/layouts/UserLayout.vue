@@ -136,27 +136,18 @@
 
 .auth-card {
   width: 100%;
-  background: rgba(26, 26, 36, 0.85);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.5),
-    0 0 60px rgba(26, 136, 255, 0.05);
-  padding: 40px;
+  max-width: 420px;
+  background: #121212;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  padding: 32px;
   position: relative;
   overflow: hidden;
 }
 
 .auth-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #1a88ff, #1a88ff, #a0daf7);
+  display: none;
 }
 
 /* ===== Logo ===== */

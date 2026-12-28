@@ -136,22 +136,22 @@ watch(
 .breadcrumb-wrapper {
   display: flex;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 8px;
+  height: 36px;
+  margin: 0 16px;
+  padding: 0 12px;
+  border-radius: 0;
+  border-bottom: 1px solid #292929;
   position: relative;
   overflow: hidden;
-  background: rgba(20, 22, 40, 0.85);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: transparent;
   border: 1px solid rgba(26, 136, 255, 0.12);
-  color: #e8d5b0;
+  color: #E4E4E7;
 }
 
 .title {
   margin-right: 12px;
   font-size: 14px;
-  color: #8b8878;
+  color: #A1A1AA;
   font-weight: 500;
 }
 
@@ -170,7 +170,7 @@ watch(
 }
 
 ::v-deep(.el-breadcrumb__inner) {
-  color: rgba(232, 213, 176, 0.75);
+  color: rgba(228, 228, 231, 0.75);
   font-size: 14px;
   padding: 4px 10px;
   border-radius: 4px;
@@ -185,11 +185,11 @@ watch(
 ::v-deep(.el-breadcrumb__separator) {
   margin: 0 6px;
   font-size: 14px;
-  color: rgba(139, 136, 120, 0.6);
+  color: rgba(161, 161, 170, 0.6);
 }
 
 ::v-deep(.el-breadcrumb__item:last-child .el-breadcrumb__inner) {
-  color: #e8d5b0;
+  color: #E4E4E7;
   font-weight: 600;
   cursor: default;
 }

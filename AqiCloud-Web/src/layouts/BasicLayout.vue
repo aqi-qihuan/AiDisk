@@ -192,7 +192,7 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   min-height: 100vh; min-height: 100dvh;
-  background-color: #0a0a1a;
+  background-color: #000000;
 }
 
 /* ==================== Header ==================== */
@@ -201,7 +201,7 @@ onMounted(() => {
   top: 0;
   z-index: var(--z-sticky);
   height: 60px;
-  background-color: #0d1117;
+  background-color: #000000;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   border-bottom: 1px solid rgba(26, 136, 255, 0.1);
 }
@@ -217,7 +217,7 @@ onMounted(() => {
 /* ==================== Sidebar ==================== */
 .layout-sidebar {
   width: 240px;
-  background-color: #0d1117;
+  background-color: #000000;
   border-right: 1px solid rgba(26, 136, 255, 0.1);
   transition: width var(--transition-slow);
   overflow: hidden;
@@ -323,7 +323,8 @@ onMounted(() => {
 /* ==================== Main Content ==================== */
 .layout-main {
   flex: 1;
-  background-color: #0a0a1a;
+  min-height: 0;
+  background-color: #000000;
   overflow-x: hidden;
   overflow-y: auto;
   display: flex;

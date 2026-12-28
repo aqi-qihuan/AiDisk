@@ -653,7 +653,7 @@ onMounted(() => {
 <style scoped>
 .share-view {
   position: relative;
-  background: linear-gradient(135deg, #fdf2f8 0%, #FCE7F3 50%, #fce7f3 100%);
+  background: linear-gradient(135deg, #F4F4F5 0%, #FCE7F3 50%, #fce7f3 100%);
 }
 
 /* 浮动背景装饰球 */

@@ -549,7 +549,7 @@ body {
 }
 
 .text-glow-gold {
-  text-shadow: 0 0 20px rgba(251,191,36,0.5), 0 0 40px rgba(251,191,36,0.2);
+  text-shadow: 0 0 20px rgba(26,136,255,0.5), 0 0 40px rgba(26,136,255,0.2);
 }
 
 /* Gradient Text */
@@ -739,4 +739,100 @@ body .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ===================================
+   P1 — Unified Element Plus Controls
+   =================================== */
+body .el-pagination {
+  --el-pagination-button-color: #A1A1AA;
+  --el-pagination-button-bg-color: #121212;
+  --el-pagination-hover-color: #FFFFFF;
+}
+
+body .el-pagination button,
+body .el-pager li {
+  background: #121212 !important;
+  color: #A1A1AA !important;
+  border: 1px solid #292929 !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+}
+
+body .el-pagination button:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+body .el-pager li.is-active {
+  background: #1A88FF !important;
+  border-color: #1A88FF !important;
+  color: #FFFFFF !important;
+}
+
+body .el-pagination__total,
+body .el-pagination__jump {
+  color: #A1A1AA !important;
+  font-size: 13px !important;
+}
+
+body .el-input__wrapper,
+body .el-textarea__inner {
+  background: #121212 !important;
+  box-shadow: 0 0 0 1px #292929 inset !important;
+  border-radius: 8px !important;
+}
+
+body .el-input__wrapper:hover,
+body .el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px #3F3F46 inset !important;
+}
+
+body .el-input__wrapper.is-focus,
+body .el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px #1A88FF inset !important;
+}
+
+body .el-input__inner,
+body .el-select__selected-item {
+  color: #FFFFFF !important;
+}
+
+body .el-dialog,
+body .el-message-box {
+  background: #121212 !important;
+  border: 1px solid #292929 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+body .el-dialog__title,
+body .el-message-box__title {
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+body .el-select-dropdown,
+body .el-popper {
+  background: #161717 !important;
+  border: 1px solid #292929 !important;
+}
+
+body .el-select-dropdown__item {
+  color: #E4E4E7 !important;
+}
+
+body .el-select-dropdown__item.is-hovering,
+body .el-select-dropdown__item:hover {
+  background: #1F1F1F !important;
+}
+
+body .el-select-dropdown__item.is-selected {
+  color: #1A88FF !important;
+  font-weight: 500 !important;
 }

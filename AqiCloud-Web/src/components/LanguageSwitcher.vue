@@ -115,8 +115,8 @@ const handleLanguageChange = (langValue: Locale) => {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  background: rgba(26, 136, 255, 0.1);
+  border: 1px solid rgba(26, 136, 255, 0.25);
   border-radius: 8px;
   color: #a0daf7;
   cursor: pointer;
@@ -128,10 +128,10 @@ const handleLanguageChange = (langValue: Locale) => {
 }
 
 .language-btn:hover {
-  background: rgba(245, 158, 11, 0.2);
-  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(26, 136, 255, 0.2);
+  border-color: rgba(26, 136, 255, 0.5);
   transform: translateY(-1px);
-  box-shadow: 0 2px 12px rgba(245, 158, 11, 0.2);
+  box-shadow: 0 2px 12px rgba(26, 136, 255, 0.2);
 }
 
 .language-btn:active {
@@ -141,7 +141,7 @@ const handleLanguageChange = (langValue: Locale) => {
 .globe-icon {
   width: 16px;
   height: 16px;
-  color: rgba(245, 158, 11, 0.7);
+  color: rgba(26, 136, 255, 0.7);
   flex-shrink: 0;
   transition: color 0.25s ease;
 }
@@ -158,7 +158,7 @@ const handleLanguageChange = (langValue: Locale) => {
 
 .chevron-icon {
   transition: transform 0.3s ease;
-  color: rgba(245, 158, 11, 0.6);
+  color: rgba(26, 136, 255, 0.6);
 }
 
 .language-btn:hover .chevron-icon {
@@ -204,12 +204,12 @@ const handleLanguageChange = (langValue: Locale) => {
 }
 
 .lang-item-hok:hover {
-  background: rgba(245, 158, 11, 0.08) !important;
+  background: rgba(26, 136, 255, 0.08) !important;
   color: #a0daf7 !important;
 }
 
 .lang-item-hok.is-active {
-  background: rgba(245, 158, 11, 0.12) !important;
+  background: rgba(26, 136, 255, 0.12) !important;
   color: #a0daf7 !important;
   font-weight: 600 !important;
 }
