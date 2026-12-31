@@ -21,35 +21,53 @@
           <p class="subtitle">
             {{ t("home.hero.subtitle") }}
           </p>
-          <div class="hero-buttons">
-            <DSButton
-              variant="golden"
-              size="lg"
-              @click="goToChat"
-              class="cta-button"
-            >
-              <svg class="btn-icon" width="20" height="20">
-                <use href="#icon-rocket"></use>
-              </svg>
-              {{ t("home.hero.cta") }}
-            </DSButton>
-            <DSButton
-              variant="ghost"
-              size="lg"
-              @click="scrollToFeatures"
-              class="learn-more-button"
-            >
-              <svg class="btn-icon" width="20" height="20">
-                <use href="#icon-info"></use>
-              </svg>
-              {{ t("home.hero.learnMore") }}
-            </DSButton>
-          </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="visual-card glass-card">
-            <img src="@/assets/file-management.svg" alt="文件管理" />
+        <div class="hero-prompt">
+          <div class="hero-input-card">
+            <textarea
+              v-model="heroMessage"
+              class="hero-input"
+              :placeholder="t('ai.inputPlaceholder')"
+              rows="2"
+              @keyup.enter.exact.prevent="heroSubmit"
+              @keydown.enter.shift.prevent="heroMessage += '\n'"
+            ></textarea>
+            <div class="hero-input-footer">
+              <div class="capability-pills">
+                <button
+                  v-for="cap in capabilities"
+                  :key="cap.key"
+                  type="button"
+                  class="cap-pill"
+                  :class="{ active: heroMode === cap.key }"
+                  @click="heroMode = cap.key"
+                >
+                  {{ cap.label }}
+                </button>
+              </div>
+              <button
+                type="button"
+                class="hero-send-btn"
+                :class="{ active: heroMessage.trim() }"
+                aria-label="send"
+                @click="heroSubmit"
+              >
+                →
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-chips">
+            <button
+              v-for="suggestion in heroSuggestions"
+              :key="suggestion.key"
+              type="button"
+              class="hero-chip"
+              @click="heroMessage = suggestion.text"
+            >
+              {{ suggestion.text }}
+            </button>
           </div>
         </div>
       </div>
@@ -285,8 +303,10 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
+import { useLoginUserStore } from "@/store/user";
 import {
   Cpu,
   Document,
@@ -306,10 +326,44 @@ import DSTag from "@/components/design-system/DSTag.vue";
 
 const router = useRouter();
 const { t } = useI18n();
+const userStore = useLoginUserStore();
 
-// 跳转到 AI 聊天（游客可直接体验）
-const goToChat = () => {
-  router.push("/Chat");
+// Hero 居中输入框 + 能力胶囊
+const heroMessage = ref("");
+const heroMode = ref<"chat" | "answer" | "doc">("chat");
+
+const capabilities = computed(() => [
+  { key: "chat" as const, label: t("ai.chat") },
+  { key: "answer" as const, label: t("ai.answer") },
+  { key: "doc" as const, label: t("ai.document") },
+]);
+
+const heroSuggestions = computed(() => [
+  { key: "summarize", text: t("ai.summarizeWork") },
+  { key: "efficiency", text: t("ai.improveEfficiency") },
+  { key: "advice", text: t("ai.giveAdvice") },
+]);
+
+const heroSubmit = () => {
+  const message = heroMessage.value.trim();
+  if (heroMode.value === "doc") {
+    if (!userStore.token) {
+      router.push({
+        path: "/user/login",
+        query: { redirect: "/Document" },
+      });
+      return;
+    }
+    router.push("/Document");
+    return;
+  }
+
+  const target = heroMode.value === "answer" ? "/Answer" : "/Chat";
+  if (message) {
+    userStore.pendingGuestMessage = message;
+    userStore.pendingGuestPath = target;
+  }
+  router.push(target);
 };
 
 // 跳转到注册页面
@@ -320,14 +374,6 @@ const goToRegister = () => {
 // 跳转到登录页面
 const goToLogin = () => {
   router.push("/user/login");
-};
-
-// 滚动到特性区域
-const scrollToFeatures = () => {
-  const featuresSection = document.querySelector(".features-section");
-  if (featuresSection) {
-    featuresSection.scrollIntoView({ behavior: "smooth" });
-  }
 };
 </script>
 
@@ -419,7 +465,7 @@ const scrollToFeatures = () => {
 .hero-content {
   position: relative;
   z-index: 1;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -560,7 +606,7 @@ const scrollToFeatures = () => {
     0 8px 32px rgba(0, 0, 0, 0.4),
     0 0 60px rgba(26, 136, 255, 0.05);
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s var(--motion-ease-in-out);
 }
 
 .visual-card::before {
@@ -613,7 +659,7 @@ const scrollToFeatures = () => {
 }
 
 .feature-grid {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -629,7 +675,7 @@ const scrollToFeatures = () => {
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.06);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s var(--motion-ease-in-out);
   overflow: hidden;
 }
 
@@ -642,7 +688,7 @@ const scrollToFeatures = () => {
   height: 3px;
   background: linear-gradient(90deg, #1a88ff 0%, #1a88ff 100%);
   transform: scaleX(0);
-  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.4s var(--motion-ease-in-out);
 }
 
 .feature-card::after {
@@ -736,7 +782,7 @@ const scrollToFeatures = () => {
 }
 
 .stats-container {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -756,7 +802,7 @@ const scrollToFeatures = () => {
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s var(--motion-ease-in-out);
   position: relative;
   overflow: hidden;
 }
@@ -898,7 +944,7 @@ const scrollToFeatures = () => {
   border-radius: 12px;
   font-size: 16px;
   font-weight: 600;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 
 .cta-primary {
@@ -948,7 +994,7 @@ const scrollToFeatures = () => {
 }
 
 .footer-content {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -1121,7 +1167,7 @@ const scrollToFeatures = () => {
 }
 
 /* ===== Responsive Design ===== */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .feature-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1131,7 +1177,7 @@ const scrollToFeatures = () => {
   }
 }
 
-@media (max-width: 968px) {
+@media (max-width: 1024px) {
   .hero-content {
     grid-template-columns: 1fr;
     text-align: center;
@@ -1260,7 +1306,7 @@ const scrollToFeatures = () => {
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .title {
     font-size: 1.75rem;
   }
@@ -1302,6 +1348,173 @@ const scrollToFeatures = () => {
   .footer-bottom {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+/* ===== P2 — Kimi-style centered hero prompt ===== */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-template-columns: none;
+  gap: 28px;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-text {
+  animation: fadeIn 0.5s var(--motion-ease-out, var(--motion-ease-out));
+}
+
+.hero-prompt {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-input-card {
+  background: #121212;
+  border: 1px solid #292929;
+  border-radius: 20px;
+  padding: 16px 16px 12px;
+  text-align: left;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hero-input-card:focus-within {
+  border-color: #1A88FF;
+  box-shadow: 0 0 0 3px rgba(26, 136, 255, 0.12);
+}
+
+.hero-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  color: #FFFFFF;
+  font-size: 15px;
+  line-height: 1.6;
+  font-family: var(--font-primary);
+  min-height: 52px;
+}
+
+.hero-input::placeholder {
+  color: #71717A;
+}
+
+.hero-input-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.capability-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cap-pill {
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #292929;
+  color: #A1A1AA;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cap-pill:hover {
+  color: #FFFFFF;
+  border-color: #3F3F46;
+}
+
+.cap-pill.active {
+  color: #FFFFFF;
+  background: rgba(26, 136, 255, 0.12);
+  border-color: rgba(26, 136, 255, 0.55);
+}
+
+.hero-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: #1F1F22;
+  color: #71717A;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.hero-send-btn.active {
+  background: #1A88FF;
+  color: #FFFFFF;
+}
+
+.hero-send-btn.active:hover {
+  background: #007CFF;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero-chip {
+  min-height: 32px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #292929;
+  color: #A1A1AA;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.hero-chip:hover {
+  color: #FFFFFF;
+  border-color: #3F3F46;
+  background: #121212;
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 88px 20px 56px;
+  }
+
+  .hero-input-card {
+    border-radius: 16px;
+    padding: 12px;
+  }
+
+  .capability-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .capability-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-chips {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
   }
 }
 </style>

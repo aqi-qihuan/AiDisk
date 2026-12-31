@@ -406,7 +406,7 @@ body {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
 }
-.pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.pulse { animation: pulse 2s var(--motion-ease-out) infinite; }
 
 @keyframes bounce {
   0%, 100% { transform: translateY(0); }
@@ -572,7 +572,7 @@ body {
    =================================== */
 
 /* Small (576px and up) */
-@media (min-width: 576px) {
+@media (min-width: 640px) {
   .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
   .sm\:flex-row { flex-direction: row; }
 }
@@ -605,7 +605,7 @@ body {
 }
 
 /* Mobile Only (767px and below) */
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .mobile\:hidden { display: none; }
   .mobile\:flex-col { flex-direction: column; }
   .mobile\:w-full { width: 100%; }
@@ -835,4 +835,34 @@ body .el-select-dropdown__item:hover {
 body .el-select-dropdown__item.is-selected {
   color: #1A88FF !important;
   font-weight: 500 !important;
+}
+
+/* ===================================
+   P2 — Motion Utilities (token-driven)
+   =================================== */
+@keyframes ds-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ds-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ds-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ds-anim-fade-in {
+  animation: ds-fade-in var(--motion-duration-slow) var(--motion-ease-out) both;
+}
+
+.ds-anim-slide-up {
+  animation: ds-slide-up var(--motion-duration-slow) var(--motion-ease-out) both;
+}
+
+.ds-anim-scale-in {
+  animation: ds-scale-in var(--motion-duration-base) var(--motion-ease-out) both;
 }

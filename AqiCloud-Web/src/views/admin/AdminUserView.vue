@@ -1293,13 +1293,13 @@ watchEffect(() => {
 }
 
 /* ===== 响应式设计 ===== */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .search-input {
     width: 200px;
   }
 }
 
-@media (max-width: 968px) {
+@media (max-width: 1024px) {
   .page-header {
     flex-direction: column;
     align-items: flex-start;
@@ -1379,7 +1379,7 @@ watchEffect(() => {
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .page-header {
     padding: var(--spacing-md);
   }

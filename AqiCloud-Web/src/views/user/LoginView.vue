@@ -284,7 +284,7 @@ const handleSubmit = async () => {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
-  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 250ms var(--motion-ease-in-out);
   font-family:
     "Fira Sans",
     "Plus Jakarta Sans",
@@ -378,7 +378,7 @@ const handleSubmit = async () => {
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 250ms var(--motion-ease-in-out);
   box-shadow:
     0 4px 20px rgba(26, 136, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
@@ -491,7 +491,7 @@ const handleSubmit = async () => {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .auth-card-hok {
     padding: 40px 18px 28px;
   }

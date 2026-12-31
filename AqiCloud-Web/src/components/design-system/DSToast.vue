@@ -162,7 +162,7 @@ defineExpose({
     0 8px 32px rgba(0, 0, 0, 0.12),
     0 2px 8px rgba(0, 0, 0, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.6);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 
 /* 类型样式 */
@@ -287,11 +287,11 @@ defineExpose({
 
 /* 动画 */
 .ds-toast-fade-enter-active {
-  animation: ds-toast-slide-in 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: ds-toast-slide-in 0.3s var(--motion-ease-in-out);
 }
 
 .ds-toast-fade-leave-active {
-  animation: ds-toast-slide-out 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: ds-toast-slide-out 0.3s var(--motion-ease-in-out);
 }
 
 @keyframes ds-toast-slide-in {

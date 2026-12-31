@@ -226,7 +226,7 @@ watch(
   max-height: 90vh;
   display: flex;
   flex-direction: column;
-  animation: ds-dialog-enter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: ds-dialog-enter 0.3s var(--motion-ease-in-out);
 }
 
 @keyframes ds-dialog-enter {
@@ -421,7 +421,7 @@ watch(
 }
 
 /* Small Mobile */
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .ds-dialog-body {
     padding: 16px;
   }

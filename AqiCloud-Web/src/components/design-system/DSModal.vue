@@ -311,7 +311,7 @@ defineExpose({
 
 .ds-modal-scale-enter-active,
 .ds-modal-scale-leave-active {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 
 .ds-modal-scale-enter-from,

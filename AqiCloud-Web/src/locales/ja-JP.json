@@ -145,7 +145,11 @@
     "rootDirectory": "ルート",
     "emptyFolder": "フォルダは空です",
     "cancel": "キャンセル",
-    "confirm": "確認"
+    "confirm": "確認",
+    "sessionShelf": "セッション",
+    "noSessions": "履歴はまだありません",
+    "pin": "ピン留め",
+    "unpin": "ピン留め解除"
   },
   "user": {
     "title": "ユーザー",
@@ -252,7 +256,6 @@
     "shareSuccess": "共有に成功しました",
     "shareLink": "共有リンク",
     "shareCode": "共有コード",
-    "copy": "コピー",
     "copyAllInfo": "すべての情報をコピー",
     "close": "閉じる",
     "newName": "新しい名前",

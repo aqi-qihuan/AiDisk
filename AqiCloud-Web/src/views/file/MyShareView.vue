@@ -574,7 +574,7 @@ onMounted(() => {
 }
 
 /* 响应式卡片宽度微调 */
-@media (min-width: 1400px) {
+@media (min-width: 1280px) {
   .share-cards {
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
@@ -821,7 +821,7 @@ onMounted(() => {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .stats-row {
     grid-template-columns: repeat(3, 1fr);
   }

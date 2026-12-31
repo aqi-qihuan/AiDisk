@@ -140,7 +140,7 @@ import DSButton from "@/components/design-system/DSButton.vue";
   z-index: 1;
   text-align: center;
   padding: 48px;
-  max-width: 480px;
+  max-width: 640px;
   width: 100%;
   background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(24px) saturate(180%);
@@ -209,7 +209,7 @@ import DSButton from "@/components/design-system/DSButton.vue";
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .error-content {
     padding: 24px 20px;
     border-radius: 16px;

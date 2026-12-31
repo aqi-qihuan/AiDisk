@@ -1182,7 +1182,7 @@ onMounted(() => {
 }
 
 /* 响应式 */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .verify-right {
     width: 70%;
   }
@@ -1192,7 +1192,7 @@ onMounted(() => {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .verify-right {
     width: 80%;
     opacity: 0.7;

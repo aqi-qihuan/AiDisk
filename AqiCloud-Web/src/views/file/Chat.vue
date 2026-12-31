@@ -1,5 +1,57 @@
 <template>
   <div class="chat-container">
+    <!-- 会话书架 -->
+    <aside class="session-rail" :class="{ open: railOpen }">
+      <div class="rail-head">
+        <span class="rail-title">{{ t("ai.sessionShelf") }}</span>
+        <button type="button" class="rail-new" @click="newSession">
+          ＋ {{ t("ai.newChat") }}
+        </button>
+      </div>
+      <div class="rail-list">
+        <div v-if="orderedSessions.length === 0" class="rail-empty">
+          {{ t("ai.noSessions") }}
+        </div>
+        <div
+          v-for="session in orderedSessions"
+          :key="session.id"
+          class="rail-item"
+          :class="{ active: session.id === currentSessionId, pinned: session.pinned }"
+          @click="selectSession(session.id)"
+        >
+          <span class="rail-item-title">{{ session.title }}</span>
+          <div class="rail-item-actions">
+            <button
+              type="button"
+              class="rail-action"
+              :title="session.pinned ? t('ai.unpin') : t('ai.pin')"
+              @click.stop="togglePin(session.id)"
+            >
+              {{ session.pinned ? "★" : "☆" }}
+            </button>
+            <button
+              type="button"
+              class="rail-action"
+              :title="t('common.delete')"
+              @click.stop="deleteSession(session.id)"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <button
+      v-if="isMobileViewport"
+      type="button"
+      class="rail-toggle"
+      @click="railOpen = !railOpen"
+    >
+      ☰
+    </button>
+
+    <div class="chat-main">
     <!-- 消息列表区域 -->
     <div class="message-list" ref="messageList">
       <div
@@ -130,10 +182,11 @@
         </div>
       </div>
     </div>
+    </div>
   </div>
 </template>
 <script lang="ts">
-import { defineComponent, ref, onMounted, onUnmounted, nextTick, watch } from "vue";
+import { defineComponent, ref, computed, onMounted, onUnmounted, nextTick, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import LoadingDots from "@/components/common/LoadingDots.vue";
 import { useLoginUserStore } from "@/store/user";
@@ -183,6 +236,136 @@ export default defineComponent({
       { icon: "Promotion", text: t("ai.improveEfficiency") },
       { icon: "MagicStick", text: t("ai.giveAdvice") },
     ]);
+
+    // ===== 会话书架（本地持久化） =====
+    const SESSIONS_KEY = "aidisk_chat_sessions_v1";
+    const sessions = ref<
+      Array<{
+        id: string;
+        title: string;
+        messages: Array<{
+          isUser: boolean;
+          content: string;
+          isLoading?: boolean;
+          timestamp?: number;
+        }>;
+        updatedAt: number;
+        pinned: boolean;
+      }>
+    >([]);
+    const currentSessionId = ref("");
+    const railOpen = ref(false);
+    const isMobileViewport = ref(window.innerWidth <= 768);
+
+    const orderedSessions = computed(() =>
+      [...sessions.value].sort(
+        (a, b) =>
+          Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt,
+      ),
+    );
+
+    const persistSessions = () => {
+      try {
+        const snapshot = sessions.value.map((s) => ({
+          ...s,
+          messages: s.messages.map((m) => ({
+            isUser: m.isUser,
+            content: m.content,
+            timestamp: m.timestamp,
+          })),
+        }));
+        localStorage.setItem(SESSIONS_KEY, JSON.stringify(snapshot));
+      } catch {
+        /* ignore quota errors */
+      }
+    };
+
+    const loadSessions = () => {
+      try {
+        const raw = localStorage.getItem(SESSIONS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) sessions.value = parsed;
+      } catch {
+        sessions.value = [];
+      }
+    };
+
+    const syncCurrentSession = () => {
+      if (!messages.value.length) return;
+      const now = Date.now();
+      if (!currentSessionId.value) {
+        currentSessionId.value = `s_${now}_${Math.random().toString(36).slice(2, 7)}`;
+        sessions.value.unshift({
+          id: currentSessionId.value,
+          title:
+            (messages.value.find((m) => m.isUser)?.content || "新对话").slice(
+              0,
+              24,
+            ),
+          messages: [],
+          updatedAt: now,
+          pinned: false,
+        });
+      }
+      const session = sessions.value.find(
+        (s) => s.id === currentSessionId.value,
+      );
+      if (!session) return;
+      session.messages = messages.value.map((m) => ({
+        isUser: m.isUser,
+        content: m.content,
+        timestamp: m.timestamp,
+      }));
+      session.updatedAt = now;
+    };
+
+    let sessionSaveTimer: number | undefined;
+    watch(
+      messages,
+      () => {
+        if (sessionSaveTimer) window.clearTimeout(sessionSaveTimer);
+        sessionSaveTimer = window.setTimeout(() => {
+          syncCurrentSession();
+          persistSessions();
+        }, 300);
+      },
+      { deep: true },
+    );
+
+    const newSession = () => {
+      currentSessionId.value = "";
+      messages.value = [];
+      railOpen.value = false;
+    };
+
+    const selectSession = (id: string) => {
+      const target = sessions.value.find((s) => s.id === id);
+      if (!target) return;
+      currentSessionId.value = target.id;
+      messages.value = target.messages.map((m) => ({ ...m, isLoading: false }));
+      railOpen.value = false;
+      nextTick(() => scrollToBottom());
+    };
+
+    const togglePin = (id: string) => {
+      const session = sessions.value.find((s) => s.id === id);
+      if (!session) return;
+      session.pinned = !session.pinned;
+      persistSessions();
+    };
+
+    const deleteSession = (id: string) => {
+      sessions.value = sessions.value.filter((s) => s.id !== id);
+      if (currentSessionId.value === id) {
+        currentSessionId.value = "";
+        messages.value = [];
+      }
+      persistSessions();
+    };
+
+    const handleViewportResize = () => {
+      isMobileViewport.value = window.innerWidth <= 768;
+    };
 
     const scrollToBottom = () => {
       if (messageList.value) {
@@ -341,9 +524,11 @@ export default defineComponent({
 
     onMounted(() => {
       scrollToBottom();
-      // 登录后自动发送游客暂存的问题
+      loadSessions();
+      handleViewportResize();
+      window.addEventListener("resize", handleViewportResize);
+      // 接收首页/游客暂存的问题：已登录自动发送，未登录弹出登录引导
       if (
-        userStore.token &&
         userStore.pendingGuestMessage &&
         userStore.pendingGuestPath === route.path
       ) {
@@ -376,6 +561,7 @@ export default defineComponent({
     });
 
     onUnmounted(() => {
+      window.removeEventListener("resize", handleViewportResize);
       if (vv && vvHandler) {
         vv.removeEventListener("resize", vvHandler);
         vv.removeEventListener("scroll", vvHandler);
@@ -394,6 +580,15 @@ export default defineComponent({
       isSending,
       suggestions,
       formatTime,
+      sessions,
+      orderedSessions,
+      currentSessionId,
+      railOpen,
+      isMobileViewport,
+      newSession,
+      selectSession,
+      togglePin,
+      deleteSession,
     };
   },
 });
@@ -402,12 +597,180 @@ export default defineComponent({
 <style scoped>
 .chat-container {
   display: flex;
-  flex-direction: column;
   height: 100%;
   min-height: 0;
   background: #000000;
   position: relative;
   overflow: hidden;
+}
+
+.chat-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 会话书架 ===== */
+.session-rail {
+  width: 240px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #000000;
+  border-right: 1px solid #292929;
+  padding: 12px 8px;
+  min-height: 0;
+}
+
+.rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 12px;
+  gap: 8px;
+}
+
+.rail-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #71717A;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rail-new {
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #292929;
+  background: #121212;
+  color: #E4E4E7;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.rail-new:hover {
+  border-color: #3F3F46;
+  color: #FFFFFF;
+}
+
+.rail-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rail-empty {
+  padding: 12px 8px;
+  color: #71717A;
+  font-size: 12px;
+}
+
+.rail-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #A1A1AA;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.rail-item:hover {
+  background: #1F1F1F;
+  color: #FFFFFF;
+}
+
+.rail-item.active {
+  background: rgba(26, 136, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.rail-item-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail-item-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.rail-item:hover .rail-item-actions,
+.rail-item.active .rail-item-actions {
+  opacity: 1;
+}
+
+.rail-action {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #71717A;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.rail-action:hover {
+  background: #292929;
+  color: #FFFFFF;
+}
+
+.rail-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .session-rail {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .session-rail.open {
+    transform: translateX(0);
+  }
+
+  .rail-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 31;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #292929;
+    background: #121212;
+    color: #E4E4E7;
+    font-size: 16px;
+    cursor: pointer;
+  }
 }
 
 /* 消息列表 */
@@ -425,7 +788,7 @@ export default defineComponent({
   display: flex;
   gap: var(--ds-spacing-3);
   max-width: 75%;
-  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.4s var(--motion-ease-in-out);
 }
 
 .message-item.user-message {
@@ -651,7 +1014,7 @@ export default defineComponent({
   border-radius: 16px;
   border: 1px solid rgba(26, 136, 255, 0.1);
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 
 .suggestion-card:hover {
@@ -764,7 +1127,7 @@ export default defineComponent({
   border: 1px solid #292929;
   padding: var(--ds-spacing-3) var(--ds-spacing-16) var(--ds-spacing-3)
     var(--ds-spacing-5);
-  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 250ms var(--motion-ease-in-out);
   display: flex;
   flex-direction: column;
   gap: var(--ds-spacing-3);
@@ -842,7 +1205,7 @@ export default defineComponent({
   border-radius: 12px;
   background: rgba(30, 32, 55, 0.8);
   border: 1px solid rgba(26, 136, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
@@ -1019,7 +1382,7 @@ export default defineComponent({
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .input-tips {
     display: none;
   }

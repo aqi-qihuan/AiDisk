@@ -208,7 +208,7 @@
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .auth-card {
     padding: 24px 20px;
     border-radius: 16px;

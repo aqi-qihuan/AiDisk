@@ -454,7 +454,7 @@ onMounted(() => {
 }
 
 /* Small Mobile */
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .layout-header {
     height: 52px;
   }

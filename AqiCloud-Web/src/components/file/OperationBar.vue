@@ -482,7 +482,7 @@ const handleSearch = (): void => {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .normal-actions :deep(.ds-button),
   .batch-actions :deep(.ds-button) {
     min-width: 100px;

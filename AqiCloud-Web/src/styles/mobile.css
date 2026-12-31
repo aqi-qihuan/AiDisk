@@ -193,7 +193,7 @@ button:active,
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   /* 更小屏幕进一步优化 */
   p, span, div, li, td, th {
     font-size: 13px;
@@ -270,7 +270,7 @@ button:active,
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   /* 更小屏幕单列布局 */
   .grid-2,
   .grid-3,

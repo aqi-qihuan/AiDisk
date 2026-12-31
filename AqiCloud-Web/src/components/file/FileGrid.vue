@@ -187,7 +187,7 @@ watch(
   align-items: center;
   width: 100%;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   padding: 10px;
   position: relative;
   box-sizing: border-box;
@@ -298,7 +298,7 @@ watch(
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .file-icon-wrapper {
     width: 48px;
     height: 48px;

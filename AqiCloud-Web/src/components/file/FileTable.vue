@@ -438,7 +438,7 @@ const tableRowClassName = (): string => {
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .file-table {
     min-width: 100%;
   }

@@ -62,7 +62,7 @@ const onBlur = (event: FocusEvent) => {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 8px;
-  transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 250ms var(--motion-ease-in-out);
   font-family:
     "Fira Sans",
     "Plus Jakarta Sans",

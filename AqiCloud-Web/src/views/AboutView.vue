@@ -668,7 +668,7 @@ const techs = [
 }
 
 .content-container {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -681,7 +681,7 @@ const techs = [
   border: 1px solid var(--p-border);
   border-radius: var(--p-radius);
   padding: 32px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--motion-ease-in-out);
   position: relative;
   overflow: hidden;
   animation: fadeUp 0.6s ease-out backwards;
@@ -840,7 +840,7 @@ const techs = [
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 14px;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--motion-ease-in-out);
 }
 
 .highlight-card:hover {
@@ -953,7 +953,7 @@ const techs = [
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 14px;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--motion-ease-in-out);
   position: relative;
   overflow: hidden;
 }
@@ -1072,7 +1072,7 @@ const techs = [
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 14px;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--motion-ease-in-out);
   position: relative;
 }
 
@@ -1150,7 +1150,7 @@ const techs = [
   border-radius: 14px;
   border-left: 3px solid #10b981;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--motion-ease-in-out);
 }
 
 .prog-card:hover {
@@ -1240,7 +1240,7 @@ const techs = [
   border: 1px solid rgba(255, 255, 255, 0.04);
   border-radius: 14px;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--motion-ease-in-out);
 }
 
 .tech-card:hover {
@@ -1261,7 +1261,7 @@ const techs = [
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.5s var(--motion-ease-in-out);
 }
 
 .tech-icon-box.blue {
@@ -1335,7 +1335,7 @@ const techs = [
   border-radius: 14px;
   color: var(--p-text-secondary);
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s var(--motion-ease-in-out);
 }
 
 .contact-item:hover {
@@ -1377,7 +1377,7 @@ const techs = [
 }
 
 .footer-inner {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   text-align: center;
 }
@@ -1407,7 +1407,7 @@ const techs = [
 }
 
 /* ===== Responsive ===== */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .features-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -1467,7 +1467,7 @@ const techs = [
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .hero-title {
     font-size: 32px;
   }

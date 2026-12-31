@@ -1126,7 +1126,7 @@ const closeMobileToc = () => {
   padding: 28px 32px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   margin-bottom: 20px;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s var(--motion-ease-in-out);
   animation: fadeInUp 0.5s ease-out backwards;
 }
 .glass-section:nth-child(1) {
@@ -1523,7 +1523,7 @@ const closeMobileToc = () => {
   box-shadow:
     0 4px 20px rgba(26, 136, 255, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 .back-link:hover {
   transform: translateY(-3px);
@@ -1602,7 +1602,7 @@ const closeMobileToc = () => {
     text-align: center;
   }
 }
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .header-title {
     font-size: 1.875rem;
   }

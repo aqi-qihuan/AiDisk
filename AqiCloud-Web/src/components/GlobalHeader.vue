@@ -351,14 +351,14 @@ const getDefaultAvatar = (userId?: number): string => {
   align-items: center;
   gap: 12px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   padding: 4px;
 }
 
 .logo {
   width: 44px;
   height: 44px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   filter: drop-shadow(0 2px 4px rgba(26, 136, 255, 0.1));
 }
 
@@ -398,7 +398,7 @@ const getDefaultAvatar = (userId?: number): string => {
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   position: relative;
   overflow: hidden;
   white-space: nowrap;
@@ -471,7 +471,7 @@ const getDefaultAvatar = (userId?: number): string => {
   padding: 6px 14px 6px 6px;
   border-radius: 24px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   background: rgba(255, 255, 255, 0.06);
   border: 1.5px solid rgba(26, 136, 255, 0.2);
   backdrop-filter: blur(10px);
@@ -491,7 +491,7 @@ const getDefaultAvatar = (userId?: number): string => {
   background:
     linear-gradient(#1a1a24, #1a1a24) padding-box,
     linear-gradient(135deg, #1a88ff 0%, #1a88ff 100%) border-box;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -568,7 +568,7 @@ const getDefaultAvatar = (userId?: number): string => {
   border-radius: 12px;
   color: #1a88ff;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   margin-left: 12px;
   position: relative;
   overflow: hidden;
@@ -605,7 +605,7 @@ const getDefaultAvatar = (userId?: number): string => {
 .mobile-menu-btn svg {
   position: relative;
   z-index: 1;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 0.3s var(--motion-ease-in-out);
 }
 
 .mobile-menu-btn:hover svg {
@@ -656,7 +656,7 @@ const getDefaultAvatar = (userId?: number): string => {
   border-radius: 12px;
   text-align: left;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   margin-bottom: 6px;
   position: relative;
   overflow: hidden;
@@ -712,7 +712,7 @@ const getDefaultAvatar = (userId?: number): string => {
 /* Slide down animation */
 .slide-down-enter-active,
 .slide-down-leave-active {
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.35s var(--motion-ease-in-out);
 }
 
 .slide-down-enter-from,
@@ -722,7 +722,7 @@ const getDefaultAvatar = (userId?: number): string => {
 }
 
 /* ==================== Responsive ==================== */
-@media (max-width: 1200px) {
+@media (max-width: 1280px) {
   .header-left {
     gap: 32px;
   }
@@ -798,7 +798,7 @@ const getDefaultAvatar = (userId?: number): string => {
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 640px) {
   .global-header {
     padding: 10px 16px;
     height: 60px;

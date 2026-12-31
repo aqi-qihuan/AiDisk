@@ -694,7 +694,7 @@ const startGeneration = async () => {
   background: rgba(20, 22, 40, 0.5);
   border-radius: 16px;
   border: 1px solid rgba(26, 136, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 
 .feature-item:hover {
@@ -916,7 +916,7 @@ const startGeneration = async () => {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   box-shadow: 0 4px 12px rgba(26, 136, 255, 0.3);
 }
 
@@ -1002,7 +1002,7 @@ const startGeneration = async () => {
   font-size: 16px;
   font-weight: 600;
   cursor: not-allowed;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 
 .generate-btn:not(.disabled) {

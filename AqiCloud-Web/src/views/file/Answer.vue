@@ -530,9 +530,8 @@ export default defineComponent({
 
     onMounted(() => {
       scrollToBottom();
-      // 登录后自动发送游客暂存的问题
+      // 接收首页/游客暂存的问题：已登录自动发送，未登录弹出登录引导
       if (
-        userStore.token &&
         userStore.pendingGuestMessage &&
         userStore.pendingGuestPath === route.path
       ) {
@@ -586,7 +585,7 @@ export default defineComponent({
   display: flex;
   gap: var(--ds-spacing-3);
   max-width: 75%;
-  animation: fadeInUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.4s var(--motion-ease-in-out);
 }
 
 .message-item.user-message {
@@ -698,7 +697,7 @@ export default defineComponent({
   backdrop-filter: blur(24px);
   border-radius: 24px;
   padding: var(--ds-spacing-8);
-  max-width: 480px;
+  max-width: 640px;
   width: 100%;
   border: 1px solid rgba(26, 136, 255, 0.2);
   box-shadow:
@@ -801,7 +800,7 @@ export default defineComponent({
   border-radius: 16px;
   border: 1px solid rgba(26, 136, 255, 0.1);
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
 }
 
 .suggestion-card:hover {
@@ -927,14 +926,14 @@ export default defineComponent({
 
 .input-wrapper {
   position: relative;
-  max-width: 900px;
+  max-width: 1024px;
   margin: 0 auto;
   background: rgba(20, 22, 40, 0.7);
   border-radius: 20px;
   border: 1px solid rgba(26, 136, 255, 0.15);
   padding: var(--ds-spacing-4) var(--ds-spacing-16) var(--ds-spacing-4)
     var(--ds-spacing-5);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   display: flex;
   flex-direction: column;
   gap: var(--ds-spacing-3);
@@ -1022,7 +1021,7 @@ export default defineComponent({
   border-radius: 12px;
   background: rgba(30, 32, 55, 0.8);
   border: 1px solid rgba(26, 136, 255, 0.1);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s var(--motion-ease-in-out);
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
@@ -1597,7 +1596,7 @@ export default defineComponent({
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .answer-container {
     height: calc(100vh - 52px);
   }

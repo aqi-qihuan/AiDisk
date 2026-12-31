@@ -136,7 +136,7 @@ onUnmounted(() => {
   min-width: 160px;
   box-shadow: var(--shadow-xl, 0 10px 40px rgba(0, 0, 0, 0.15));
   z-index: var(--z-index-dropdown, 2000);
-  animation: fadeIn 0.2s var(--ease-out, cubic-bezier(0.4, 0, 0.2, 1));
+  animation: fadeIn 0.2s var(--ease-out, var(--motion-ease-in-out));
   border: 1px solid var(--color-border, #e2e8f0);
 }
 
