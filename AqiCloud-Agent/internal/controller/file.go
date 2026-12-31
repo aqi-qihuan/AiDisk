@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
 
 	"github.com/aqi/AqiCloud-Agent/internal/model"
 	"github.com/aqi/AqiCloud-Agent/internal/service"
@@ -192,7 +193,11 @@ func (c *FileController) moveBatch(ctx *gin.Context) {
 	}
 	req.AccountID = accountID.(int64)
 	if err := c.svc.BatchMove(ctx.Request.Context(), &req); err != nil {
-		ctx.JSON(http.StatusOK, model.Error("移动失败", 500))
+		msg := "移动失败"
+		if strings.Contains(err.Error(), "不存在") || strings.Contains(err.Error(), "无权访问") {
+			msg = err.Error()
+		}
+		ctx.JSON(http.StatusOK, model.Error(msg, model.CodeFileNotFound))
 		return
 	}
 	ctx.JSON(http.StatusOK, model.Success(nil))
@@ -217,7 +222,11 @@ func (c *FileController) delBatch(ctx *gin.Context) {
 	}
 	req.AccountID = accountID.(int64)
 	if err := c.svc.BatchDelete(ctx.Request.Context(), &req); err != nil {
-		ctx.JSON(http.StatusOK, model.Error("删除失败", 500))
+		msg := "删除失败"
+		if strings.Contains(err.Error(), "不存在") || strings.Contains(err.Error(), "无权访问") {
+			msg = err.Error()
+		}
+		ctx.JSON(http.StatusOK, model.Error(msg, model.CodeFileNotFound))
 		return
 	}
 	ctx.JSON(http.StatusOK, model.Success(nil))
@@ -444,8 +453,9 @@ func (c *FileController) download(ctx *gin.Context) {
 		return
 	}
 	fileID, _ := strconv.ParseInt(fileIDStr, 10, 64)
+	accountID := accountIDFromCtx(ctx)
 
-	reader, fileName, size, err := c.svc.DownloadFile(ctx.Request.Context(), fileID)
+	reader, fileName, size, err := c.svc.DownloadFile(ctx.Request.Context(), fileID, accountID)
 	if err != nil {
 		ctx.JSON(http.StatusOK, model.Error(err.Error(), model.CodeFileNotFound))
 		return
@@ -471,8 +481,9 @@ func (c *FileController) preview(ctx *gin.Context) {
 		return
 	}
 	fileID, _ := strconv.ParseInt(fileIDStr, 10, 64)
+	accountID := accountIDFromCtx(ctx)
 
-	reader, fileName, size, mimeType, err := c.svc.PreviewFile(ctx.Request.Context(), fileID)
+	reader, fileName, size, mimeType, err := c.svc.PreviewFile(ctx.Request.Context(), fileID, accountID)
 	if err != nil {
 		ctx.JSON(http.StatusOK, model.Error(err.Error(), model.CodeFileNotFound))
 		return

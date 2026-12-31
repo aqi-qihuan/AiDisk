@@ -20,6 +20,9 @@ func NewChunkService() *ChunkService { return &ChunkService{} }
 
 func (s *ChunkService) InitChunkTask(ctx context.Context, req *model.FileChunkInitTaskReq) (*model.FileChunkDTO, error) {
 	db := config.GetDB()
+	if err := util.ValidateFileName(req.FileName); err != nil {
+		return nil, err
+	}
 
 	totalSize := int64(req.TotalSize)
 	chunkSize := int64(req.ChunkSize)

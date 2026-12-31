@@ -34,6 +34,9 @@ func (s *FileService) ListFiles(ctx context.Context, accountID, parentID int64) 
 
 func (s *FileService) CreateFolder(ctx context.Context, req *model.FolderCreateReq) error {
 	db := config.GetDB()
+	if err := util.ValidateFileName(req.FolderName); err != nil {
+		return err
+	}
 
 	var parent model.AccountFile
 	if req.ParentID != 0 {
@@ -66,6 +69,9 @@ func (s *FileService) CreateFolder(ctx context.Context, req *model.FolderCreateR
 
 func (s *FileService) RenameFile(ctx context.Context, req *model.FileUpdateReq) error {
 	db := config.GetDB()
+	if err := util.ValidateFileName(req.NewFileName); err != nil {
+		return err
+	}
 	var file model.AccountFile
 	if err := db.WithContext(ctx).Where("id = ? AND account_id = ? AND del = 0", req.FileID, req.AccountID).First(&file).Error; err != nil {
 		return fmt.Errorf("文件不存在")
@@ -119,6 +125,9 @@ func (s *FileService) GetFolderTree(ctx context.Context, accountID int64) ([]*mo
 
 func (s *FileService) UploadFile(ctx context.Context, accountID, parentID int64, fileName string, fileSize int64, file io.Reader) error {
 	db := config.GetDB()
+	if err := util.ValidateFileName(fileName); err != nil {
+		return err
+	}
 
 	var storage model.Storage
 	if err := db.WithContext(ctx).Where("account_id = ?", accountID).First(&storage).Error; err != nil {
@@ -176,6 +185,23 @@ func (s *FileService) UploadFile(ctx context.Context, accountID, parentID int64,
 
 func (s *FileService) BatchMove(ctx context.Context, req *model.FileBatchReq) error {
 	db := config.GetDB()
+	var matched int64
+	if err := db.WithContext(ctx).Model(&model.AccountFile{}).
+		Where("id IN ? AND account_id = ? AND del = 0", req.FileIDs, req.AccountID).
+		Count(&matched).Error; err != nil {
+		return err
+	}
+	if matched == 0 {
+		return fmt.Errorf("文件不存在或无权访问")
+	}
+	if req.TargetParentID != 0 {
+		var parent model.AccountFile
+		if err := db.WithContext(ctx).
+			Where("id = ? AND account_id = ? AND is_dir = 1 AND del = 0", req.TargetParentID, req.AccountID).
+			First(&parent).Error; err != nil {
+			return fmt.Errorf("目标文件夹不存在或无权访问")
+		}
+	}
 	return db.WithContext(ctx).Model(&model.AccountFile{}).
 		Where("id IN ? AND account_id = ? AND del = 0", req.FileIDs, req.AccountID).
 		Update("parent_id", req.TargetParentID).Error
@@ -186,6 +212,17 @@ func (s *FileService) BatchCopy(ctx context.Context, req *model.FileBatchReq) er
 
 	var files []model.AccountFile
 	db.WithContext(ctx).Where("id IN ? AND account_id = ? AND del = 0", req.FileIDs, req.AccountID).Find(&files)
+	if len(files) == 0 {
+		return fmt.Errorf("文件不存在或无权访问")
+	}
+	if req.TargetParentID != 0 {
+		var parent model.AccountFile
+		if err := db.WithContext(ctx).
+			Where("id = ? AND account_id = ? AND is_dir = 1 AND del = 0", req.TargetParentID, req.AccountID).
+			First(&parent).Error; err != nil {
+			return fmt.Errorf("目标文件夹不存在或无权访问")
+		}
+	}
 
 	var totalSize int64
 	for _, f := range files {
@@ -243,10 +280,13 @@ func (s *FileService) BatchDelete(ctx context.Context, req *model.FileDelReq) er
 	// 获取待删除的文件记录
 	var files []model.AccountFile
 	db.WithContext(ctx).Where("id IN ? AND account_id = ? AND del = 0", req.FileIDs, req.AccountID).Find(&files)
+	if len(files) == 0 {
+		return fmt.Errorf("文件不存在或无权访问")
+	}
 
 	// 递归获取所有文件（包括文件夹内的文件）
 	allFiles := make([]model.AccountFile, 0, len(files))
-	s.collectAllFiles(ctx, files, &allFiles)
+	s.collectAllFiles(ctx, req.AccountID, files, &allFiles)
 
 	// 计算总文件大小（只统计文件，不统计文件夹）
 	var totalSize int64
@@ -278,16 +318,16 @@ func (s *FileService) BatchDelete(ctx context.Context, req *model.FileDelReq) er
 		}).Error
 }
 
-// collectAllFiles 递归收集所有文件（包括文件夹内的子文件）
-func (s *FileService) collectAllFiles(ctx context.Context, input []model.AccountFile, result *[]model.AccountFile) {
+// collectAllFiles 递归收集所有文件（包括文件夹内的子文件），按账号隔离
+func (s *FileService) collectAllFiles(ctx context.Context, accountID int64, input []model.AccountFile, result *[]model.AccountFile) {
 	db := config.GetDB()
 	for _, f := range input {
 		*result = append(*result, f)
 		if f.IsDir == 1 {
 			var children []model.AccountFile
-			db.WithContext(ctx).Where("parent_id = ? AND del = 0", f.ID).Find(&children)
+			db.WithContext(ctx).Where("parent_id = ? AND account_id = ? AND del = 0", f.ID, accountID).Find(&children)
 			if len(children) > 0 {
-				s.collectAllFiles(ctx, children, result)
+				s.collectAllFiles(ctx, accountID, children, result)
 			}
 		}
 	}
@@ -295,6 +335,9 @@ func (s *FileService) collectAllFiles(ctx context.Context, input []model.Account
 
 func (s *FileService) SecondUpload(ctx context.Context, req *model.FileSecondUploadReq) (bool, error) {
 	db := config.GetDB()
+	if err := util.ValidateFileName(req.FileName); err != nil {
+		return false, err
+	}
 
 	var existing model.File
 	err := db.WithContext(ctx).Where("identifier = ? AND del = 0", req.Identifier).First(&existing).Error
@@ -379,10 +422,10 @@ func (s *FileService) BatchDownloadURL(ctx context.Context, req *model.FileDownl
 	return results, nil
 }
 
-func (s *FileService) DownloadFile(ctx context.Context, fileID int64) (io.ReadCloser, string, int64, error) {
+func (s *FileService) DownloadFile(ctx context.Context, fileID int64, accountID int64) (io.ReadCloser, string, int64, error) {
 	db := config.GetDB()
 	var af model.AccountFile
-	if err := db.WithContext(ctx).Where("id = ? AND del = 0 AND is_dir = 0", fileID).First(&af).Error; err != nil {
+	if err := db.WithContext(ctx).Where("id = ? AND account_id = ? AND del = 0 AND is_dir = 0", fileID, accountID).First(&af).Error; err != nil {
 		return nil, "", 0, fmt.Errorf("文件不存在")
 	}
 
@@ -400,10 +443,10 @@ func (s *FileService) DownloadFile(ctx context.Context, fileID int64) (io.ReadCl
 }
 
 // PreviewFile 获取文件预览信息（流 + 文件名 + 大小 + MIME类型）
-func (s *FileService) PreviewFile(ctx context.Context, fileID int64) (io.ReadCloser, string, int64, string, error) {
+func (s *FileService) PreviewFile(ctx context.Context, fileID int64, accountID int64) (io.ReadCloser, string, int64, string, error) {
 	db := config.GetDB()
 	var af model.AccountFile
-	if err := db.WithContext(ctx).Where("id = ? AND del = 0 AND is_dir = 0", fileID).First(&af).Error; err != nil {
+	if err := db.WithContext(ctx).Where("id = ? AND account_id = ? AND del = 0 AND is_dir = 0", fileID, accountID).First(&af).Error; err != nil {
 		return nil, "", 0, "", fmt.Errorf("文件不存在")
 	}
 

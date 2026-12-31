@@ -107,6 +107,10 @@ func (c *ChatSessionController) save(ctx *gin.Context) {
 		ctx.JSON(http.StatusOK, model.Error("消息格式错误", model.CodeParamError))
 		return
 	}
+	if _, ok := probe.([]any); !ok {
+		ctx.JSON(http.StatusOK, model.Error("消息格式错误：messages 必须是数组", model.CodeParamError))
+		return
+	}
 	db := config.GetDB()
 	now := time.Now()
 

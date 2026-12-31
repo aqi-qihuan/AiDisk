@@ -3,6 +3,7 @@ package util
 import (
 	"crypto/md5"
 	"encoding/hex"
+	"errors"
 	"strings"
 )
 
@@ -40,12 +41,42 @@ var imageExts = map[string]bool{
 }
 
 var extToMIME = map[string]string{
-	"jpg":  "image/jpeg", "jpeg": "image/jpeg", "png": "image/png",
-	"gif":  "image/gif",  "bmp":  "image/bmp",  "tiff": "image/tiff",
-	"svg":  "image/svg+xml", "ico": "image/x-icon", "webp": "image/webp",
-	"heic": "image/heic", "pdf":  "application/pdf",
-	"mp4":  "video/mp4", "webm": "video/webm", "avi": "video/x-msvideo",
-	"mp3":  "audio/mpeg", "wav":  "audio/wav", "ogg": "audio/ogg",
+	"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png",
+	"gif": "image/gif", "bmp": "image/bmp", "tiff": "image/tiff",
+	"svg": "image/svg+xml", "ico": "image/x-icon", "webp": "image/webp",
+	"heic": "image/heic", "pdf": "application/pdf",
+	"mp4": "video/mp4", "webm": "video/webm", "avi": "video/x-msvideo",
+	"mp3": "audio/mpeg", "wav": "audio/wav", "ogg": "audio/ogg",
+	"m4a": "audio/mp4", "flac": "audio/flac",
+	"txt": "text/plain; charset=utf-8", "md": "text/markdown; charset=utf-8",
+	"csv": "text/csv; charset=utf-8", "json": "application/json",
+	"xml": "application/xml", "html": "text/html; charset=utf-8",
+	"htm": "text/html; charset=utf-8", "css": "text/css; charset=utf-8",
+	"js": "application/javascript", "doc": "application/msword",
+	"docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+	"xls":  "application/vnd.ms-excel",
+	"xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+	"ppt":  "application/vnd.ms-powerpoint",
+	"pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+	"zip":  "application/zip", "gz": "application/gzip", "rar": "application/vnd.rar",
+	"7z": "application/x-7z-compressed",
+}
+
+// ValidateFileName 校验用户输入的文件名/文件夹名，拒绝空名、路径分隔符与穿越片段
+func ValidateFileName(name string) error {
+	if strings.TrimSpace(name) == "" {
+		return errors.New("文件名不能为空")
+	}
+	if name == "." || name == ".." {
+		return errors.New("文件名不合法")
+	}
+	if strings.ContainsAny(name, "/\\\x00") {
+		return errors.New("文件名不能包含路径分隔符")
+	}
+	if len(name) > 255 {
+		return errors.New("文件名过长")
+	}
+	return nil
 }
 
 func GetMIMEType(suffix string) string {
