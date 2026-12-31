@@ -15,12 +15,13 @@
             <span>{{ t("app.aiPowered") }} · {{ t("app.name") }}</span>
           </div>
           <h1 class="title">
-            <span class="title-gold">驾驭云端</span>
-            <span class="title-highlight">智驭未来</span>
+            <span class="title-gold">星渊</span>
+            <span class="title-highlight">深空藏馆</span>
           </h1>
           <p class="subtitle">
             {{ t("home.hero.subtitle") }}
           </p>
+          <p class="hero-slogan">{{ t("home.hero.slogan") }}</p>
         </div>
 
         <div class="hero-prompt">
@@ -256,7 +257,7 @@
               <svg class="logo-icon" width="36" height="36">
                 <use href="#icon-cloud-ai"></use>
               </svg>
-              <span class="logo-text">AI Pan</span>
+              <span class="logo-text">星渊</span>
             </div>
             <p class="footer-slogan">{{ t("home.footer.slogan") }}</p>
           </div>
@@ -1365,6 +1366,13 @@ const goToLogin = () => {
 
 .hero-text {
   animation: fadeIn 0.5s var(--motion-ease-out, var(--motion-ease-out));
+}
+
+.hero-slogan {
+  margin-top: 12px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #71717A;
 }
 
 .hero-prompt {

@@ -3,7 +3,7 @@
     <!-- Left Section: Logo & Navigation -->
     <div class="header-left">
       <div class="logo-section">
-        <img src="@/assets/logo.svg" alt="小七云盘 Logo" class="logo" />
+        <img src="@/assets/logo.svg" alt="星渊 Logo" class="logo" />
         <h1 class="site-title">{{ t("app.name") }}</h1>
       </div>
 

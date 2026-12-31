@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "AqiCloudドライブ",
+    "name": "星淵",
     "slogan": "スマートクラウド、手のひらに",
     "aiPowered": "AI搭載"
   },
@@ -9,7 +9,8 @@
       "title": "スマートクラウド",
       "subtitle": "AIでファイル管理をもっとスマートに、もっと効率的に",
       "cta": "今すぐ体験",
-      "learnMore": "詳しく見る"
+      "learnMore": "詳しく見る",
+      "slogan": "星はやがて消えても、あなたの大切なものは決して落ちない。"
     },
     "features": {
       "title": "AIでファイル管理がもっとスマートに",
@@ -50,7 +51,7 @@
       "terms": "利用規約",
       "privacy": "プライバシーポリシー",
       "contact": "お問い合わせ",
-      "copyright": "© 2026 AI Pan. All rights reserved."
+      "copyright": "© 2026 Stellar Abyss. All rights reserved."
     }
   },
   "login": {
@@ -310,7 +311,7 @@
     "privacyPolicy": "プライバシーポリシー",
     "helpCenter": "ヘルプセンター",
     "feedback": "フィードバック",
-    "copyright": "©2024 AqiCloudドライブ All rights reserved",
+    "copyright": "©2024 星淵 All rights reserved",
     "saveToMyDrive": "マイドライブに保存",
     "invalidShareId": "無効な共有IDです",
     "visitShareFailed": "共有へのアクセスに失敗しました",
@@ -380,9 +381,9 @@
   "page": {
     "about": {
       "title": "会社概要",
-      "subtitle": "AqiCloudスマートファイル管理システムについて",
+      "subtitle": "星淵スマートファイル管理システムについて",
       "projectTitle": "プロジェクト紹介",
-      "projectDesc": "AqiCloudはMinIOオブジェクトストレージで構築されたモダンなクラウドストレージソリューションで、安全で効率的なファイル管理サービスを提供します。",
+      "projectDesc": "星淵はMinIOオブジェクトストレージで構築されたモダンなクラウドストレージソリューションで、安全で効率的なファイル管理サービスを提供します。",
       "highlightsTitle": "製品の特徴",
       "highlightCloud": "クラウドストレージ",
       "highlightCloudDesc": "10GB無料容量",
@@ -426,7 +427,7 @@
       "email": "support'{'@'}'aipan.com",
       "website": "www.aipan.com",
       "location": "中国・広州",
-      "copyright": "{year} AqiCloud. All rights reserved.",
+      "copyright": "{year} 星淵. All rights reserved.",
       "techStack": "Vue 3 + TypeScriptで❤️を込めて作成"
     },
     "terms": {
@@ -445,7 +446,7 @@
         "お問い合わせ"
       ],
       "section1Title": "サービスの説明",
-      "section1P1": "AI Pan（以下「本プラットフォーム」）は、AI技術を活用したスマートクラウドストレージサービスです。本プラットフォームをご利用いただくことで、ファイルストレージ、スマートQ&A、ドキュメント分析、AIチャットなどのサービスをご利用いただけます。",
+      "section1P1": "星淵（以下「本プラットフォーム」）は、AI技術を活用したスマートクラウドストレージサービスです。本プラットフォームをご利用いただくことで、ファイルストレージ、スマートQ&A、ドキュメント分析、AIチャットなどのサービスをご利用いただけます。",
       "section1P2": "本プラットフォームをご利用いただくことで、本利用規約に同意したものとみなされます。同意できない場合は、本プラットフォームをご利用にならないでください。",
       "section2Title": "ユーザーアカウント",
       "section2P1": "2.1 本プラットフォームの全機能を利用するには、アカウントの登録が必要です。登録時には、真実かつ正確な個人情報を提供してください。",
@@ -507,7 +508,7 @@
         "お問い合わせ"
       ],
       "section1Title": "はじめに",
-      "section1P1": "AI Pan（以下「本プラットフォーム」）は、お客様のプライバシー保護を重視しています。本プライバシーポリシーは、お客様の個人情報の収集、利用、保存、保護の方法について説明します。",
+      "section1P1": "星淵（以下「本プラットフォーム」）は、お客様のプライバシー保護を重視しています。本プライバシーポリシーは、お客様の個人情報の収集、利用、保存、保護の方法について説明します。",
       "section1P2": "本プラットフォームをご利用いただくことで、本プライバシーポリシーに記載された方法に同意したものとみなされます。本ポリシーをよくお読みください。",
       "section2Title": "情報の収集",
       "section2Intro": "2.1 収集する情報の種類：",

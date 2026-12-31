@@ -33,7 +33,7 @@
           {{ t("page.about.title") }}
         </div>
         <h1 class="hero-title">
-          <span class="gold-gradient">关于小七云盘</span>
+          <span class="gold-gradient">关于星渊</span>
         </h1>
         <p class="hero-subtitle">{{ t("page.about.subtitle") }}</p>
       </div>

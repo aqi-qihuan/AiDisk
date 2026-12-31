@@ -27,7 +27,7 @@
               />
             </svg>
           </div>
-          <span class="auth-brand">小七云盘</span>
+          <span class="auth-brand">星渊</span>
         </div>
 
         <!-- 表单内容 -->
