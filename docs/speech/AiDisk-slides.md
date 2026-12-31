@@ -299,7 +299,7 @@ style: |
 
 <!-- _class: lead -->
 
-# <span style="color:#D97706">AiDisk</span>
+# <span style="color:#D97706">暗冕</span>
 
 <span style="color:#fbbf24;font-size:30px;letter-spacing:8px;text-shadow:0 2px 4px #000000aa">全栈 AI 云盘系统</span>
 <span style="color:#7a6a4a;font-size:18px;letter-spacing:4px">— 30 分钟技术分享 —</span>
@@ -328,7 +328,7 @@ style: |
 | | 章节 | 时长 |
 |:-:|-------|-------|
 | <span class="chap">I</span> | 开场 & 自我介绍 | 2 min |
-| <span class="chap">II</span> | 为什么做 AiDisk | 3 min |
+| <span class="chap">II</span> | 为什么做暗冕 | 3 min |
 | <span class="chap">III</span> | 技术架构概览 | 5 min |
 | <span class="chap">IV</span> | **现场 Demo** | 7 min |
 | <span class="chap">V</span> | 深入技术亮点（含 Eino） | 7 min |
@@ -503,7 +503,7 @@ style: |
 
 <span style="color:#d8c8a8;font-size:22px;letter-spacing:2px">
 
-**AiDisk = Eino 在生产环境的完整实践案例**
+**暗冕 = Eino 在生产环境的完整实践案例**
 <br>
 <span style="color:#D97706">非 demo · 非 example · 真实上线 · 真实用户</span>
 
@@ -524,7 +524,7 @@ style: |
 
 <br>
 
-| 层 | Eino 接口 | AiDisk 里的实现 |
+| 层 | Eino 接口 | 暗冕里的实现 |
 |:-:|-----------|-------------------|
 | <span class="chap">I</span> | **ChatModel** | 多 LLM 后端切换 · Ollama ↔ DashScope · 运行时切换 · 无需重启 |
 | <span class="chap">II</span> | **Agent** | 三个独立 Agent · Chat / Doc / Pan · 各自系统提示词 + 工具集 |
@@ -599,7 +599,7 @@ README 包含：完整安装步骤 · API 文档 · 配置说明 · 贡献指南
 
 <span style="color:#c8b896;font-size:24px;text-align:left;display:block;margin:0 auto;width:80%">
 
-**AiDisk = 一个网盘 + 一套 AI 能力 + 一套完整工程实践**
+**暗冕 = 一个网盘 + 一套 AI 能力 + 一套完整工程实践**
 
 - 集成字节 **Eino** 框架的生产级项目（非 demo）
 - 代码开源 · 线上可访问 · 踩坑记录在注释里
