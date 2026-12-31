@@ -2,7 +2,7 @@
 
 > 项目：AiDisk（开源 AI 云盘系统）
 > GitHub：https://github.com/aqi-qihuan/AiDisk
-> 线上 Demo：https://pan.aqi125.cn
+> 线上 Demo：https://am.aqi125.cn
 
 ---
 
@@ -85,7 +85,7 @@ Eino 的四大核心接口（ChatModel / Agent / Callback / Stream）在 AiDisk 
 如果你正在用 Eino 做 AI 应用，欢迎参考 AiDisk 的代码，生产环境踩的坑我都写在了代码注释里。
 
 - **GitHub**：https://github.com/aqi-qihuan/AiDisk
-- **线上 Demo**：https://pan.aqi125.cn
+- **线上 Demo**：https://am.aqi125.cn
 - **Eino 框架**：https://github.com/cloudwego/eino
 
 ---

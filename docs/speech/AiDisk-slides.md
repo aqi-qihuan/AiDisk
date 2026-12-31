@@ -317,7 +317,7 @@ style: |
 </div>
 
 <span style="color:#D97706;font-size:13px;letter-spacing:1px">github.com/aqi-qihuan/AiDisk</span>
-<span style="color:#fbbf24;font-size:13px;letter-spacing:1px">pan.aqi125.cn</span>
+<span style="color:#fbbf24;font-size:13px;letter-spacing:1px">am.aqi125.cn</span>
 
 ---
 
@@ -372,7 +372,7 @@ style: |
 ```
   ┌─────────────────────────────────────────┐
   │         AQICloud-Web (Vue 3)            │
-  │           pan.aqi125.cn                  │
+  │           am.aqi125.cn                  │
   └─────────┬──────────┬────────────────────┘
              ▼ JWT        ▼ JWT
   ┌──────────────┐  ┌──────────────────────────┐
@@ -415,14 +415,14 @@ style: |
 
 <br>
 
-<span style="color:#D97706;font-size:26px;letter-spacing:4px">pan.aqi125.cn</span>
+<span style="color:#D97706;font-size:26px;letter-spacing:4px">am.aqi125.cn</span>
 
 <span style="color:#7a6a4a;font-size:15px;letter-spacing:2px">打开浏览器，现场体验</span>
 
 <br>
 
 <div class="qr-frame">
-<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://pan.aqi125.cn" width="150" height="150" alt="QR"/>
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://am.aqi125.cn" width="150" height="150" alt="QR"/>
 </div>
 
 ---
@@ -516,7 +516,7 @@ style: |
 </div>
 
 <span style="color:#fbbf24;font-family:monospace;font-size:15px">github.com/aqi-qihuan/AiDisk</span>
-<span style="color:#D97706;font-family:monospace;font-size:15px">pan.aqi125.cn</span>
+<span style="color:#D97706;font-family:monospace;font-size:15px">am.aqi125.cn</span>
 
 ---
 
@@ -577,7 +577,7 @@ README 包含：完整安装步骤 · API 文档 · 配置说明 · 贡献指南
 <br>
 
 <span style="color:#fbbf24;font-size:22px">▶ 线上 Demo</span>
-<span style="color:#c8b896;font-size:18px">pan.aqi125.cn · 扫码可体验注册/上传/AI聊天</span>
+<span style="color:#c8b896;font-size:18px">am.aqi125.cn · 扫码可体验注册/上传/AI聊天</span>
 
 <br>
 
@@ -614,7 +614,7 @@ README 包含：完整安装步骤 · API 文档 · 配置说明 · 贡献指南
 </div>
 
 <span style="color:#fbbf24;font-size:18px;letter-spacing:2px">github.com/aqi-qihuan/AiDisk</span>
-<span style="color:#D97706;font-size:18px;letter-spacing:2px">pan.aqi125.cn</span>
+<span style="color:#D97706;font-size:18px;letter-spacing:2px">am.aqi125.cn</span>
 
 <br>
 

@@ -167,7 +167,7 @@ docker ps --format '{{.Names}}\t{{.Status}}' | grep aqicloud
 curl -fsS http://localhost:9090/health
 curl -fsS http://localhost:8000/
 
-# 4. 功能回归（线上 https://pan.aqi125.cn）
+# 4. 功能回归（线上 https://am.aqi125.cn）
 #   □ 登录 → 文件列表
 #   □ 上传一个小文件 → 秒传/分块
 #   □ 分享链接 + 提取码

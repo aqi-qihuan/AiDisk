@@ -223,7 +223,7 @@ AiDisk 是 Eino 在生产环境的完整实践案例，四层接口（ChatModel 
 **如果你正在用 Eino 做 AI 应用，可以参考：**
 
 - **GitHub（完整代码）**：https://github.com/aqi-qihuan/AiDisk
-- **线上 Demo（可体验 AI 聊天和文档分析）**：https://pan.aqi125.cn
+- **线上 Demo（可体验 AI 聊天和文档分析）**：https://am.aqi125.cn
 - **Eino 官方仓库**：https://github.com/cloudwego/eino
 
 生产环境踩的坑我都写在了代码注释里，希望能帮大家少走点弯路。
