@@ -3,6 +3,8 @@ package service
 import (
 	"context"
 	"fmt"
+	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/aqi/AqiCloud-Agent/internal/config"
@@ -87,6 +89,11 @@ func (s *ChunkService) GetPresignedURL(ctx context.Context, identifier string, a
 	return getStoreEngine().PresignUploadPart(ctx, chunk.ObjectKey, chunk.UploadID, partNumber, 1*time.Hour)
 }
 
+// chunkFileExt 提取文件名后缀（不含点），与上传接口保持一致
+func chunkFileExt(name string) string {
+	return strings.TrimPrefix(filepath.Ext(name), ".")
+}
+
 func (s *ChunkService) MergeChunks(ctx context.Context, req *model.FileChunkMergeReq) error {
 	db := config.GetDB()
 	var chunk model.FileChunk
@@ -146,12 +153,7 @@ func (s *ChunkService) MergeChunks(ctx context.Context, req *model.FileChunkMerg
 
 	// 创建文件记录（同目录同名自动重命名）
 	fileID := util.NextID()
-	ext := ""
-	if dot := chunk.FileName; dot != "" {
-		if idx := len(dot) - 1; idx > 0 && dot[idx] == '.' {
-			ext = dot[idx+1:]
-		}
-	}
+	ext := chunkFileExt(chunk.FileName)
 	uniqueName := NewFileService().uniqueFileName(ctx, chunk.AccountID, req.ParentID, chunk.FileName)
 	fileRecord := model.File{
 		ID:          fileID,
