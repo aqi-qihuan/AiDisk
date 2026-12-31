@@ -273,6 +273,13 @@ body .privacy-page .glass-section:nth-child(n) {
   box-shadow: none;
 }
 
+/* 防御性修正：列表勾选图标始终左对齐 */
+body .terms-page .check-icon,
+body .privacy-page .check-icon {
+  margin-left: 0;
+  flex-shrink: 0;
+}
+
 body .terms-page .section-header,
 body .privacy-page .section-header {
   display: flex;

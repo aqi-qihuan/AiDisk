@@ -227,8 +227,8 @@ const handleLanguageChange = (langValue: Locale) => {
   font-size: 14px;
 }
 
-.check-icon {
-  color: #a0daf7;
+.lang-item-hok .check-icon {
+  color: #1a88ff;
   margin-left: auto;
 }
 </style>
