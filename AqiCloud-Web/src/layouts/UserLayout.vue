@@ -27,7 +27,7 @@
               />
             </svg>
           </div>
-          <span class="auth-brand">星渊</span>
+          <span class="auth-brand">暗冕</span>
         </div>
 
         <!-- 表单内容 -->

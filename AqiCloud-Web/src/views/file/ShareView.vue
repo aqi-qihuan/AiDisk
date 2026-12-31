@@ -207,7 +207,7 @@
         <span class="divider">|</span>
         <a href="#" target="_blank" class="footer-link">问题反馈</a>
       </div>
-      <div class="copyright">©2024 星渊 版权所有</div>
+      <div class="copyright">©2024 暗冕 版权所有</div>
     </div>
 
     <!-- 保存对话框 -->

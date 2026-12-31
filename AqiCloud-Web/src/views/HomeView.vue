@@ -15,8 +15,8 @@
             <span>{{ t("app.aiPowered") }} · {{ t("app.name") }}</span>
           </div>
           <h1 class="title">
-            <span class="title-gold">星渊</span>
-            <span class="title-highlight">深空藏馆</span>
+            <span class="title-gold">暗冕</span>
+            <span class="title-highlight">暗面加冕</span>
           </h1>
           <p class="subtitle">
             {{ t("home.hero.subtitle") }}
@@ -257,7 +257,7 @@
               <svg class="logo-icon" width="36" height="36">
                 <use href="#icon-cloud-ai"></use>
               </svg>
-              <span class="logo-text">星渊</span>
+              <span class="logo-text">暗冕</span>
             </div>
             <p class="footer-slogan">{{ t("home.footer.slogan") }}</p>
           </div>

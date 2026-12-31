@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Stellar Abyss",
+    "name": "Dark Crown",
     "slogan": "Smart Cloud Storage at Your Fingertips",
     "aiPowered": "AI Powered"
   },
@@ -10,7 +10,7 @@
       "subtitle": "Let AI manage your files, smarter and more efficient",
       "cta": "Get Started",
       "learnMore": "Learn More",
-      "slogan": "The stars will fade; what you hold will never fall."
+      "slogan": "No need to shine. I crown myself in the dark."
     },
     "features": {
       "title": "AI Makes File Management Smarter",
@@ -51,7 +51,7 @@
       "terms": "Terms of Use",
       "privacy": "Privacy Policy",
       "contact": "Contact Us",
-      "copyright": "© 2026 Stellar Abyss. All rights reserved."
+      "copyright": "© 2026 Dark Crown. All rights reserved."
     }
   },
   "login": {
@@ -125,7 +125,7 @@
     "chatAssistantTitle": "AI Assistant",
     "chatAssistantSubtitle": "How can I help you?",
     "newChat": "New Chat",
-    "chatWelcomeDesc": "I can help you answer questions, provide suggestions, summarize content, and more",
+    "chatWelcomeDesc": "Things just got interesting. The half of the universe hidden under your black hood is now yours to keep.",
     "summarizeWork": "Please help me summarize today's work",
     "improveEfficiency": "How to improve work efficiency?",
     "giveAdvice": "Give me some advice",
@@ -311,7 +311,7 @@
     "privacyPolicy": "Privacy Policy",
     "helpCenter": "Help Center",
     "feedback": "Feedback",
-    "copyright": "©2024 Stellar Abyss. All rights reserved",
+    "copyright": "©2024 Dark Crown. All rights reserved",
     "saveToMyDrive": "Save to My Drive",
     "invalidShareId": "Invalid share ID",
     "visitShareFailed": "Failed to visit share",
@@ -381,9 +381,9 @@
   "page": {
     "about": {
       "title": "About Us",
-      "subtitle": "Learn about Stellar Abyss Smart File Management System",
+      "subtitle": "Learn about Dark Crown Smart File Management System",
       "projectTitle": "Project Introduction",
-      "projectDesc": "Stellar Abyss is a modern cloud storage solution built on RustFS object storage, providing secure and efficient file management services.",
+      "projectDesc": "Dark Crown is a modern cloud storage solution built on RustFS object storage, providing secure and efficient file management services.",
       "highlightsTitle": "Highlights",
       "highlightCloud": "Cloud Storage",
       "highlightCloudDesc": "10GB Free Space",
@@ -427,7 +427,7 @@
       "email": "support'{'@'}'aipan.com",
       "website": "www.aipan.com",
       "location": "Guangzhou, China",
-      "copyright": "{year} Stellar Abyss. All rights reserved.",
+      "copyright": "{year} Dark Crown. All rights reserved.",
       "techStack": "Made with ❤️ using Vue 3 + TypeScript"
     },
     "terms": {
@@ -446,7 +446,7 @@
         "Contact Us"
       ],
       "section1Title": "Service Description",
-      "section1P1": "Stellar Abyss (hereinafter referred to as \"the Platform\") is an AI-powered cloud storage service. By using the Platform, you can enjoy file storage, AI Q&A, document analysis, and AI chat services.",
+      "section1P1": "Dark Crown (hereinafter referred to as \"the Platform\") is an AI-powered cloud storage service. By using the Platform, you can enjoy file storage, AI Q&A, document analysis, and AI chat services.",
       "section1P2": "By using the Platform, you agree to be bound by these Terms. If you do not agree, please do not use the Platform.",
       "section2Title": "User Account",
       "section2P1": "2.1 You need to register an account to access all features. You must provide true, accurate, and complete personal information.",
@@ -508,7 +508,7 @@
         "Contact Us"
       ],
       "section1Title": "Introduction",
-      "section1P1": "Stellar Abyss (hereinafter referred to as \"the Platform\") takes your privacy seriously. This Privacy Policy explains how we collect, use, store, and protect your personal information.",
+      "section1P1": "Dark Crown (hereinafter referred to as \"the Platform\") takes your privacy seriously. This Privacy Policy explains how we collect, use, store, and protect your personal information.",
       "section1P2": "By using the Platform, you agree to the practices described in this Privacy Policy. Please read it carefully.",
       "section2Title": "Information Collection",
       "section2Intro": "2.1 Types of information we collect:",
