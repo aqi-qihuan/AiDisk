@@ -191,6 +191,13 @@ import { useI18n } from "vue-i18n";
 import LoadingDots from "@/components/common/LoadingDots.vue";
 import { useLoginUserStore } from "@/store/user";
 import { getApiUrl, API_PATHS } from "@/config/api";
+import {
+  listChatSessions,
+  saveChatSession,
+  pinChatSession,
+  deleteChatSession,
+  type ChatSessionItem,
+} from "@/api/chatSession";
 import { ElMessageBox } from "element-plus";
 import { useRoute, useRouter } from "vue-router";
 import userAvatar from "@/assets/assistant-avatar.png";
@@ -280,7 +287,33 @@ export default defineComponent({
       }
     };
 
-    const loadSessions = () => {
+    const normalizeRemoteSession = (item: ChatSessionItem) => ({
+      id: item.id,
+      title: item.title || "新对话",
+      messages: Array.isArray(item.messages)
+        ? item.messages.map((m) => ({
+            isUser: !!m.isUser,
+            content: m.content || "",
+            timestamp: m.timestamp,
+          }))
+        : [],
+      updatedAt: item.updatedAt || Date.now(),
+      pinned: !!item.pinned,
+    });
+
+    const loadSessions = async () => {
+      if (userStore.token) {
+        try {
+          const resp = await listChatSessions();
+          if (resp && resp.code === 0 && Array.isArray(resp.data)) {
+            sessions.value = resp.data.map(normalizeRemoteSession);
+            persistSessions();
+            return;
+          }
+        } catch (e) {
+          console.error("Load chat sessions failed:", e);
+        }
+      }
       try {
         const raw = localStorage.getItem(SESSIONS_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
@@ -290,18 +323,15 @@ export default defineComponent({
       }
     };
 
-    const syncCurrentSession = () => {
-      if (!messages.value.length) return;
-      const now = Date.now();
+    const applyLocalSessionSync = (now: number) => {
       if (!currentSessionId.value) {
         currentSessionId.value = `s_${now}_${Math.random().toString(36).slice(2, 7)}`;
         sessions.value.unshift({
           id: currentSessionId.value,
           title:
-            (messages.value.find((m) => m.isUser)?.content || "新对话").slice(
-              0,
-              24,
-            ),
+            (
+              messages.value.find((m) => m.isUser)?.content || "新对话"
+            ).slice(0, 24),
           messages: [],
           updatedAt: now,
           pinned: false,
@@ -319,20 +349,79 @@ export default defineComponent({
       session.updatedAt = now;
     };
 
+    const syncCurrentSession = async () => {
+      if (!messages.value.length) return;
+      const now = Date.now();
+      const payloadMessages = messages.value.map((m) => ({
+        isUser: m.isUser,
+        content: m.content,
+        timestamp: m.timestamp,
+      }));
+      const title = (
+        messages.value.find((m) => m.isUser)?.content || "新对话"
+      )
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 24);
+
+      if (userStore.token) {
+        const savingId = currentSessionId.value;
+        const existing = savingId
+          ? sessions.value.find((s) => s.id === savingId)
+          : undefined;
+        try {
+          const resp = await saveChatSession({
+            id: savingId || undefined,
+            title: existing?.title || title,
+            messages: payloadMessages,
+            pinned: existing?.pinned ?? false,
+          });
+          if (resp && resp.code === 0 && resp.data && resp.data.id) {
+            const saved = normalizeRemoteSession(resp.data);
+            const savedId = saved.id;
+            if (!savingId) {
+              if (!currentSessionId.value) currentSessionId.value = savedId;
+              if (!sessions.value.some((s) => s.id === savedId)) {
+                sessions.value.unshift(saved);
+              }
+            } else {
+              const target = sessions.value.find((s) => s.id === savedId);
+              if (target) {
+                target.title = saved.title;
+                target.messages = payloadMessages;
+                target.updatedAt = saved.updatedAt;
+              }
+            }
+            persistSessions();
+            return;
+          }
+        } catch (e) {
+          console.error("Save chat session failed:", e);
+        }
+      }
+      applyLocalSessionSync(now);
+      persistSessions();
+    };
+
+    let suppressNextSessionSave = false;
     let sessionSaveTimer: number | undefined;
     watch(
       messages,
       () => {
+        if (suppressNextSessionSave) {
+          suppressNextSessionSave = false;
+          return;
+        }
         if (sessionSaveTimer) window.clearTimeout(sessionSaveTimer);
         sessionSaveTimer = window.setTimeout(() => {
-          syncCurrentSession();
-          persistSessions();
-        }, 300);
+          void syncCurrentSession();
+        }, 400);
       },
       { deep: true },
     );
 
     const newSession = () => {
+      suppressNextSessionSave = true;
       currentSessionId.value = "";
       messages.value = [];
       railOpen.value = false;
@@ -341,26 +430,57 @@ export default defineComponent({
     const selectSession = (id: string) => {
       const target = sessions.value.find((s) => s.id === id);
       if (!target) return;
+      suppressNextSessionSave = true;
       currentSessionId.value = target.id;
       messages.value = target.messages.map((m) => ({ ...m, isLoading: false }));
       railOpen.value = false;
       nextTick(() => scrollToBottom());
     };
 
-    const togglePin = (id: string) => {
+    const togglePin = async (id: string) => {
       const session = sessions.value.find((s) => s.id === id);
       if (!session) return;
-      session.pinned = !session.pinned;
+      const nextPinned = !session.pinned;
+      session.pinned = nextPinned;
       persistSessions();
+      if (userStore.token) {
+        try {
+          const resp = await pinChatSession(id, nextPinned);
+          if (!resp || resp.code !== 0) {
+            session.pinned = !nextPinned;
+            persistSessions();
+          }
+        } catch {
+          session.pinned = !nextPinned;
+          persistSessions();
+        }
+      }
     };
 
-    const deleteSession = (id: string) => {
+    const deleteSession = async (id: string) => {
+      const snapshot = sessions.value.map((s) => ({
+        ...s,
+        messages: s.messages.map((m) => ({ ...m })),
+      }));
       sessions.value = sessions.value.filter((s) => s.id !== id);
       if (currentSessionId.value === id) {
         currentSessionId.value = "";
+        suppressNextSessionSave = true;
         messages.value = [];
       }
       persistSessions();
+      if (userStore.token) {
+        try {
+          const resp = await deleteChatSession(id);
+          if (!resp || resp.code !== 0) {
+            sessions.value = snapshot;
+            persistSessions();
+          }
+        } catch {
+          sessions.value = snapshot;
+          persistSessions();
+        }
+      }
     };
 
     const handleViewportResize = () => {
@@ -524,7 +644,7 @@ export default defineComponent({
 
     onMounted(() => {
       scrollToBottom();
-      loadSessions();
+      void loadSessions();
       handleViewportResize();
       window.addEventListener("resize", handleViewportResize);
       // 接收首页/游客暂存的问题：已登录自动发送，未登录弹出登录引导

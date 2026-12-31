@@ -44,6 +44,7 @@ func AutoMigrate() {
 		&model.Share{},
 		&model.ShareFile{},
 		&model.FileChunk{},
+		&model.ChatSession{},
 	)
 	if err != nil {
 		log.Printf("⚠ 数据库自动迁移失败: %v", err)

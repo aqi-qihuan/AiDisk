@@ -108,6 +108,7 @@ func main() {
 	controller.NewShareController().Register(r.Group(""))
 	controller.NewRecycleController().Register(r.Group(""))
 	controller.NewChatController().Register(r.Group(""))
+	controller.NewChatSessionController().Register(r.Group(""))
 
 	// Add Swagger paths to public skip list
 	middleware.AddPublicPath("/swagger/index.html")
