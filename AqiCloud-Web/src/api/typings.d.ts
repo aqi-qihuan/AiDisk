@@ -327,7 +327,7 @@ declare namespace API {
     /** 存储桶名 */
     fileBucketName?: string;
 
-    /** 文件在 minio 中的 objectKey */
+    /** 文件在对象存储（RustFS）中的 objectKey */
     objectKey?: string;
 
     /** 文件预览的响应头 Content-Type 的值 */
