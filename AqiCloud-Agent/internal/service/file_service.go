@@ -123,11 +123,44 @@ func (s *FileService) GetFolderTree(ctx context.Context, accountID int64) ([]*mo
 	return roots, nil
 }
 
+// dedupFileName 生成同名文件的重命名候选：name.ext -> name(1).ext
+func dedupFileName(name string, index int) string {
+	ext := filepath.Ext(name)
+	base := strings.TrimSuffix(name, ext)
+	return fmt.Sprintf("%s(%d)%s", base, index, ext)
+}
+
+// uniqueFileName 在指定目录下为上传文件生成不冲突的文件名
+func (s *FileService) uniqueFileName(ctx context.Context, accountID, parentID int64, name string) string {
+	db := config.GetDB()
+	candidate := name
+	for i := 1; i <= 1000; i++ {
+		var count int64
+		if err := db.WithContext(ctx).Model(&model.AccountFile{}).
+			Where("account_id = ? AND parent_id = ? AND file_name = ? AND del = 0", accountID, parentID, candidate).
+			Count(&count).Error; err != nil {
+			return candidate
+		}
+		if count == 0 {
+			return candidate
+		}
+		candidate = dedupFileName(name, i)
+	}
+	return dedupFileName(name, int(time.Now().UnixMilli()%100000))
+}
+
 func (s *FileService) UploadFile(ctx context.Context, accountID, parentID int64, fileName string, fileSize int64, file io.Reader) error {
 	db := config.GetDB()
 	if err := util.ValidateFileName(fileName); err != nil {
 		return err
 	}
+	if parentID != 0 {
+		var parent model.AccountFile
+		if err := db.WithContext(ctx).Where("id = ? AND account_id = ? AND is_dir = 1 AND del = 0", parentID, accountID).First(&parent).Error; err != nil {
+			return fmt.Errorf("目标文件夹不存在或无权访问")
+		}
+	}
+	fileName = s.uniqueFileName(ctx, accountID, parentID, fileName)
 
 	var storage model.Storage
 	if err := db.WithContext(ctx).Where("account_id = ?", accountID).First(&storage).Error; err != nil {
@@ -339,8 +372,15 @@ func (s *FileService) SecondUpload(ctx context.Context, req *model.FileSecondUpl
 		return false, err
 	}
 
+	if req.ParentID != 0 {
+		var parent model.AccountFile
+		if err := db.WithContext(ctx).Where("id = ? AND account_id = ? AND is_dir = 1 AND del = 0", req.ParentID, req.AccountID).First(&parent).Error; err != nil {
+			return false, fmt.Errorf("目标文件夹不存在或无权访问")
+		}
+	}
+
 	var existing model.File
-	err := db.WithContext(ctx).Where("identifier = ? AND del = 0", req.Identifier).First(&existing).Error
+	err := db.WithContext(ctx).Where("identifier = ? AND account_id = ? AND del = 0", req.Identifier, req.AccountID).First(&existing).Error
 	if err == nil {
 		// 检查空间是否足够
 		var storage model.Storage
@@ -351,13 +391,7 @@ func (s *FileService) SecondUpload(ctx context.Context, req *model.FileSecondUpl
 			return false, fmt.Errorf("存储空间不足")
 		}
 
-		newName := req.FileName
-		if ext := filepath.Ext(newName); ext != "" {
-			nameWithoutExt := strings.TrimSuffix(newName, ext)
-			newName = fmt.Sprintf("%s_%d%s", nameWithoutExt, time.Now().UnixMilli(), ext)
-		} else {
-			newName = fmt.Sprintf("%s_%d", newName, time.Now().UnixMilli())
-		}
+		newName := s.uniqueFileName(ctx, req.AccountID, req.ParentID, req.FileName)
 
 		accountFile := model.AccountFile{
 			ID:          util.NextID(),

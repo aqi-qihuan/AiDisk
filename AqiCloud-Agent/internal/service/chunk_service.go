@@ -144,7 +144,7 @@ func (s *ChunkService) MergeChunks(ctx context.Context, req *model.FileChunkMerg
 		return err
 	}
 
-	// 创建文件记录
+	// 创建文件记录（同目录同名自动重命名）
 	fileID := util.NextID()
 	ext := ""
 	if dot := chunk.FileName; dot != "" {
@@ -152,10 +152,11 @@ func (s *ChunkService) MergeChunks(ctx context.Context, req *model.FileChunkMerg
 			ext = dot[idx+1:]
 		}
 	}
+	uniqueName := NewFileService().uniqueFileName(ctx, chunk.AccountID, req.ParentID, chunk.FileName)
 	fileRecord := model.File{
 		ID:          fileID,
 		AccountID:   chunk.AccountID,
-		FileName:    chunk.FileName,
+		FileName:    uniqueName,
 		FileSuffix:  ext,
 		FileSize:    chunk.TotalSize,
 		ObjectKey:   chunk.ObjectKey,
@@ -172,7 +173,7 @@ func (s *ChunkService) MergeChunks(ctx context.Context, req *model.FileChunkMerg
 		IsDir:       0,
 		ParentID:    req.ParentID,
 		FileID:      &fileID,
-		FileName:    chunk.FileName,
+		FileName:    uniqueName,
 		FileType:    util.DetectFileType(ext),
 		FileSuffix:  ext,
 		FileSize:    chunk.TotalSize,
