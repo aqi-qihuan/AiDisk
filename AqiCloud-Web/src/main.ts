@@ -15,6 +15,7 @@ import { useThemeStore } from "@/store/theme";
 import "@/styles/global-reset.css"; // 全局样式重置
 import "@/styles/design-system.css"; // 设计系统CSS变量
 import "@/styles/mobile.css"; // 移动端样式
+import "@/styles/content-pages.css"; // 关于 / 条款 / 隐私 / 联系统一视觉
 
 // 修复 ResizeObserver loop 警告
 const resizeObserverErrorHandler = (e: ErrorEvent) => {

@@ -562,18 +562,18 @@ const closeMobileToc = () => {
   --secondary: #00a1ff;
   --cta: #1a88ff;
   --gold: #a0daf7;
-  --bg-dark: #0b0b10;
-  --bg-surface: #14141c;
-  --bg-card: #1a1a24;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-tertiary: #64748b;
-  --font-primary: "Fira Sans", "Plus Jakarta Sans", -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Fira Code", monospace;
-  --font-heading: "Fira Code", monospace;
+  --bg-dark: #000000;
+  --bg-surface: #121212;
+  --bg-card: #161717;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --text-tertiary: #71717A;
+  --font-primary: var(--font-primary);
+  --font-display: var(--font-primary);
+  --font-heading: var(--font-mono);
 
-  --glass-bg: rgba(255, 255, 255, 0.04);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.06);
+  --glass-bg: #292929;
+  --glass-border: 1px solid #292929;
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.2);
   --glass-backdrop: blur(24px) saturate(180%);
 }
@@ -582,7 +582,7 @@ const closeMobileToc = () => {
 /* ===== HOK 暗色主题 - Terms ===== */
 .terms-page {
   min-height: 100vh; min-height: 100dvh;
-  background: #14141c;
+  background: #121212;
   font-family: var(--font-primary);
   overflow-x: hidden;
   position: relative;
@@ -619,9 +619,9 @@ const closeMobileToc = () => {
 .page-header {
   position: relative;
   padding: 80px 24px;
-  background: linear-gradient(135deg, #14141c 0%, #1a1a24 50%, #14141c 100%);
+  background: linear-gradient(135deg, #121212 0%, #161717 50%, #121212 100%);
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid #292929;
 }
 
 .header-background {
@@ -678,10 +678,10 @@ const closeMobileToc = () => {
   justify-content: center;
   width: 100px;
   height: 100px;
-  background: rgba(255, 255, 255, 0.04);
+  background: #292929;
   backdrop-filter: var(--glass-backdrop);
   -webkit-backdrop-filter: var(--glass-backdrop);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #292929;
   border-radius: 28px;
   margin-bottom: 24px;
   color: #a0daf7;
@@ -708,7 +708,7 @@ const closeMobileToc = () => {
 
 .header-subtitle {
   font-size: 1.125rem;
-  color: #94a3b8;
+  color: #A1A1AA;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -747,10 +747,10 @@ const closeMobileToc = () => {
   top: 88px;
   width: 220px;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.04);
+  background: #292929;
   backdrop-filter: var(--glass-backdrop);
   -webkit-backdrop-filter: var(--glass-backdrop);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #292929;
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -763,7 +763,7 @@ const closeMobileToc = () => {
   gap: 8px;
   font-size: 14px;
   font-weight: 700;
-  color: #f8fafc;
+  color: #FFFFFF;
   margin-bottom: 16px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -787,7 +787,7 @@ const closeMobileToc = () => {
   border-radius: 10px;
   font-size: 13px;
   font-weight: 500;
-  color: #94a3b8;
+  color: #A1A1AA;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.25s ease;
@@ -857,7 +857,7 @@ const closeMobileToc = () => {
   padding: 14px 18px;
   cursor: pointer;
   list-style: none;
-  color: #f8fafc;
+  color: #FFFFFF;
   font-size: 14px;
   font-weight: 600;
   user-select: none;
@@ -875,7 +875,7 @@ const closeMobileToc = () => {
 }
 .mobile-toc-summary .chevron {
   transition: transform 0.3s ease;
-  color: #94a3b8;
+  color: #A1A1AA;
   flex-shrink: 0;
 }
 .mobile-toc[open] .chevron {
@@ -883,7 +883,7 @@ const closeMobileToc = () => {
 }
 
 .mobile-toc-list {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid #292929;
   padding: 8px;
 }
 
@@ -898,7 +898,7 @@ const closeMobileToc = () => {
   background: rgba(26, 26, 36, 0.85);
   backdrop-filter: var(--glass-backdrop);
   -webkit-backdrop-filter: var(--glass-backdrop);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #292929;
   border-radius: 20px;
   padding: 28px 32px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
@@ -943,10 +943,10 @@ const closeMobileToc = () => {
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.04);
+  background: #292929;
   backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #292929;
   transition: all 0.3s var(--motion-ease-in-out);
 }
 
@@ -991,14 +991,14 @@ const closeMobileToc = () => {
 .section-title {
   font-size: 20px;
   font-weight: 700;
-  color: #f8fafc;
+  color: #FFFFFF;
   margin: 0;
 }
 
 /* ===== 文本内容 ===== */
 .section-text {
   font-size: 15px;
-  color: #94a3b8;
+  color: #A1A1AA;
   line-height: 1.85;
   margin: 0 0 12px;
 }
@@ -1021,17 +1021,17 @@ const closeMobileToc = () => {
   align-items: flex-start;
   gap: 10px;
   font-size: 15px;
-  color: #94a3b8;
+  color: #A1A1AA;
   line-height: 1.7;
   padding: 8px 14px;
   background: rgba(255, 255, 255, 0.03);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #292929;
   transition: all 0.2s ease;
 }
 
 .terms-list li:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: #292929;
   transform: translateX(4px);
 }
 
@@ -1087,7 +1087,7 @@ const closeMobileToc = () => {
   padding: 20px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #292929;
   cursor: pointer;
   transition: all 0.3s var(--motion-ease-in-out);
 }
@@ -1125,7 +1125,7 @@ const closeMobileToc = () => {
 .contact-label {
   font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #71717A;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 2px;
@@ -1134,14 +1134,14 @@ const closeMobileToc = () => {
 .contact-value {
   font-size: 14px;
   font-weight: 600;
-  color: #f8fafc;
+  color: #FFFFFF;
 }
 
 /* ===== 底部 ===== */
 .terms-footer {
   margin-top: 40px;
   padding-top: 28px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid #292929;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1156,9 +1156,9 @@ const closeMobileToc = () => {
   padding: 10px 20px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid #292929;
   font-size: 13px;
-  color: #64748b;
+  color: #71717A;
   font-weight: 500;
 }
 
@@ -1172,7 +1172,7 @@ const closeMobileToc = () => {
   gap: 8px;
   padding: 12px 24px;
   background: linear-gradient(135deg, #1a88ff 0%, #00a1ff 50%, #a0daf7 100%);
-  color: #0b0b10;
+  color: #000000;
   text-decoration: none;
   border-radius: 14px;
   font-weight: 700;

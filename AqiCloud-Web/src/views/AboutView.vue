@@ -552,20 +552,20 @@ const techs = [
   --p-secondary: #00a1ff;
   --p-gold: #1a88ff;
   --p-gold-light: #a0daf7;
-  --p-bg-dark: #0b0b10;
-  --p-bg-card: #1a1a24;
-  --p-bg-surface: #14141c;
-  --p-text: #f8fafc;
-  --p-text-secondary: #94a3b8;
-  --p-text-tertiary: #64748b;
-  --p-border: rgba(255, 255, 255, 0.06);
-  --p-glass-bg: rgba(255, 255, 255, 0.04);
+  --p-bg-dark: #000000;
+  --p-bg-card: #161717;
+  --p-bg-surface: #121212;
+  --p-text: #FFFFFF;
+  --p-text-secondary: #A1A1AA;
+  --p-text-tertiary: #71717A;
+  --p-border: #292929;
+  --p-glass-bg: #292929;
   --p-glass-hover: rgba(255, 255, 255, 0.08);
   --p-radius: 16px;
   --p-glows: 0 0 24px rgba(26, 136, 255, 0.25);
   --p-glowg: 0 0 24px rgba(26, 136, 255, 0.3);
-  --font-display: "Plus Jakarta Sans", "Fira Code", sans-serif;
-  --font-body: "Fira Sans", sans-serif;
+  --font-display: var(--font-primary);
+  --font-body: var(--font-primary);
 }
 </style>
 
@@ -813,7 +813,7 @@ const techs = [
   background: rgba(255, 255, 255, 0.02);
   border-radius: 12px;
   border-left: 4px solid #1a88ff;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   border-left-width: 4px;
 }
 
@@ -837,14 +837,14 @@ const techs = [
   gap: 20px;
   padding: 20px 24px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   border-radius: 14px;
   cursor: pointer;
   transition: all 0.25s var(--motion-ease-in-out);
 }
 
 .highlight-card:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: #292929;
   border-color: rgba(255, 255, 255, 0.08);
   transform: translateX(6px);
 }
@@ -923,8 +923,8 @@ const techs = [
 .hl-tag {
   display: inline-flex;
   padding: 5px 12px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #292929;
+  border: 1px solid #292929;
   border-radius: 999px;
   font-size: 12px;
   color: var(--p-text-tertiary);
@@ -950,7 +950,7 @@ const techs = [
   text-align: center;
   padding: 24px 14px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   border-radius: 14px;
   cursor: pointer;
   transition: all 0.25s var(--motion-ease-in-out);
@@ -1069,7 +1069,7 @@ const techs = [
   gap: 16px;
   padding: 22px 20px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   border-radius: 14px;
   cursor: pointer;
   transition: all 0.25s var(--motion-ease-in-out);
@@ -1077,7 +1077,7 @@ const techs = [
 }
 
 .step-card:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: #292929;
   border-color: rgba(255, 255, 255, 0.1);
   transform: translateY(-4px);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
@@ -1146,7 +1146,7 @@ const techs = [
 .prog-card {
   padding: 22px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   border-radius: 14px;
   border-left: 3px solid #10b981;
   cursor: pointer;
@@ -1213,7 +1213,7 @@ const techs = [
   background: rgba(255, 255, 255, 0.03);
   padding: 5px 12px;
   border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   transition: all 0.2s ease;
   cursor: pointer;
 }
@@ -1237,7 +1237,7 @@ const techs = [
   gap: 14px;
   padding: 18px 20px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   border-radius: 14px;
   cursor: pointer;
   transition: all 0.25s var(--motion-ease-in-out);
@@ -1331,7 +1331,7 @@ const techs = [
   gap: 12px;
   padding: 18px 20px;
   background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid #292929;
   border-radius: 14px;
   color: var(--p-text-secondary);
   cursor: pointer;
