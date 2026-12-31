@@ -70,7 +70,6 @@ export const routes: Array<RouteRecordRaw> = [
     component: () => import("@/views/AboutView.vue"),
     meta: {
       access: ACCESS_ENUM.NOT_LOGIN,
-      isAuth: true,
     },
   },
   {
