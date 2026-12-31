@@ -624,7 +624,7 @@ git push origin feature/your-feature-name
 
 - **作者**: 阿七
 - **邮箱**: 2316364297@qq.com
-- **网站**: https://pan.aqi125.cn
+- **网站**: https://am.aqi125.cn
 - **GitHub**: https://github.com/aqi-qihuan/AiDisk
 
 ## 🙏 致谢

@@ -22,7 +22,7 @@ export default defineConfig({
     proxy: {
       // 代理所有 /api 请求到后端服务器
       '/api': {
-        target: 'https://pan.aqi125.cn',
+        target: 'https://am.aqi125.cn',
         changeOrigin: true,
       },
     },

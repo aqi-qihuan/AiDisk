@@ -662,7 +662,7 @@ MIT 许可证允许：
 
 - **作者**: 阿七
 - **邮箱**: 2316364297@qq.com
-- **网站**: https://pan.aqi125.cn
+- **网站**: https://am.aqi125.cn
 - **GitHub**: https://github.com/aqi-qihuan/AiDisk
 - **Issue Tracker**: [GitHub Issues](https://github.com/aqi-qihuan/AiDisk/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/aqi-qihuan/AiDisk/discussions)

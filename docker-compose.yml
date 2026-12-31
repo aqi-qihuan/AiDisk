@@ -48,12 +48,12 @@ services:
       OLLAMA_BASE_URL: "http://192.168.192.24:11434"
       
       # App 配置
-      FRONTEND_BASE_URL: "https://pan.aqi125.cn"
+      FRONTEND_BASE_URL: "https://am.aqi125.cn"
       DEFAULT_STORAGE_SIZE: "10737418240"
       MAX_UPLOAD_SIZE: "104857600"
       
       # MinIO 外部访问 URL (用于生成预签名 URL)
-      MINIO_EXTERNAL_ENDPOINT: "https://pan.aqi125.cn/minio"
+      MINIO_EXTERNAL_ENDPOINT: "https://am.aqi125.cn/minio"
     ports:
       - "9090:9090"
     networks:
@@ -111,7 +111,7 @@ services:
       LLM_STREAMING: "true"
       
       # App 配置
-      FRONTEND_BASE_URL: "https://pan.aqi125.cn"
+      FRONTEND_BASE_URL: "https://am.aqi125.cn"
       
       # Token Limits
       TOKEN_DAILY_LIMIT: "100000"

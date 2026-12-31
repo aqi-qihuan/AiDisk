@@ -1,6 +1,6 @@
 /**
  * Spring Boot 服务 Axios 实例
- * 端口: 8080 (开发) / pan.aqi125.cn (生产)
+ * 端口: 8080 (开发) / am.aqi125.cn (生产)
  * 用于: 文件管理、用户管理、分享、回收站等核心功能
  */
 import axios from "axios";
